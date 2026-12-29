@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 4: Motiverend coachgesprek (LSD) — MBO College Amstelland</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  
+  
+  
   <style>
 :root {
   --text: #36404D;
@@ -411,7 +411,7 @@ button:disabled {
 
 .glossary-item strong { color: var(--info); }
 
-/* Compacte casusstrook (geen dubbele titel of 3x KD-code) */
+/* Compacte casusstrook (met optionele casus-/weekwissel) */
 .case-strip {
   background: var(--surface);
   border-left: 5px solid var(--info);
@@ -424,10 +424,115 @@ button:disabled {
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.case-strip-text {
+  flex: 1 1 340px;
 }
 
 .case-strip strong {
   color: var(--info);
+}
+
+.case-switch-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.case-btn.active {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+/* Optionele hint (standaard verborgen, niet-weggevende denkrichting) */
+.hint-box {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--purple-bg);
+  border: 1.5px solid var(--purple-border);
+  font-size: 0.89rem;
+  color: var(--text);
+}
+
+.hint-box strong {
+  color: var(--purple);
+}
+
+/* Neutrale logboekselectie-rijen (geen kleurhint vooraf!) */
+.logbook-pick-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logbook-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.logbook-row.state-ok { border-color: var(--ok); background: var(--ok-bg); }
+.logbook-row.state-err { border-color: var(--err); background: var(--err-bg); }
+
+.logbook-row-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.mini-toggle.selected {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-err {
+  background: var(--err);
+  border-color: var(--err);
+  color: #FFFFFF;
 }
 
 .kd-tag {
@@ -1353,85 +1458,340 @@ button:disabled {
     num: 4,
     file: 'oefening-4-coachgesprek-lsd.html',
     title: 'Motiverend coachgesprek (LSD)',
-    shortDesc: 'Bouw in week 2 een doorlopend coachgesprek op met luisteren, samenvatten en doorvragen (LSD) en zie live het effect op sfeer en eigen regie.',
+    shortDesc: 'Voer een coachgesprek met even aannemelijke keuzes waarin Samira op elke aanpak anders reageert, en stel in ronde 5 zelf één concrete afspraak samen.',
     kdCode: 'B1-K2-W3 (p. 12)',
-    caseText: 'Week 2: Samira komt gespannen binnen. Ze had onverwacht extra avondwerk, sloeg twee keer haar lunch over en voelt zich schuldig. Haar waterfles en twee lunchwandelingen lukten wél.',
     totalSteps: 5,
     hasBoundaryGate: false,
-    rounds: [
-      {
-        tag: 'L',
-        phase: 'L — Luisteren & veilige sfeer',
-        samira: '“Het is mislukt deze week… Twee keer geen lunch meegenomen en toch weer een koek gegeten. Ik kan dit blijkbaar niet.”',
-        prompt: 'Hoe reageer je eerst om een veilige, respectvolle sfeer te creëren?',
-        opts: [
-          { id: 'a', ok: false, sDelta: -20, rDelta: -10, mDelta: -15, t: '“Ja, je had het gewoon beter moeten plannen. Zo schiet het niet op.”', fb: 'Gevolg: oordelend reageren verlaagt de veiligheid en motivatie direct. Herstel: erken eerst haar gevoel zonder oordeel.' },
-          { id: 'b', ok: true, sDelta: 15, rDelta: 10, mDelta: 12, t: '“Ik merk dat je flink baalt van die drukke werkweek. Fijn dat je er eerlijk over bent — vertel eens hoe die dagen verliepen?”', fb: 'Sterke start! Je luistert actief, oordeelt niet en nodigt Samira uit om haar verhaal te doen.' },
-          { id: 'c', ok: false, sDelta: -10, rDelta: -15, mDelta: -5, t: '“Geen zorgen, ik schrijf meteen een nieuw weekschema voor je uit zodat je er niet over hoeft na te denken.”', fb: 'Gevolg: je slaat het luisteren over en neemt de regie uit handen. Herstel: geef eerst ruimte aan haar ervaring.' }
-        ]
+    cases: {
+      A: {
+        label: 'Casus A: Uitloopdiensten',
+        caseText: 'Week 2: Samira komt gespannen binnen. Ze had extra avondwerk, sloeg twee keer haar lunch over en baalt. Haar waterfles en twee lunchwandelingen lukten wél.',
+        hints: {
+          1: 'Kijk bij Luisteren welke reactie het gevoel erkent zonder meteen zelf een oplossing of nieuw schema aan te dragen.',
+          2: 'Een goede samenvatting benoemt zowel de lastige dagen als wat wél lukte, en eindigt met een korte check.',
+          3: 'Een open doorvraag begint met wat of hoe en laat Samira zelf een haalbaar idee verkennen.',
+          4: 'Weeg tijd, budget en voorkeur (liefst vegetarisch, geen vis) mee zonder de regie over te nemen.',
+          5: 'Combineer een haalbare voorbereiding op haar uitloopdagen met een eigen geheugensteun van Samira zelf.'
+        },
+        rounds: [
+          {
+            tag: 'L',
+            phase: 'L — Luisteren & veilige sfeer',
+            samira: '“Het is mislukt deze week… Twee keer geen lunch meegenomen en toch weer een koek gegeten. Ik kan dit blijkbaar niet.”',
+            prompt: 'Kies je eerste reactie. Let op: twee opties klinken vriendelijk, maar geven Samira heel andere ruimte.',
+            opts: [
+              {
+                id: 'a', ok: false, sDelta: -12, rDelta: -14, mDelta: -10,
+                t: '“Fijn dat je eerlijk bent; zullen we meteen een heel nieuw weekschema voor vijf dagen uitschrijven zodat je maandag weer strak kunt starten?”',
+                samiraReply: '“Eh, lief dat je meedenkt, maar ik heb het gevoel dat je nog niet hebt gehoord waardoor het woensdag misliep. Nog een strak schema geeft mij juist druk.”',
+                noteText: 'Te snel opgelost — verhaal gemist',
+                fb: 'Gevolg: vriendelijk bedoeld, maar je springt direct naar een nieuw schema zonder haar verhaal te horen. Herstel: erken eerst haar gevoel en luister open.'
+              },
+              {
+                id: 'b', ok: true, sDelta: 15, rDelta: 12, mDelta: 12,
+                t: '“Ik hoor dat je flink baalt van deze week. Vertel eens hoe die dagen verliepen?”',
+                samiraReply: '“Maandag en dinsdag gingen goed: ik dronk genoeg water en wandelde twee keer. Woensdag en donderdag liep mijn dienst uit en had ik niets mee.”',
+                noteText: 'Luisteren gelukt — open verhaal',
+                fb: 'Sterke start! Kort, veilig en zonder oordeel. Samira deelt nu zelf zowel haar successen als het echte knelpunt.'
+              },
+              {
+                id: 'c', ok: false, sDelta: -18, rDelta: -10, mDelta: -14,
+                t: '“Ach, dat valt best mee hoor, iedereen eet wel eens een koek op werk — gewoon volgende week beter opletten.”',
+                samiraReply: '“Zo voelt het voor mij niet… Ik baal er juist van dat ik om drie uur helemaal leeg ben. Laat maar, ik probeer het zelf wel.”',
+                noteText: 'Gevoel weggewuifd — Samira trekt zich terug',
+                fb: 'Gevolg: geruststellend bedoeld, maar bagatelliseren sluit haar ervaring af. Herstel: erken dat ze baalt en vraag hoe de dagen verliepen.'
+              }
+            ]
+          },
+          {
+            tag: 'S',
+            phase: 'S — Samenvatten (gevoel én succes)',
+            samira: '“Maandag en dinsdag gingen goed: ik dronk genoeg water en wandelde twee keer. Maar woensdag en donderdag liep mijn dienst uit en had ik niets mee.”',
+            prompt: 'Kies de samenvatting waarmee je haar verhaal goed weergeeft én checkt.',
+            opts: [
+              {
+                id: 'a', ok: true, sDelta: 12, rDelta: 10, mDelta: 14,
+                t: '“Water en twee keer wandelen lukten dus al, maar op uitloopdagen had je geen lunch bij je. Klopt dat?”',
+                samiraReply: '“Ja, precies zo! Op uitloopdagen heb ik ’s ochtends geen puf meer om nog uitgebreid iets te smeren.”',
+                noteText: 'Succes + knelpunt erkend ✓',
+                fb: 'Helder samengevat! Je bevestigt wat al lukte, benoemt het knelpunt neutraal en checkt of het klopt.'
+              },
+              {
+                id: 'b', ok: false, sDelta: -10, rDelta: -8, mDelta: -12,
+                t: '“Je hebt dus eigenlijk vooral moeite om op woensdag en donderdag op tijd boodschappen te doen en voldoende groente binnen te krijgen voor de week?”',
+                samiraReply: '“Nee, boodschappen waren het probleem niet — ik had wel spullen in huis, maar ’s ochtends geen energie om iets te maken.”',
+                noteText: 'Eigen invulling — Samira corrigeert',
+                fb: 'Gevolg: je vult zelf een oorzaak in (boodschappen/groente) en slaat haar successen over. Herstel: vat neutraal samen wat zij zélf zei.'
+              },
+              {
+                id: 'c', ok: false, sDelta: -14, rDelta: -10, mDelta: -10,
+                t: '“Goed dat maandag en dinsdag lukten, maar woensdag en donderdag ging het dus toch weer helemaal mis met je planning?”',
+                samiraReply: '“‘Helemaal mis’ klinkt wel heel streng… Ik had die dagen gewoon een overvolle werkdag.”',
+                noteText: 'Oordelende toon — spanning stijgt',
+                fb: 'Gevolg: een oordelende samenvatting verlaagt haar zelfvertrouwen. Herstel: houd de samenvatting neutraal en waarderend.'
+              }
+            ]
+          },
+          {
+            tag: 'D',
+            phase: 'D — Open doorvragen',
+            samira: '“Ja, precies zo! Op uitloopdagen heb ik ’s ochtends geen puf om nog uitgebreid iets te smeren.”',
+            prompt: 'Welke vraag helpt Samira zelf een haalbare oplossing te bedenken?',
+            opts: [
+              {
+                id: 'a', ok: false, sDelta: -8, rDelta: -14, mDelta: -10,
+                t: '“Zou het niet veel rustiger voor je zijn als je op zondagavond alvast vier complete bakjes lunch maakt zodat je doordeweeks niets hoeft te doen?”',
+                samiraReply: '“Vier bakjes op zondag klinkt handig, maar op donderdag is brood slap en ik weet niet of ik daar zin in heb.”',
+                noteText: 'Gesloten adviesvraag — weinig eigenaarschap',
+                fb: 'Gevolg: klinkt behulpzaam, maar het is een gesloten vraag met jouw eigen oplossing. Herstel: stel een korte open wat-/hoe-vraag.'
+              },
+              {
+                id: 'b', ok: false, sDelta: -12, rDelta: -10, mDelta: -12,
+                t: '“Waarom lukt het je op woensdagochtend eigenlijk niet om je wekker een kwartier eerder te zetten?”',
+                samiraReply: '“Omdat ik dinsdagavond pas om 21:00 thuis ben! Eerder opstaan maakt me alleen maar vermoeider.”',
+                noteText: 'Waarom-vraag — defensieve reactie',
+                fb: 'Gevolg: een waarom-vraag klinkt verwijtend en roept verdediging op. Herstel: vraag open naar wat binnen weinig tijd wél past.'
+              },
+              {
+                id: 'c', ok: true, sDelta: 10, rDelta: 16, mDelta: 12,
+                t: '“Wat lukt op zo’n drukke dag binnen vijf minuten wél om mee te nemen?”',
+                samiraReply: '“Een bakje yoghurt met muesli of een snelle wrap kan ik de avond ervoor al pakken. Maar het moet betaalbaar blijven en ik lust geen vis.”',
+                noteText: 'Open vraag — Samira bedenkt zelf opties',
+                fb: 'Sterke open doorvraag! Samira noemt zelf twee concrete opties én haar randvoorwaarden (budget en voorkeur).'
+              }
+            ]
+          },
+          {
+            tag: 'Afwegen',
+            phase: 'Afwegen op tijd, budget & voorkeur',
+            samira: '“Een bakje yoghurt met muesli of een snelle wrap kan ik de avond ervoor al pakken. Maar het moet betaalbaar blijven en ik lust geen vis.”',
+            prompt: 'Hoe sluit je aan op Samira’s eigen idee, tijd, budget en voorkeur?',
+            opts: [
+              {
+                id: 'a', ok: false, sDelta: -10, rDelta: -14, mDelta: -10,
+                t: '“Goed idee, maar neem voor het gemak liever een kant-en-klare maaltijdsalade met tonijn of zalm mee; dan hoef je thuis helemaal niets voor te bereiden.”',
+                samiraReply: '“Ik zei net dat ik geen vis lust, en zulke salades zijn ook echt te duur voor mijn weekbudget.”',
+                noteText: 'Voorkeur & budget genegeerd',
+                fb: 'Gevolg: je negeert zowel haar voorkeur (geen vis) als haar budget. Herstel: bouw voort op haar eigen betaalbare ideeën.'
+              },
+              {
+                id: 'b', ok: true, sDelta: 10, rDelta: 14, mDelta: 12,
+                t: '“Beide zijn snel en betaalbaar: yoghurt met havermout of een hummuswrap. Welke past jou het best?”',
+                samiraReply: '“De yoghurt met havermout en appel! Die zet ik dinsdag- en woensdagavond in twee minuten klaar in de koelkast.”',
+                noteText: 'Voorkeur & budget passend afgewogen ✓',
+                fb: 'Raak! Kort, deskundig en de keuze blijft bij Samira zelf.'
+              },
+              {
+                id: 'c', ok: false, sDelta: -10, rDelta: -12, mDelta: -10,
+                t: '“Prima keuze, schrijf dan voortaan ook precies het aantal kilocalorieën en grammen koolhydraten van die yoghurt en wrap op in een app.”',
+                samiraReply: '“Calorieën tellen wilde ik juist niet; daar krijg ik stress van en dan stop ik er sneller mee.”',
+                noteText: 'Ongevraagde kcal-focus — weerstand',
+                fb: 'Gevolg: een ongevraagde kcal-focus past niet bij Samira’s hulpvraag. Herstel: weeg tijd, budget en voorkeur af en laat haar kiezen.'
+              }
+            ]
+          }
+        ],
+        dealTitle: 'Ronde 5 van 5: Stel samen één concrete afspraak samen',
+        dealSamira: '“De yoghurt met havermout en appel lijkt me top! Hoe maken we hier een duidelijke afspraak van zonder dat het zwaar voelt?”',
+        dealBlocks: {
+          wat: [
+            { id: 'heavy', ok: false, t: 'Elke avond een uitgebreide driegangen-lunchbox met afgewogen macro’s bereiden', preview: 'elke avond een uitgebreide lunchbox met macro’s bereiden', reply: '“Dat kost me veel te veel tijd en voelt als een streng dieet.”' },
+            { id: 'ok', ok: true, t: 'Bakje yoghurt met havermout en appel klaarzetten', preview: 'een bakje yoghurt met havermout en appel klaarzetten' },
+            { id: 'skip', ok: false, t: 'Lunch op uitloopdagen overslaan en later inhalen', preview: 'de lunch op uitloopdagen overslaan', reply: '“Dan krijg ik juist weer die enorme dip om drie uur.”' }
+          ],
+          wanneer: [
+            { id: 'ok', ok: true, t: 'Op dinsdag- en woensdagavond (voor de uitloopdagen)', preview: 'op dinsdag- en woensdagavond voor de uitloopdagen' },
+            { id: 'all', ok: false, t: 'Zeven avonden per week verplicht om 19:00 uur zonder uitzondering', preview: 'zeven avonden per week zonder uitzondering', reply: '“Zeven dagen strikt hoeft niet — op mijn rustige dagen red ik het al.”' },
+            { id: 'vague', ok: false, t: 'Alleen wanneer ik daar toevallig nog zin in heb', preview: 'alleen als ik daar toevallig zin in heb', reply: '“Als het zo vrijblijvend is, vergeet ik het op drukke dagen alsnog.”' }
+          ],
+          regie: [
+            { id: 'coach', ok: false, t: 'Adviseur appt Samira elke avond om 20:00 ter controle of het gelukt is', preview: 'waarbij de adviseur elke avond ter controle appt', reply: '“Gecontroleerd worden via appjes voelt betuttelend; ik wil dit zelf bijhouden.”' },
+            { id: 'ok', ok: true, t: 'Samira zet zelf een wekker en bespreekt volgende week haar ervaring', preview: 'met een eigen herinnering van Samira en terugblik volgende week' },
+            { id: 'none', ok: false, t: 'Geen evaluatie nodig; we zien over een paar maanden wel verder', preview: 'zonder terugblik of evaluatiemoment', reply: '“Ik vind het juist fijn om volgende week kort te checken of het werkt.”' }
+          ]
+        }
       },
-      {
-        tag: 'S',
-        phase: 'S — Samenvatten (gevoel én wat wél lukte)',
-        samira: '“Maandag en dinsdag gingen goed: ik dronk genoeg water en wandelde twee keer. Maar woensdag en donderdag liep mijn dienst uit en had ik niets mee.”',
-        prompt: 'Kies de beste samenvatting die zowel de belemmering als haar succes benoemt.',
-        opts: [
-          { id: 'a', ok: false, sDelta: -10, rDelta: -5, mDelta: -12, t: '“Dus woensdag en donderdag ging het weer mis omdat je te laat begon.”', fb: 'Gevolg: eenzijdige nadruk op wat misging verlaagt haar zelfvertrouwen. Herstel: vat neutraal samen en benoem ook haar successen.' },
-          { id: 'b', ok: true, sDelta: 12, rDelta: 10, mDelta: 15, t: '“Als ik je goed begrijp, lukte het water drinken en twee keer wandelen al prima, maar werd het lastig toen je dienst woensdag en donderdag uitliep. Klopt dat?”', fb: 'Uitstekend samengevat! Je bevestigt haar inzet én checkt of je haar goed hebt begrepen.' },
-          { id: 'c', ok: false, sDelta: -15, rDelta: -10, mDelta: -10, t: '“Goed, vergeet die wandelingen even — hoeveel gram groente heb je precies gemist?”', fb: 'Gevolg: streng controleren blokkeert het gesprek. Herstel: gebruik een waarderende, neutrale samenvatting.' }
-        ]
-      },
-      {
-        tag: 'D',
-        phase: 'D — Open doorvragen',
-        samira: '“Ja, precies zo! Op uitloopdagen heb ik ’s ochtends geen puf om nog uitgebreid iets te smeren.”',
-        prompt: 'Welke open doorvraag stimuleert Samira om zelf een oplossing te verkennen?',
-        opts: [
-          { id: 'a', ok: true, sDelta: 10, rDelta: 18, mDelta: 12, t: '“Wat zou op zo’n drukke ochtend voor jou binnen vijf minuten wél haalbaar zijn, zodat je toch iets voedzaams bij je hebt?”', fb: 'Sterke open vraag! Samira denkt zelf mee vanuit haar eigen tijd en mogelijkheden.' },
-          { id: 'b', ok: false, sDelta: -10, rDelta: -15, mDelta: -10, t: '“Waarom zet je niet gewoon je wekker een half uur eerder?”', fb: 'Gevolg: een “waarom”-vraag klinkt al snel verwijtend en negeert haar vermoeidheid. Herstel: stel een open wat-/hoe-vraag.' },
-          { id: 'c', ok: false, sDelta: -5, rDelta: -10, mDelta: -8, t: '“Kun je niet gewoon twee volkoren boterhammen met kipfilet nemen?”', fb: 'Gevolg: gesloten sturende vraag die voorbijgaat aan haar voorkeur (liefst vegetarisch) en eigen ideeën. Herstel: vraag open door.' }
-        ]
-      },
-      {
-        tag: 'Afwegen',
-        phase: 'Afwegen op tijd, budget & voorkeur',
-        samira: '“Een bakje yoghurt met muesli of een vooraf gevulde wrap kan ik de avond ervoor al pakken. Maar het mag niet duur zijn en ik lust geen vis.”',
-        prompt: 'Hoe sluit je deskundig aan op Samira’s eigen idee, tijd, budget en voorkeur?',
-        opts: [
-          { id: 'a', ok: false, sDelta: -12, rDelta: -10, mDelta: -10, t: '“Neem liever een kant-en-klare maaltijdsalade met tonijn uit de supermarkt, dat kost je nul minuten.”', fb: 'Gevolg: bevat vis (tegen haar voorkeur) en is relatief duur. Herstel: bouw verder op Samira’s eigen betaalbare idee.' },
-          { id: 'b', ok: false, sDelta: -10, rDelta: -12, mDelta: -10, t: '“Prima, zolang je precies bijhoudt hoeveel calorieën die yoghurt heeft.”', fb: 'Gevolg: onnodige kcal-focus die niet past bij Samira’s hulpvraag. Herstel: focus op haalbaarheid, voedingskwaliteit en plezier.' },
-          { id: 'c', ok: true, sDelta: 10, rDelta: 12, mDelta: 12, t: '“Slim bedacht! Een afsluitbaar bakje halfvolle yoghurt met havermout en fruit of een hummus-groentewrap kost weinig tijd én past ruim binnen je budget. Welke kies je voor je uitloopdagen?”', fb: 'Raak! Je bevestigt haar idee, weegt tijd/budget/voorkeur mee en laat de keuze bij Samira.' }
-        ]
-      },
-      {
-        tag: 'Regie',
-        phase: 'Afspraak & eigen verantwoordelijkheid',
-        samira: '“De yoghurt met havermout en appel zet ik op dinsdag- en woensdagavond alvast in de koelkast. Dat geeft rust!”',
-        prompt: 'Hoe rond je het coachgesprek af op eigen verantwoordelijkheid en tevredenheid?',
-        opts: [
-          { id: 'a', ok: false, sDelta: -8, rDelta: -18, mDelta: -10, t: '“Mooi, ik app je elke avond om 20:00 om te controleren of het bakje klaarstaat.”', fb: 'Gevolg: jij neemt de verantwoordelijkheid over in plaats van haar te versterken. Herstel: laat het eigenaarschap bij Samira.' },
-          { id: 'b', ok: true, sDelta: 10, rDelta: 15, mDelta: 12, t: '“Mooie eigen afspraak! Wat heb je zelf nodig om eraan te denken, en hoe kijk je met dit plan terug op ons gesprek vandaag?”', fb: 'Uitstekende afronding! Je spreekt haar aan op eigen regie én checkt haar tevredenheid.' }
-        ]
+      B: {
+        label: 'Casus B: Drukke week & avondrust',
+        caseText: 'Nieuwe casus (week 2): Samira draait vroege diensten (06:30). Haar meeneemlunch lukte 3×, maar ’s avonds scrollde ze te lang door en miste ze twee wandelingen.',
+        hints: {
+          1: 'Erken eerst haar vermoeidheid en laat haar vertellen, zonder meteen slaapregels op te leggen.',
+          2: 'Benoem zowel het succes (meeneemlunch 3× gelukt) als de uitdaging met avondrust, plus een checkvraag.',
+          3: 'Vraag open wat haar op een drukke avond wél helpt om rustig af te schakelen.',
+          4: 'Sluit aan bij een kleine, haalbare avondgewoonte zonder strikte regels of oordeel.',
+          5: 'Stel een haalbare avondafspraak samen voor de avonden vóór een vroege dienst, met eigen regie bij Samira.'
+        },
+        rounds: [
+          {
+            tag: 'L',
+            phase: 'L — Luisteren & veilige sfeer',
+            samira: '“Ik ben blij dat mijn lunch wel lukte, maar ’s avonds blijf ik maar scrollen en daarna ben ik kapot. Het lukt me gewoon niet.”',
+            prompt: 'Kies je eerste reactie. Twee opties klinken aardig, maar reageren inhoudelijk anders.',
+            opts: [
+              {
+                id: 'a', ok: false, sDelta: -10, rDelta: -14, mDelta: -10,
+                t: '“Wat goed van die lunch! Laten we meteen afspreken dat je telefoon voortaan elke avond om 21:00 in de keuken op de lader ligt.”',
+                samiraReply: '“Om 21:00 al? Dan mis ik berichtjes van mijn zus — ik had nog niet eens verteld waarom ik ’s avonds blijf scrollen.”',
+                noteText: 'Direct regel opgelegd — oorzaak gemist',
+                fb: 'Gevolg: vriendelijk verpakt, maar je legt meteen een regel op voordat je luistert. Herstel: erken haar ervaring en vraag open door.'
+              },
+              {
+                id: 'b', ok: false, sDelta: -16, rDelta: -10, mDelta: -12,
+                t: '“Nou, als je moe bent moet je natuurlijk ook niet tot laat op je scherm blijven zitten.”',
+                samiraReply: '“Ja, dat weet ik zelf ook wel… Maar zo makkelijk is het niet na een lange dag.”',
+                noteText: 'Belérend gereageerd — Samira sluit zich af',
+                fb: 'Gevolg: belerend reageren verlaagt de veilige sfeer. Herstel: luister empathisch zonder oordeel.'
+              },
+              {
+                id: 'c', ok: true, sDelta: 15, rDelta: 12, mDelta: 12,
+                t: '“Fijn dat de lunch lukte, en ik hoor dat de avonden je nu opbreken. Hoe gaat zo’n avond bij jou?”',
+                samiraReply: '“Na het koken en opruimen plof ik rond 22:00 op de bank. Dat is het enige moment voor mezelf, dus blijf ik hangen op mijn telefoon.”',
+                noteText: 'Open geluisterd — functie van scrollen helder',
+                fb: 'Sterk geluisterd! Je ontdekt dat scrollen haar enige ontspanningsmoment van de dag is.'
+              }
+            ]
+          },
+          {
+            tag: 'S',
+            phase: 'S — Samenvatten (gevoel én succes)',
+            samira: '“Na het koken en opruimen plof ik rond 22:00 op de bank. Dat is het enige moment voor mezelf, dus blijf ik hangen op mijn telefoon.”',
+            prompt: 'Kies de samenvatting die gevoel, oorzaak én succes raakt.',
+            opts: [
+              {
+                id: 'a', ok: false, sDelta: -12, rDelta: -10, mDelta: -12,
+                t: '“Dus eigenlijk besteed je veel te veel tijd aan huishouden en telefoon waardoor je hele weekplanning in de soep loopt?”',
+                samiraReply: '“Mijn hele week loopt niet in de soep! Mijn meeneemlunch ging juist drie keer hartstikke goed.”',
+                noteText: 'Overdreven negatief — succes vergeten',
+                fb: 'Gevolg: te negatief samenvatten en haar succes weglaten geeft weerstand. Herstel: vat neutraal en evenwichtig samen.'
+              },
+              {
+                id: 'b', ok: true, sDelta: 12, rDelta: 12, mDelta: 14,
+                t: '“Je lunch ging 3× goed, maar ’s avonds wil je even tijd voor jezelf en dan schiet je bedtijd erbij in. Klopt dat?”',
+                samiraReply: '“Ja, precies! Ik wil wel ontspannen, maar niet pas om middernacht gaan slapen vóór een vroege dienst.”',
+                noteText: 'Behoefte aan eigen tijd erkend ✓',
+                fb: 'Raak samengevat! Je benoemt zowel haar succes als haar behoefte aan ontspanning en checkt of het klopt.'
+              },
+              {
+                id: 'c', ok: false, sDelta: -10, rDelta: -8, mDelta: -10,
+                t: '“Als ik het goed hoor heb je dus last van slaapproblemen door stress op je werk en moet je eigenlijk minder uren gaan draaien in de vroege ploeg?”',
+                samiraReply: '“Mijn werkuren kan ik helemaal niet zomaar aanpassen, het gaat mij om hoe ik om 22:00 rustiger afbouw.”',
+                noteText: 'Te groot gemaakt — niet passend',
+                fb: 'Gevolg: je vult zelf een werkprobleem in dat zij niet noemde. Herstel: blijf dicht bij wat Samira zelf vertelde.'
+              }
+            ]
+          },
+          {
+            tag: 'D',
+            phase: 'D — Open doorvragen',
+            samira: '“Ja, precies! Ik wil wel ontspannen, maar niet pas om middernacht gaan slapen vóór een vroege dienst.”',
+            prompt: 'Welke open doorvraag stimuleert Samira om zelf een alternatief te kiezen?',
+            opts: [
+              {
+                id: 'a', ok: true, sDelta: 10, rDelta: 16, mDelta: 12,
+                t: '“Waar ontspan jij ’s avonds wél van, zonder scherm?”',
+                samiraReply: '“Een kop kruidenthee met een tijdschrift of een rustige podcast op timer werkt voor mij eigenlijk heel fijn.”',
+                noteText: 'Eigen ontspanningsidee naar voren ✓',
+                fb: 'Korte, sterke open vraag! Samira komt direct zelf met twee fijne, haalbare alternatieven.'
+              },
+              {
+                id: 'b', ok: false, sDelta: -8, rDelta: -14, mDelta: -10,
+                t: '“Vind je het niet een goed idee om elke avond om 21:30 een halfuur yoga te doen en daarna een boek over leefstijl te lezen?”',
+                samiraReply: '“Yoga op een drukke avond voelt weer als een moetje; daar ontspan ik eerlijk gezegd niet van.”',
+                noteText: 'Eigen voorstel — voelt als verplichting',
+                fb: 'Gevolg: klinkt aardig, maar je legt jouw eigen activiteit op. Herstel: vraag open waar zij zélf van ontspant.'
+              },
+              {
+                id: 'c', ok: false, sDelta: -12, rDelta: -10, mDelta: -10,
+                t: '“Waarom zet je niet gewoon een kinderbeveiliging op je telefoon om 22:00?”',
+                samiraReply: '“Ik ben 34, ik wil mezelf niet straffen met een blokkade.”',
+                noteText: 'Betuttelend — weerstand',
+                fb: 'Gevolg: een waarom-vraag met betuttelende toon ondermijnt haar eigen regie. Herstel: vraag open naar wat wél ontspant.'
+              }
+            ]
+          },
+          {
+            tag: 'Afwegen',
+            phase: 'Afwegen op haalbaarheid & eigen keuze',
+            samira: '“Een kop kruidenthee met een tijdschrift of een rustige podcast op timer werkt voor mij eigenlijk heel fijn.”',
+            prompt: 'Hoe weeg je dit haalbaar af met oog voor haar vroege rooster?',
+            opts: [
+              {
+                id: 'a', ok: false, sDelta: -10, rDelta: -12, mDelta: -10,
+                t: '“Mooi, begin dan meteen alle zeven avonden van de week en hou elke nacht je slaapscore en hartslag bij in een slaapapp.”',
+                samiraReply: '“Elke nacht mijn slaap bijhouden maakt me juist onrustig, en in het weekend wil ik loslaten.”',
+                noteText: 'Te streng + meetdruk',
+                fb: 'Gevolg: alle 7 avonden + extra meetdruk verhoogt de spanning. Herstel: begin klein op de avonden vóór vroege diensten.'
+              },
+              {
+                id: 'b', ok: false, sDelta: -10, rDelta: -14, mDelta: -10,
+                t: '“Kies dan het tijdschrift, want een podcast betekent toch weer dat je telefoon naast je bed ligt en dat raad ik altijd af.”',
+                samiraReply: '“Met een slaaptimer kijk ik niet op mijn scherm; jammer dat ik het zelf niet mag uitproberen.”',
+                noteText: 'Regie overgenomen',
+                fb: 'Gevolg: je kiest vóór Samira in plaats van samen af te wegen. Herstel: bevestig beide opties en laat haar zelf kiezen.'
+              },
+              {
+                id: 'c', ok: true, sDelta: 10, rDelta: 14, mDelta: 12,
+                t: '“Beide geven rust zonder scherm. Welke wil je eerst proberen vóór twee vroege diensten?”',
+                samiraReply: '“De rustige podcast met 15-minutentimer op zondag- en dinsdagavond — precies vóór mijn vroege diensten!”',
+                noteText: 'Haalbare keuze door Samira ✓',
+                fb: 'Uitstekend! Klein, passend bij haar rooster en volledig haar eigen keuze.'
+              }
+            ]
+          }
+        ],
+        dealTitle: 'Ronde 5 van 5: Stel samen één concrete afspraak samen',
+        dealSamira: '“De podcast op timer werkt fijn! Zullen we dat in één korte, haalbare afspraak zetten?”',
+        dealBlocks: {
+          wat: [
+            { id: 'ok', ok: true, t: 'Rustige podcast (15-min timer) zonder scherm', preview: 'een rustige podcast met 15-minutentimer zonder scherm luisteren' },
+            { id: 'heavy', ok: false, t: 'Een volledig avondritueel van 60 minuten met yoga, dagboek en slaaptracker', preview: 'een volledig avondritueel van 60 minuten met slaaptracker', reply: '“Een heel uur erbij red ik echt niet op drukke avonden.”' },
+            { id: 'none', ok: false, t: 'Gewoon blijven scrollen tot ik vanzelf in slaap val', preview: 'blijven scrollen tot ik in slaap val', reply: '“Dan blijf ik juist uitgeput wakker worden om 05:30.”' }
+          ],
+          wanneer: [
+            { id: 'all', ok: false, t: 'Alle zeven avonden per week stipt om 21:00 uur zonder uitzondering', preview: 'alle zeven avonden stipt om 21:00', reply: '“In het weekend wil ik vrij zijn; begin liever bij mijn vroege diensten.”' },
+            { id: 'ok', ok: true, t: 'Op zondag- en dinsdagavond om 22:15 (vóór vroege dienst)', preview: 'op zondag- en dinsdagavond om 22:15 vóór een vroege dienst' },
+            { id: 'vague', ok: false, t: 'Soms als ik toevallig niet moe ben', preview: 'soms als het toevallig uitkomt', reply: '“Zonder vast moment schiet het er op drukke avonden weer bij in.”' }
+          ],
+          regie: [
+            { id: 'ok', ok: true, t: 'Samira zet zelf de timer klaar en evalueert volgende week hoe ze slaapt', preview: 'met eigen timer van Samira en korte terugblik volgende week' },
+            { id: 'coach', ok: false, t: 'Adviseur belt Samira twee keer per week om 22:15 om te checken of haar scherm uit is', preview: 'waarbij de adviseur om 22:15 belt ter controle', reply: '“Dat voelt helemaal niet prettig; ik wil zelf eigenaar blijven.”' },
+            { id: 'none', ok: false, t: 'Geen vervolgcheck afspreken; Samira zoekt het verder zelf uit', preview: 'zonder vervolgcheck', reply: '“Een korte check volgende week helpt mij juist om het vol te houden.”' }
+          ]
+        }
       }
-    ],
-    createState: function() {
+    },
+    getCaseText: function(st) { return this.cases[st.caseKey].caseText; },
+    createState: function(caseKey) {
+      var ck = caseKey && this.cases[caseKey] ? caseKey : 'A';
       return {
+        caseKey: ck,
         step: 1,
         errors: 0,
         done: false,
         feedback: null,
+        hintOpen: false,
         sfeer: 60, regie: 50, motivatie: 55,
         prevSfeer: 60, prevRegie: 50, prevMotivatie: 55,
-        picks: [null, null, null, null, null],
+        picks: [null, null, null, null],
         solved: [false, false, false, false, false],
-        transcript: []
+        transcript: [],
+        lastBranch: null,
+        noteText: 'Nog geen LSD-ronde afgerond',
+        // Ronde 5: zelf afspraak samenstellen
+        dealWat: null,
+        dealWanneer: null,
+        dealRegie: null,
+        dealChecked: false,
+        dealOk: false,
+        dealReply: null
       };
     },
     renderSvg: function(st) {
+      var cs = this.cases[st.caseKey];
       var clamp = function(v) { return Math.max(15, Math.min(100, v)); };
       var s = clamp(st.sfeer), r = clamp(st.regie), m = clamp(st.motivatie);
       var mood = s < 50 ? 'tense' : (s >= 72 ? 'happy' : 'doubt');
-      var phases = ['1. Luisteren', '2. Samenvatten', '3. Doorvragen', '4. Afwegen', '5. Regie'];
+      var phases = ['1. Luisteren', '2. Samenvatten', '3. Doorvragen', '4. Afwegen', '5. Afspraak'];
 
       var pBar = phases.map(function(lbl, i) {
         var x = 16 + i * 107;
@@ -1440,7 +1800,7 @@ button:disabled {
         var fill = done ? '#157A5C' : (active ? '#1E56A0' : '#E2E7EE');
         var tcol = (done || active) ? '#FFFFFF' : '#36404D';
         return '<rect x="' + x + '" y="12" width="101" height="28" rx="6" fill="' + fill + '"/>' +
-          '<text x="' + (x + 50.5) + '" y="30" text-anchor="middle" fill="' + tcol + '" font-size="10.5" font-weight="700">' + lbl + (done ? ' ✓' : '') + '</text>';
+          '<text x="' + (x + 50.5) + '" y="30" text-anchor="middle" fill="' + tcol + '" font-size="10.2" font-weight="700">' + lbl + (done ? ' ✓' : '') + '</text>';
       }).join('');
 
       var meter = function(lbl, val, prev, y) {
@@ -1450,21 +1810,20 @@ button:disabled {
           '<text x="498" y="' + (y + 15) + '" fill="' + col + '" font-size="10.8" font-weight="800">' + val + '%</text>';
       };
 
-      return '<svg viewBox="0 0 560 320" role="img" aria-label="Geïllustreerde gesprekskamer met Samira en adviseur aan tafel, LSD-fasenbalk en live coachmeters">' +
+      var phaseLabel = st.step <= 4 ? cs.rounds[st.step - 1].phase : 'Zelf afspraak samenstellen';
+      var noteShort = st.noteText.length > 36 ? st.noteText.slice(0, 35) + '…' : st.noteText;
+
+      return '<svg viewBox="0 0 560 320" role="img" aria-label="Gesprekskamer met Samira en adviseur aan tafel, LSD-fasenbalk en live coachmeters">' +
         '<rect x="0" y="0" width="560" height="320" rx="10" fill="#F4F7FA"/>' +
         pBar +
-        // Gesprekskamer links (beide gesprekspartners aan tafel met actieve spreker-cue!)
         '<rect x="16" y="52" width="248" height="254" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
         '<rect x="17" y="53" width="246" height="145" rx="7" fill="#F8F5F0" opacity="0.65"/>' +
-        '<text x="140" y="72" text-anchor="middle" fill="#36404D" font-size="11" font-weight="800">GESPREKSKAMER · WEEK 2</text>' +
-        // Actieve spreker-cirkel
+        '<text x="140" y="72" text-anchor="middle" fill="#36404D" font-size="10.8" font-weight="800">GESPREKSKAMER · ' + (st.caseKey === 'A' ? 'CASUS A (WEEK 2)' : 'CASUS B (WEEK 2)') + '</text>' +
         (!st.solved[st.step - 1]
-          ? '<circle cx="80" cy="126" r="34" fill="none" stroke="#1E56A0" stroke-width="2" stroke-dasharray="4,3"/><rect x="48" y="79" width="64" height="16" rx="8" fill="#1E56A0"/><text x="80" y="90" text-anchor="middle" fill="#FFFFFF" font-size="9.2" font-weight="700">Aan het woord</text>'
+          ? '<circle cx="80" cy="126" r="34" fill="none" stroke="' + (st.lastBranch ? '#B42318' : '#1E56A0') + '" stroke-width="2" stroke-dasharray="4,3"/><rect x="44" y="79" width="72" height="16" rx="8" fill="' + (st.lastBranch ? '#B42318' : '#1E56A0') + '"/><text x="80" y="90" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">' + (st.lastBranch ? 'Andere reactie' : 'Aan het woord') + '</text>'
           : '<circle cx="200" cy="126" r="34" fill="none" stroke="#157A5C" stroke-width="2" stroke-dasharray="4,3"/><rect x="166" y="79" width="68" height="16" rx="8" fill="#157A5C"/><text x="200" y="90" text-anchor="middle" fill="#FFFFFF" font-size="9.2" font-weight="700">LSD-reactie ✓</text>') +
-        // Samira links
         AmstellandApp.renderSamiraPortrait(80, 128, mood, 0.85) +
         '<text x="80" y="187" text-anchor="middle" fill="#36404D" font-size="10.2" font-weight="800">Samira</text>' +
-        // Adviseur rechts (rustige luisterende houding)
         '<g transform="translate(200,128) scale(0.85)">' +
           '<circle cx="0" cy="-2" r="23" fill="#475569"/>' +
           '<rect x="-6" y="18" width="12" height="10" rx="4" fill="#E8C6AE"/>' +
@@ -1475,16 +1834,13 @@ button:disabled {
           '<path d="M-6,9 Q0,13 6,9" fill="none" stroke="#36404D" stroke-width="2" stroke-linecap="round"/>' +
         '</g>' +
         '<text x="200" y="187" text-anchor="middle" fill="#157A5C" font-size="10.2" font-weight="800">Adviseur (jij)</text>' +
-        // Gesprekstafel + 2 theekopjes
         '<rect x="30" y="194" width="220" height="12" rx="4" fill="#C9B29B"/>' +
         '<rect x="112" y="182" width="14" height="12" rx="2" fill="#FFFFFF" stroke="#8FA1B5"/>' +
         '<rect x="154" y="182" width="14" height="12" rx="2" fill="#FFFFFF" stroke="#8FA1B5"/>' +
-        // Houdingsstatus onderaan gesprekskamer
         '<rect x="28" y="218" width="224" height="74" rx="8" fill="' + (mood === 'tense' ? '#FEF0F0' : (mood === 'happy' ? '#EBF7F2' : '#EDF4FC')) + '" stroke="' + (mood === 'tense' ? '#F0A39E' : (mood === 'happy' ? '#8CD1B8' : '#A5C6EE')) + '"/>' +
         '<text x="140" y="239" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="800">HOUDING SAMIRA</text>' +
-        '<text x="140" y="259" text-anchor="middle" fill="#36404D" font-size="11" font-weight="700">' + (mood === 'tense' ? '! Gespannen / klapt dicht' : (mood === 'happy' ? '✓ Open, veilig & eigenaar' : '• Zoekend naar steun')) + '</text>' +
-        '<text x="140" y="278" text-anchor="middle" fill="#556170" font-size="9.8">' + (st.done ? '✓ Eigen afspraak gemaakt' : 'Fase: ' + this.rounds[st.step - 1].phase) + '</text>' +
-        // Coachmeters rechts
+        '<text x="140" y="259" text-anchor="middle" fill="#36404D" font-size="11" font-weight="700">' + (mood === 'tense' ? '! Gespannen / terughoudend' : (mood === 'happy' ? '✓ Open, veilig & eigenaar' : '• Zoekend naar steun')) + '</text>' +
+        '<text x="140" y="278" text-anchor="middle" fill="#556170" font-size="9.6">' + (st.done ? '✓ Eigen afspraak vastgelegd' : 'Fase: ' + AmstellandApp.esc(phaseLabel)) + '</text>' +
         '<rect x="276" y="52" width="268" height="254" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
         '<text x="292" y="76" fill="#36404D" font-size="11.5" font-weight="800">COACHMETERS (LIVE EFFECT)</text>' +
         meter('Veilige sfeer & vertrouwen', s, st.prevSfeer, 108) +
@@ -1492,48 +1848,99 @@ button:disabled {
         meter('Motivatie voor vervolg', m, st.prevMotivatie, 208) +
         '<rect x="292" y="246" width="236" height="44" rx="6" fill="#F4F5F7" stroke="#D9DFE7"/>' +
         '<text x="304" y="264" fill="#36404D" font-size="10" font-weight="800">GESPREKSNOTITIE</text>' +
-        '<text x="304" y="280" fill="#556170" font-size="9.8">' + (st.solved[4] ? '✓ Yoghurt + fruit op uitloopdagen (di/wo)' : (st.transcript.length + '/5 LSD-ronden vastgelegd')) + '</text>' +
+        '<text x="304" y="280" fill="#556170" font-size="9.6">' + AmstellandApp.esc(noteShort) + '</text>' +
       '</svg>';
     },
     renderStep: function(st) {
       var esc = AmstellandApp.esc;
-      var idx = st.step - 1;
-      var rd = this.rounds[idx];
-      var isSolved = st.solved[idx];
-      var body = '<h3 class="step-heading" tabindex="-1">Ronde ' + st.step + ' van 5: ' + esc(rd.phase) + '</h3>';
+      var cs = this.cases[st.caseKey];
+      var body = '', footer = '';
 
-      // Doorlopend chat-gespreksverloop (Samira <-> Adviseur)
-      body += '<div class="chat-log" aria-label="Gespreksverloop met Samira">';
-      st.transcript.forEach(function(tr) {
-        body += '<div class="chat-bubble samira"><div class="chat-sender">Samira</div>' + esc(tr.samira) + '</div>';
-        body += '<div class="chat-bubble advisor"><div class="chat-sender">Adviseur (jij) <span class="chip is-ok">' + esc(tr.tag) + '</span></div>' + esc(tr.advisor) + '</div>';
-      });
-      if (!isSolved) {
-        body += '<div class="chat-bubble samira anim-fade"><div class="chat-sender">Samira (nu)</div>' + esc(rd.samira) + '</div>';
-      }
-      body += '</div>';
+      if (st.step <= 4) {
+        var idx = st.step - 1;
+        var rd = cs.rounds[idx];
+        var isSolved = st.solved[idx];
+        body += '<h3 class="step-heading" tabindex="-1">Ronde ' + st.step + ' van 5: ' + esc(rd.phase) + '</h3>';
 
-      body += '<p class="step-instruction">' + esc(rd.prompt) + '</p><div class="option-list">';
-      rd.opts.forEach(function(o, i) {
-        var cls = st.picks[idx] === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
-        body += '<button type="button" class="option-btn' + cls + '" data-action="coach" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
-      });
-      body += '</div>';
+        body += '<div class="chat-log" aria-label="Gespreksverloop met Samira">';
+        st.transcript.forEach(function(tr) {
+          body += '<div class="chat-bubble samira"><div class="chat-sender">Samira</div>' + esc(tr.samira) + '</div>';
+          body += '<div class="chat-bubble advisor"><div class="chat-sender">Adviseur (jij) <span class="chip is-ok">' + esc(tr.tag) + '</span></div>' + esc(tr.advisor) + '</div>';
+        });
+        if (!isSolved) {
+          body += '<div class="chat-bubble samira anim-fade"><div class="chat-sender">Samira (nu)</div>' + esc(rd.samira) + '</div>';
+          if (st.lastBranch) {
+            body += '<div class="chat-bubble advisor"><div class="chat-sender">Jouw poging <span class="chip is-warn">Bijsturen</span></div>' + esc(st.lastBranch.advisor) + '</div>';
+            body += '<div class="chat-bubble samira anim-fade" style="border-color:var(--warn-border);background:var(--warn-bg);"><div class="chat-sender">Reactie Samira op deze keuze</div>' + esc(st.lastBranch.samira) + '</div>';
+          }
+        } else if (st.transcript.length > idx) {
+          var goodOpt = rd.opts.filter(function(o){ return o.ok; })[0];
+          body += '<div class="chat-bubble samira anim-fade"><div class="chat-sender">Samira reageert open</div>' + esc(goodOpt.samiraReply) + '</div>';
+        }
+        body += '</div>';
 
-      var footer = '<span class="metric-pill ' + (isSolved ? 'is-ok' : 'is-info') + '">' + (isSolved ? '✓ Goede LSD-reactie toegevoegd' : 'Kies je coachreactie') + '</span>';
-      if (st.step < 5) {
-        footer += '<button type="button" class="btn btn-primary" data-action="next"' + (isSolved ? '' : ' disabled') + '>Naar ronde ' + (st.step + 1) + ' →</button>';
+        body += '<p class="step-instruction">' + esc(rd.prompt) + '</p><div class="option-list">';
+        rd.opts.forEach(function(o, i) {
+          var cls = st.picks[idx] === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
+          body += '<button type="button" class="option-btn' + cls + '" data-action="coach" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
+        });
+        body += '</div>';
+
+        footer = '<span class="metric-pill ' + (isSolved ? 'is-ok' : 'is-info') + '">' + (isSolved ? '✓ Goede LSD-reactie toegevoegd' : 'Kies je coachreactie') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="next"' + (isSolved ? '' : ' disabled') + '>Naar ronde ' + (st.step + 1) + ' →</button>';
       } else {
-        footer += '<button type="button" class="btn btn-primary" data-action="finish"' + (isSolved ? '' : ' disabled') + '>Oefening 4 afronden ✓</button>';
+        var db = cs.dealBlocks;
+        var findB = function(list, id) { return list.filter(function(x){ return x.id === id; })[0]; };
+        var wObj = findB(db.wat, st.dealWat);
+        var wnObj = findB(db.wanneer, st.dealWanneer);
+        var rObj = findB(db.regie, st.dealRegie);
+        var allPicked = !!(wObj && wnObj && rObj);
+
+        body += '<h3 class="step-heading" tabindex="-1">' + esc(cs.dealTitle) + '</h3>';
+        body += '<div class="chat-log" aria-label="Afsluiting met Samira">';
+        body += '<div class="chat-bubble samira"><div class="chat-sender">Samira</div>' + esc(cs.dealSamira) + '</div>';
+        if (st.dealReply) {
+          body += '<div class="chat-bubble samira anim-fade" style="border-color:' + (st.dealOk ? 'var(--ok-border)' : 'var(--warn-border)') + ';background:' + (st.dealOk ? 'var(--ok-bg)' : 'var(--warn-bg)') + ';"><div class="chat-sender">' + (st.dealOk ? 'Samira (akkoord)' : 'Samira reageert op jouw voorstel') + '</div>' + esc(st.dealReply) + '</div>';
+        }
+        body += '</div>';
+
+        body += '<p class="step-instruction">Stel zelf <strong>één concrete, haalbare afspraak</strong> samen uit de drie bouwstenen en klik op <strong>Afspraak vastleggen</strong>.</p>';
+        body += '<div class="builder-preview' + (st.dealOk ? ' is-ok anim-pop' : (st.dealChecked && !st.dealOk ? ' is-err' : '')) + '"><strong>Afspraak:</strong> ' +
+          esc(wObj ? wObj.preview : '[kies wat]') + ', ' +
+          esc(wnObj ? wnObj.preview : '[kies wanneer]') + ', ' +
+          esc(rObj ? rObj.preview : '[kies eigen regie]') + '.</div>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">1. Wat (haalbare actie)</div><div class="pill-choices">' +
+          db.wat.map(function(o) {
+            var cls = st.dealWat === o.id ? (st.dealChecked ? (o.ok ? ' state-ok' : ' state-err') : ' selected') : '';
+            return '<button type="button" class="choice-pill' + cls + '" data-action="deal-wat" data-val="' + o.id + '">' + esc(o.t) + '</button>';
+          }).join('') + '</div></div>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">2. Wanneer (passend in rooster)</div><div class="pill-choices">' +
+          db.wanneer.map(function(o) {
+            var cls = st.dealWanneer === o.id ? (st.dealChecked ? (o.ok ? ' state-ok' : ' state-err') : ' selected') : '';
+            return '<button type="button" class="choice-pill' + cls + '" data-action="deal-wanneer" data-val="' + o.id + '">' + esc(o.t) + '</button>';
+          }).join('') + '</div></div>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">3. Eigen regie &amp; vervolg</div><div class="pill-choices">' +
+          db.regie.map(function(o) {
+            var cls = st.dealRegie === o.id ? (st.dealChecked ? (o.ok ? ' state-ok' : ' state-err') : ' selected') : '';
+            return '<button type="button" class="choice-pill' + cls + '" data-action="deal-regie" data-val="' + o.id + '">' + esc(o.t) + '</button>';
+          }).join('') + '</div></div>';
+
+        body += '<div style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-small" data-action="check-deal"' + (allPicked ? '' : ' disabled') + '>Afspraak vastleggen</button></div>';
+        footer = '<span class="metric-pill ' + (st.dealOk ? 'is-ok' : 'is-info') + '">' + (st.dealOk ? '✓ Afspraak vastgelegd met eigen regie' : (allPicked ? 'Klik op Afspraak vastleggen' : 'Kies alle 3 bouwstenen')) + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="finish"' + (st.dealOk ? '' : ' disabled') + '>Oefening 4 afronden ✓</button>';
       }
-      return { body: body, footer: footer };
+      return { body: body, footer: footer, hint: cs.hints[st.step] };
     },
     handleAction: function(st, el) {
       var act = el.getAttribute('data-action');
       var val = el.getAttribute('data-val');
+      var cs = this.cases[st.caseKey];
       if (act === 'coach') {
         var idx = st.step - 1;
-        var rd = this.rounds[idx];
+        var rd = cs.rounds[idx];
         var obj = rd.opts.filter(function(o){ return o.id === val; })[0];
         st.prevSfeer = st.sfeer; st.prevRegie = st.regie; st.prevMotivatie = st.motivatie;
         st.picks[idx] = val;
@@ -1545,6 +1952,8 @@ button:disabled {
             st.transcript.push({ tag: rd.tag, samira: rd.samira, advisor: obj.t });
           }
           st.solved[idx] = true;
+          st.lastBranch = null;
+          st.noteText = obj.noteText;
           st.feedback = { type: 'ok', title: 'Effectieve gesprekstechniek (' + rd.phase + ')', text: obj.fb };
           AmstellandApp.playTone('ok');
         } else {
@@ -1552,15 +1961,52 @@ button:disabled {
           st.sfeer = Math.max(25, st.sfeer + obj.sDelta);
           st.regie = Math.max(20, st.regie + obj.rDelta);
           st.motivatie = Math.max(25, st.motivatie + obj.mDelta);
-          st.feedback = { type: 'err', title: 'Gesprek hapert — herstel je reactie', text: obj.fb };
+          st.lastBranch = { advisor: obj.t, samira: obj.samiraReply };
+          st.noteText = obj.noteText;
+          st.feedback = { type: 'err', title: 'Samira reageert terughoudend — herstel je reactie', text: obj.fb };
+          AmstellandApp.playTone('err');
+        }
+      } else if (act === 'deal-wat') { st.dealWat = val; st.dealChecked = false; st.dealOk = false; st.feedback = null; }
+      else if (act === 'deal-wanneer') { st.dealWanneer = val; st.dealChecked = false; st.dealOk = false; st.feedback = null; }
+      else if (act === 'deal-regie') { st.dealRegie = val; st.dealChecked = false; st.dealOk = false; st.feedback = null; }
+      else if (act === 'check-deal') {
+        var db = cs.dealBlocks;
+        var wObj = db.wat.filter(function(x){ return x.id === st.dealWat; })[0];
+        var wnObj = db.wanneer.filter(function(x){ return x.id === st.dealWanneer; })[0];
+        var rObj = db.regie.filter(function(x){ return x.id === st.dealRegie; })[0];
+        if (!wObj || !wnObj || !rObj) return null;
+        st.prevSfeer = st.sfeer; st.prevRegie = st.regie; st.prevMotivatie = st.motivatie;
+        st.dealChecked = true;
+        if (wObj.ok && wnObj.ok && rObj.ok) {
+          st.dealOk = true;
+          st.solved[4] = true;
+          st.sfeer = Math.min(100, st.sfeer + 10);
+          st.regie = Math.min(100, st.regie + 15);
+          st.motivatie = Math.min(100, st.motivatie + 12);
+          st.dealReply = '“Ja, deze afspraak past precies bij mijn week en ik houd zelf de regie. Fijn gesprek!”';
+          st.noteText = '✓ Afspraak: ' + wObj.preview;
+          st.feedback = { type: 'ok', title: 'Concrete afspraak vastgelegd!', text: 'Sterke afronding: haalbare actie op het juiste moment én met eigenaarschap bij Samira.' };
+          AmstellandApp.playTone('ok');
+        } else {
+          st.errors++;
+          st.dealOk = false;
+          st.sfeer = Math.max(25, st.sfeer - 8);
+          st.regie = Math.max(20, st.regie - 14);
+          st.motivatie = Math.max(25, st.motivatie - 10);
+          var bad = !wObj.ok ? wObj : (!wnObj.ok ? wnObj : rObj);
+          st.dealReply = bad.reply;
+          st.noteText = 'Afspraak bijstellen op reactie';
+          st.feedback = { type: 'err', title: 'Afspraak past nog niet — stel bij op Samira’s reactie', text: 'Lees Samira’s reactie hierboven en vervang het onderdeel dat te zwaar, te vrijblijvend of te sturend is.' };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'next') {
         st.step++;
+        st.hintOpen = false;
+        st.lastBranch = null;
         st.feedback = null;
         return 'step-change';
       } else if (act === 'finish') {
-        if (st.solved[4]) {
+        if (st.dealOk) {
           st.done = true;
           st.feedback = null;
           AmstellandApp.playTone('finish');
@@ -1635,16 +2081,15 @@ button:disabled {
     var score = ex.calcScore(st);
     var passed = score >= 80 && ex.boundariesResolved(st);
     var nameDisplay = st.studentName.trim() || 'Naam student (vul hierboven in)';
+    var caseLabel = (ex.cases && st.caseKey && ex.cases[st.caseKey]) ? ' · ' + ex.cases[st.caseKey].label : '';
 
     if (!passed) {
       var missed = [];
-      var stepTiles = ex.stepsData.map(function(s, idx) {
-        var kA = 'q' + (idx * 2), kB = 'q' + (idx * 2 + 1);
-        var pts = (st.ans[kA].firstTryOk ? 10 : 0) + (st.ans[kB].firstTryOk ? 10 : 0);
-        s.items.forEach(function(it) {
-          if (st.ans[it.key].firstTryOk === false) missed.push(it.q);
-        });
-        return '<div class="fail-step-tile ' + (pts === 20 ? 'ok' : 'warn') + '"><strong>' + esc(s.reportTitle) + '</strong><div>' + (pts === 20 ? '✓ 20/20%' : '! ' + pts + '/20% — oefen nogmaals') + '</div></div>';
+      var breakdown = ex.getStepBreakdown ? ex.getStepBreakdown(st) : [];
+      var stepTiles = breakdown.map(function(s) {
+        s.missed.forEach(function(m) { missed.push(m); });
+        var isFull = s.pts === s.maxPts;
+        return '<div class="fail-step-tile ' + (isFull ? 'ok' : 'warn') + '"><strong>' + esc(s.title) + '</strong><div>' + (isFull ? '✓ ' + s.pts + '/' + s.maxPts + '%' : '! ' + s.pts + '/' + s.maxPts + '% — oefen nogmaals') + '</div></div>';
       }).join('');
 
       return '<div class="summary-box not-passed anim-fade" role="region" aria-label="Uitslag onder 80 procent" tabindex="-1">' +
@@ -1679,7 +2124,7 @@ button:disabled {
         '<p class="cert-subtitle">MBO College Amstelland · ROC van Amsterdam · Kwalificatiedossier KD 23396 · Opleiding 25995 (niv. 4)</p>' +
         '<div class="cert-student-name" id="cert-name-output">' + esc(nameDisplay) + '</div>' +
         '<div class="cert-meta-grid">' +
-          '<div class="cert-meta-item"><span>Opdracht</span><strong>Afsluitende oefencasus Samira (oef. 6)</strong></div>' +
+          '<div class="cert-meta-item"><span>Opdracht</span><strong>Eindcasus Samira (oef. 6' + esc(caseLabel) + ')</strong></div>' +
           '<div class="cert-meta-item"><span>Werkproces</span><strong>B1-K2-W4 (integraal B1-K1/K2)</strong></div>' +
           '<div class="cert-meta-item"><span>Behaalde score</span><strong>' + score + '% (grens: ≥ 80%)</strong></div>' +
           '<div class="cert-meta-item"><span>Fouten / Beroepsgrens</span><strong>' + st.errors + ' fout(en) · Hersteld ✓</strong></div>' +
@@ -1696,8 +2141,9 @@ button:disabled {
     renderHeaderControls(isMenuHost ? 'menu-exercise' : 'standalone');
 
     var pct = st.done ? 100 : Math.round(((st.step - 1) / ex.totalSteps) * 100);
+    var examProg = ex.getProgressLabel ? ex.getProgressLabel(st) : (ex.countResolved ? ex.countResolved(st) + '/10' : '');
     var scoreHtml = ex.isExam
-      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + ex.countResolved(st) + '/10)</span>'
+      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + examProg + ')</span>'
       : '';
 
     var boundaryPill = '';
@@ -1716,6 +2162,18 @@ button:disabled {
       return '<div class="glossary-item"><strong>' + esc(g.term) + ':</strong> ' + esc(g.def) + '</div>';
     }).join('');
 
+    var caseText = ex.getCaseText ? ex.getCaseText(st) : ex.caseText;
+    var caseSwitchHtml = '';
+    if (ex.cases) {
+      var keys = Object.keys(ex.cases);
+      caseSwitchHtml = '<div class="case-switch-bar" role="group" aria-label="Kies casus of week">' +
+        keys.map(function(k) {
+          var isAct = st.caseKey === k;
+          return '<button type="button" class="case-btn' + (isAct ? ' active' : '') + '" data-action="switch-case" data-val="' + esc(k) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' + esc(ex.cases[k].label) + '</button>';
+        }).join('') +
+      '</div>';
+    }
+
     var mainWork = '';
     if (st.done) {
       if (ex.isExam) {
@@ -1733,7 +2191,14 @@ button:disabled {
       }
     } else {
       var stepObj = ex.renderStep(st);
-      // Één krachtig beroepsgrens-blok (geen twee rode blokken onder elkaar!)
+      var hintBlock = '';
+      if (stepObj.hint) {
+        hintBlock = '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-secondary btn-small" id="btn-toggle-hint" data-action="toggle-hint" aria-expanded="' + (st.hintOpen ? 'true' : 'false') + '">' + (st.hintOpen ? 'Hint verbergen' : 'Hint tonen') + '</button>' +
+        '</div>' +
+        (st.hintOpen ? '<div class="hint-box anim-fade" role="note"><strong>Hint:</strong> ' + esc(stepObj.hint) + '</div>' : '');
+      }
+
       var feedbackBlock = '';
       if (st.boundaryBlocked && stepObj.boundaryMsg) {
         var detail = (st.feedback && st.feedback.type === 'err') ? st.feedback.text : '';
@@ -1756,6 +2221,7 @@ button:disabled {
         '</div>' +
         '<div class="card' + stepAnim + '" style="margin-bottom:0;">' +
           stepObj.body +
+          hintBlock +
           feedbackBlock +
           '<div class="step-footer">' + stepObj.footer + '</div>' +
         '</div>' +
@@ -1780,7 +2246,7 @@ button:disabled {
         '<strong>Vaktaal &amp; kernbegrippen (altijd zonder zweven leesbaar)</strong>' +
         '<div class="glossary-grid">' + glossaryItems + '</div>' +
       '</div>' +
-      '<div class="case-strip no-print"><strong>Casus Samira:</strong> ' + esc(ex.caseText) + '</div>' +
+      '<div class="case-strip no-print"><div class="case-strip-text"><strong>Casus Samira:</strong> ' + esc(caseText) + '</div>' + caseSwitchHtml + '</div>' +
       mainWork;
 
     // Begrippen-knop
@@ -1798,8 +2264,18 @@ button:disabled {
         var act = btn.getAttribute('data-action');
         var dVal = btn.getAttribute('data-val');
         if (act === 'restart') {
-          currentState = ex.createState();
+          currentState = ex.createState(st.caseKey);
           renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'switch-case') {
+          currentState = ex.createState(dVal);
+          renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'toggle-hint') {
+          st.hintOpen = !st.hintOpen;
+          renderExerciseView(ex, st, isMenuHost, 'hint');
           return;
         }
         if (act === 'backmenu' && isMenuHost) {
@@ -1888,6 +2364,9 @@ button:disabled {
     } else if (focusIntent === 'glossary') {
       var g = document.getElementById('btn-glossary');
       if (g) g.focus({ preventScroll: true });
+    } else if (focusIntent === 'hint') {
+      var hb = document.getElementById('btn-toggle-hint');
+      if (hb) hb.focus({ preventScroll: true });
     } else if (focusIntent === 'keep-temp' && lastDelta) {
       var tb = root.querySelector('button[data-action="temp-delta"][data-val="' + lastDelta + '"]');
       if (tb) tb.focus({ preventScroll: true });

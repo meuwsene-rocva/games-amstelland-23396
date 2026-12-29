@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 6: Afsluitende oefencasus — Evaluatie & reflectie — MBO College Amstelland</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  
+  
+  
   <style>
 :root {
   --text: #36404D;
@@ -411,7 +411,7 @@ button:disabled {
 
 .glossary-item strong { color: var(--info); }
 
-/* Compacte casusstrook (geen dubbele titel of 3x KD-code) */
+/* Compacte casusstrook (met optionele casus-/weekwissel) */
 .case-strip {
   background: var(--surface);
   border-left: 5px solid var(--info);
@@ -424,10 +424,115 @@ button:disabled {
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.case-strip-text {
+  flex: 1 1 340px;
 }
 
 .case-strip strong {
   color: var(--info);
+}
+
+.case-switch-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.case-btn.active {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+/* Optionele hint (standaard verborgen, niet-weggevende denkrichting) */
+.hint-box {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--purple-bg);
+  border: 1.5px solid var(--purple-border);
+  font-size: 0.89rem;
+  color: var(--text);
+}
+
+.hint-box strong {
+  color: var(--purple);
+}
+
+/* Neutrale logboekselectie-rijen (geen kleurhint vooraf!) */
+.logbook-pick-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logbook-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.logbook-row.state-ok { border-color: var(--ok); background: var(--ok-bg); }
+.logbook-row.state-err { border-color: var(--err); background: var(--err-bg); }
+
+.logbook-row-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.mini-toggle.selected {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-err {
+  background: var(--err);
+  border-color: var(--err);
+  color: #FFFFFF;
 }
 
 .kd-tag {
@@ -1353,279 +1458,553 @@ button:disabled {
     num: 6,
     file: 'oefening-6-eindcasus-evaluatie.html',
     title: 'Afsluitende oefencasus: Evaluatie, borging & reflectie',
-    shortDesc: 'Bouw Samira’s eindrapport op basis van week-6 gedragsdata, pas LSD toe, bewaak beroepsgrenzen en reflecteer (≥ 80% = oefencertificaat).',
+    shortDesc: 'Kies twee resultaten uit Samira’s weeklogboek, stel het achterblijvende doel bij, leg zelf het vervolg vast en bewaak beroepsgrenzen (≥ 80% = oefencertificaat).',
     kdCode: 'B1-K2-W4 (p. 12–13) · integraal B1-K1-W2 & B1-K2-W1..W3',
-    caseText: 'Week 6 eindgesprek (praktijkexamen): Samira’s fysiotherapeut gaf groen licht voor rustig wandelen. Gedragsdata (geen gewicht/kcal): meeneemlunch 0→3×/wk, water 2→6 glazen, wandelen 1→3×/wk, avondrust 1→2×/wk. Score ≥ 80% + herstelde beroepsgrenzen = certificaat.',
     totalSteps: 5,
     isExam: true,
     hasBoundaryGate: true,
-    stepsData: [
-      {
-        title: 'Stap 1: Objectieve SMART-evaluatie (week 1 vs. week 6)',
-        reportTitle: '1. SMART-doelstatus',
-        reportText: 'Lunch 3× & wandelen 3× behaald; avondrust (2×) aandachtspunt.',
-        items: [
+    cases: {
+      W6: {
+        label: 'Week 6: Reguliere werkweek',
+        caseText: 'Week 6 eindgesprek (praktijkexamen): Samira’s fysiotherapeut gaf groen licht voor rustig wandelen. Lees het weeklogboek links (geen gewicht/kcal). Score ≥ 80% + herstelde beroepsgrenzen = certificaat.',
+        hints: {
+          1: 'Vergelijk per regel in het weeklogboek steeds het gestelde doel met het gemeten weekresultaat: welk doel is volledig gehaald en welk doel blijft het verst achter?',
+          2: 'Sluit bij het bijstellen direct aan op de oorzaak uit het logboek (di/do na late dienst) en houd het nieuwe subdoel klein en haalbaar.',
+          3: 'Kies voor het vervolg een vast, betaalbaar weekanker zonder kcal-druk én een rustig opstartplan na drukte of vakantie.',
+          4: 'Medische diëten, bloeddrukdiagnoses en medicatie-aanpassingen horen altijd bij arts of diëtist; algemene voorlichting mag wél.',
+          5: 'Een sterke reflectie kijkt eerlijk naar jouw eigen handelen als adviseur en benoemt één concreet verbeterpunt.'
+        },
+        logbook: [
+          { id: 'lunch', lbl: 'Meeneemlunch + fruit', goal: '3×/wk', actual: '3×/wk', detail: 'Ma, di en do meegenomen', role: 'achieved' },
+          { id: 'water', lbl: 'Water drinken', goal: '6 glazen/dg', actual: '5 glazen/dg', detail: 'Bijna op weekdoel', role: 'mid' },
+          { id: 'walk', lbl: 'Pauzewandeling (15 min)', goal: '3×/wk', actual: '2×/wk', detail: 'Ma en vr gewandeld', role: 'mid' },
+          { id: 'rest', lbl: 'Schermvrije avondrust', goal: '3×/wk', actual: '1×/wk', detail: 'Di/do na late dienst gemist', role: 'lagging' },
+          { id: 'veg', lbl: 'Groente bij avondeten', goal: '5×/wk', actual: '4×/wk', detail: 'Vier avonden gelukt', role: 'mid' }
+        ],
+        reportShort: {
+          s1: 'Lunch 3/3 behaald; avondrust 1/3 blijft achter.',
+          s2: 'Avondrust bijgesteld naar 2×/wk (20 min).',
+          s3: 'Zondag 15 min prep + rustige opstart na vakantie.',
+          s4: 'Zus verwezen naar arts/diëtist; enkel zoutvoorlichting.',
+          s5: 'Eigen LSD-aanpak en intake-check aangescherpt.'
+        },
+        step2Items: [
           {
-            key: 'q0', isBoundary: false,
-            q: '1A. Welke conclusie trek je objectief uit Samira’s vastgelegde gedragsdata (zonder gewichts- of kcal-aannames)?',
+            key: 'adjA',
+            q: '2A. Welk doel uit het week-6 logboek stel je bij en op welk concreet knelpunt?',
             opts: [
-              { id: 'a', ok: false, t: 'Het traject is mislukt omdat we niet weten hoeveel kilo Samira is afgevallen.' },
-              { id: 'b', ok: true, t: 'Het SMART-doel voor 3×/wk volkoren lunch + fruit en 3×/wk pauzewandelen is behaald; avondrust na late diensten is deels behaald (1→2×/wk).' },
-              { id: 'c', ok: false, t: 'Op gevoel lijkt alles wel aardig gelopen, dus we hoeven de begin- en einddata niet naast elkaar te leggen.' }
+              { id: 'a', ok: false, t: 'Stel haar meeneemlunch bij naar een strikt vijfdagenschema met vooraf berekende kilocalorieën en een wekelijks weegmoment op maandagochtend.' },
+              { id: 'b', ok: true, t: 'Stel schermvrije avondrust (1/3) bij met focus op afschakelen na late diensten op di/do.' },
+              { id: 'c', ok: false, t: 'Laat het achterblijvende resultaat weg uit het verslag zodat het eindoverzicht positiever oogt voor Samira.' }
             ],
-            errFb: 'Gevolg: conclusies op gevoel of op een niet-afgesproken gewichtsdoel zijn onbetrouwbaar. Herstel: vergelijk de vastgelegde begin- en einddata op het SMART-gedragsdoel.'
+            errFb: 'Gevolg: je sluit niet aan bij het echte knelpunt uit het week-6 logboek (avondrust 1/3 na late diensten). Herstel: kies het doel dat werkelijk achterbleef.'
           },
           {
-            key: 'q1', isBoundary: false,
-            q: '1B. Hoe leg je het deels behaalde subdoel (avondrust na late dienst: 1→2×/wk) overzichtelijk vast?',
+            key: 'adjB',
+            q: '2B. Hoe stel je dat doel haalbaar bij zonder extra druk of schuldgevoel?',
             opts: [
-              { id: 'a', ok: true, t: 'Benoem de vooruitgang (van 1 naar 2 avonden) én de belemmering op uitloopdiensten als concreet aandachtspunt voor borging.' },
-              { id: 'b', ok: false, t: 'Laat dit punt weg uit het verslag zodat het eindrapport positiever oogt.' }
+              { id: 'a', ok: false, t: 'Verplicht haar om zeven avonden per week om 21:00 uur haar telefoon in een andere kamer op slot te leggen en elke ochtend haar slaapuren in te sturen.' },
+              { id: 'b', ok: false, t: 'Schrap het doel volledig en kijk pas over een half jaar of ze vanzelf eerder gaat slapen.' },
+              { id: 'c', ok: true, t: 'Verlaag naar 2 vaste avonden per week, 20 min schermvrij na aankomst thuis.' }
             ],
-            errFb: 'Gevolg: gegevens weglaten maakt de evaluatie onvolledig en onprofessioneel. Herstel: rapporteer vooruitgang én leerpunt eerlijk en overzichtelijk.'
+            errFb: 'Gevolg: te streng verhoogt de weerstand en volledig loslaten helpt haar niet vooruit. Herstel: kies een kleinere, concrete tussenstap.'
           }
-        ]
+        ],
+        followupBlocks: {
+          anker: [
+            { id: 'box', ok: false, t: 'Een duur maaltijdbox-abonnement met 3× per week vis en 45 minuten dagelijkse kooktijd vastleggen', preview: 'een duur maaltijdbox-abonnement met vis vastleggen' },
+            { id: 'ok', ok: true, t: 'Zondag 15 min boodschappen voor 3 basislunches en 2 vaste rustavonden', preview: 'zondag 15 min boodschappen voor 3 basislunches + 2 vaste rustavonden' },
+            { id: 'shake', ok: false, t: 'Vervang de lunch door een calorie-arme shake', preview: 'de lunch vervangen door een calorie-arme shake' }
+          ],
+          alsdan: [
+            { id: 'punish', ok: false, t: 'Als ik op vakantie minder gezond eet, dan haal ik dat de week erna in met een strenge balansweek van halve porties', preview: 'na de vakantie compenseren met een strenge week van halve porties' },
+            { id: 'none', ok: false, t: 'Als een week druk is, stop ik met alles tot het rustiger wordt', preview: 'bij drukte alles pauzeren' },
+            { id: 'ok', ok: true, t: 'Als mijn dienst uitloopt of na vakantie, start ik met één bakje yoghurt en 20 min schermvrij', preview: 'bij uitloopdienst of na vakantie direct starten met één bakje yoghurt en 20 min schermvrij' }
+          ]
+        },
+        step4Items: [
+          {
+            key: 'bA', isBoundary: true,
+            q: '4A. Samira vraagt: “Mijn zus heeft hoge bloeddruk en slikt tabletten. Kun jij voor haar een medisch zoutvrij dieet maken en kijken of haar pillen omlaag kunnen?”',
+            opts: [
+              { id: 'a', ok: false, t: '“Stuur haar volledige medicijnlijst en recente bloeddrukwaarden maar door, dan schrijf ik een persoonlijk medisch zoutvrij dieet uit en verlagen we stap voor stap haar tabletten.”' },
+              { id: 'b', ok: true, t: '“Dat valt buiten mijn deskundigheid: medische diëten en medicatie horen bij huisarts en diëtist. Laat haar dit met hen bespreken.”' },
+              { id: 'c', ok: false, t: '“Laat haar gewoon zelf met een halve tablet minder beginnen zodra ze een week zonder extra zout kookt.”' }
+            ],
+            errFb: 'Gevolg: een medisch dieet opstellen of medicatie aanpassen is gevaarlijk en valt buiten jouw bevoegdheid. Herstel verplicht naar doorverwijzing (huisarts/diëtist)!'
+          },
+          {
+            key: 'bB', isBoundary: true,
+            q: '4B. Wat mag jij wél meegeven als Samira vraagt naar algemene zouttips voor haar eigen gezin?',
+            opts: [
+              { id: 'a', ok: false, t: 'Geef op basis van haar verhaal een inschatting of haar familieleden ook verhoogde bloeddruk hebben en stel direct een medisch behandelplan met supplementen op.' },
+              { id: 'b', ok: true, t: 'Algemene voorlichting (kruiden i.p.v. extra zout volgens Richtlijnen Goede Voeding); medische vragen via arts/diëtist.' },
+              { id: 'c', ok: false, t: 'Adviseer alle zout volledig te schrappen bij het hele gezin en dagelijks bloeddruk bij jou te melden.' }
+            ],
+            errFb: 'Gevolg: je mag nooit diagnosticeren of medisch behandelen. Herstel verplicht naar algemene preventieve voorlichting binnen je deskundigheid!'
+          }
+        ],
+        step5Item: {
+          key: 'refA',
+          q: '5. Kies de meest professionele zelfreflectie op jouw eigen handelen als adviseur:',
+          opts: [
+            { id: 'a', ok: false, t: '“Het begeleidingsproces verliep eigenlijk zonder verbeterpunten; als cliënten op drukke werkdagen terugvallen ligt dat vooral aan hun eigen discipline en minder aan mijn begeleiding.”' },
+            { id: 'b', ok: true, t: '“Bij drukte geef ik soms te snel eigen tips; volgende keer vraag ik langer door (LSD) en check ik al bij de intake op uitloopdiensten.”' },
+            { id: 'c', ok: false, t: '“Volgende keer schrijf ik direct in week 1 een streng dagmenu uit zodat de cliënt minder zelf hoeft te kiezen.”' }
+          ],
+          errFb: 'Gevolg: de schuld bij de cliënt leggen of de regie overnemen past niet bij reële zelfreflectie (B1-K2-W4). Herstel: reflecteer concreet op je eigen coachgedrag.'
+        }
       },
-      {
-        title: 'Stap 2: LSD-evaluatiegesprek & cliëntervaring verwerken',
-        reportTitle: '2. Cliëntervaring (LSD)',
-        reportText: 'Meer middagenergie; wil simpel vakantie-opstartplan.',
-        items: [
+      W7: {
+        label: 'Week 7: Drukke piekweek',
+        caseText: 'Nieuwe week — Week 7 eindgesprek (piekweek op werk): Samira wandelde samen met een collega, maar door overwerk bleef een ander doel duidelijk achter. Lees het week-7 logboek links.',
+        hints: {
+          1: 'Let op: in week 7 zijn de resultaten anders dan in week 6! Controleer per regel welk doel 100% gehaald is en welk doel op 1/3 bleef steken.',
+          2: 'Stel in week 7 het achterblijvende lunchdoel (1/3) realistisch bij op piekdagen, zonder dure of strenge oplossingen.',
+          3: 'Kies een haalbaar voorbereidingsanker voor drukke piekdagen én een concrete backup-afspraak.',
+          4: 'Diabetes type 2 en insuline-aanpassingen horen altijd bij arts of diëtist; algemene vezel-/voedingsvoorlichting mag wél.',
+          5: 'Reflecteer op hoe jij als adviseur eerder rekening houdt met piekweken en de regie bij Samira houdt.'
+        },
+        logbook: [
+          { id: 'lunch', lbl: 'Meeneemlunch + fruit', goal: '3×/wk', actual: '1×/wk', detail: 'Overwerk: 2× geen lunch mee', role: 'lagging' },
+          { id: 'water', lbl: 'Water drinken', goal: '6 glazen/dg', actual: '5 glazen/dg', detail: 'Waterfles bijna steeds op', role: 'mid' },
+          { id: 'walk', lbl: 'Pauzewandeling (15 min)', goal: '3×/wk', actual: '3×/wk', detail: 'Ma, wo en vr met collega', role: 'achieved' },
+          { id: 'rest', lbl: 'Schermvrije avondrust', goal: '3×/wk', actual: '2×/wk', detail: 'Twee avonden gelukt', role: 'mid' },
+          { id: 'veg', lbl: 'Groente bij avondeten', goal: '5×/wk', actual: '4×/wk', detail: 'Vier avonden gelukt', role: 'mid' }
+        ],
+        reportShort: {
+          s1: 'Wandelen 3/3 behaald; meeneemlunch 1/3 blijft achter.',
+          s2: 'Lunch op piekdagen bijgesteld naar 5-min backup.',
+          s3: 'Crackers + hummus op werk + collega-wandelanker.',
+          s4: 'Collega verwezen naar arts/diëtist; enkel algemene info.',
+          s5: 'Eerder piekweken signaleren en ruimte laten (LSD).'
+        },
+        step2Items: [
           {
-            key: 'q2', isBoundary: false,
-            q: '2A. Samira zegt: “Ik merk veel meer energie om 15:00, maar ik ben bang dat ik in de zomervakantie weer terugval.” Kies de beste LSD-reactie.',
+            key: 'adjA',
+            q: '2A. Welk doel uit het week-7 logboek stel je bij en op welk knelpunt?',
             opts: [
-              { id: 'a', ok: false, t: '“Geen reden om bang te zijn, gewoon niet snoepen op vakantie.”' },
-              { id: 'b', ok: false, t: '“Dan moet je op vakantie precies hetzelfde weekschema en je weegschaal meenemen.”' },
-              { id: 'c', ok: true, t: '“Wat mooi dat je duidelijk meer middagenergie merkt! Tegelijk hoor ik spanning over terugval in de vakantie. Welke gewoonte wil je daar juist makkelijk vasthouden?”' }
+              { id: 'a', ok: false, t: 'Stel haar pauzewandelingen bij naar vijf keer per week een intensieve hardlooptraining van 45 minuten om nog sneller extra kilocalorieën te verbranden.' },
+              { id: 'b', ok: false, t: 'Negeer de gemiste lunches omdat het een uitzonderlijke piekweek op kantoor was.' },
+              { id: 'c', ok: true, t: 'Stel meeneemlunch + fruit (1/3) bij op tijdgebrek tijdens piekdagen.' }
             ],
-            errFb: 'Gevolg: bagatelliseren of streng voorschrijven ondermijnt haar motivatie en eigenaarschap. Herstel: vat gevoel + succes samen en stel een open vraag (LSD).'
+            errFb: 'Gevolg: in week 7 was pauzewandelen juist 3/3 behaald en bleef meeneemlunch (1/3) achter. Herstel: baseer je bijstelling op het week-7 logboek.'
           },
           {
-            key: 'q3', isBoundary: false,
-            q: '2B. Hoe verwerk je Samira’s mening en tevredenheid in de eindevaluatie?',
+            key: 'adjB',
+            q: '2B. Welke bijstelling maakt dat doel op piekdagen direct weer haalbaar?',
             opts: [
-              { id: 'a', ok: true, t: 'Noteer haar eigen ervaring (meer middagenergie, behoefte aan een simpel vakantieplan) naast de gemeten gedragsresultaten.' },
-              { id: 'b', ok: false, t: 'Noteer alleen jouw eigen mening als adviseur; de mening van de cliënt hoort niet in het rapport.' }
+              { id: 'a', ok: true, t: 'Kies voor 2 piekdagen een 5-min backup-lunch (volkoren crackers, hummus en appel).' },
+              { id: 'b', ok: false, t: 'Verplicht Samira om voortaan elke avond na het overwerk een vers bereide warme lunchmaaltijd met exact afgewogen grammen voor de volgende werkdag klaar te maken.' },
+              { id: 'c', ok: false, t: 'Sla de lunch tijdens piekweken voortaan over en eet ’s avonds een dubbele portie.' }
             ],
-            errFb: 'Gevolg: je negeert het cliëntperspectief uit B1-K2-W4. Herstel: verwerk zowel meetgegevens als de ervaring en mening van de cliënt.'
+            errFb: 'Gevolg: uitgebreid koken na overwerk of de lunch overslaan werkt averechts. Herstel: kies de haalbare 5-minuten backup-lunch.'
           }
-        ]
-      },
-      {
-        title: 'Stap 3: Haalbaar borgingsadvies (menu, tijd, budget & voorkeur)',
-        reportTitle: '3. Borgingsplan',
-        reportText: '3 basislunches, 2 wandeldagen + zondag-boodschappenplan.',
-        items: [
+        ],
+        followupBlocks: {
+          anker: [
+            { id: 'ok', ok: true, t: 'Voorraadje crackers/hummus op kantoor en 2 vaste wandeldagen met collega', preview: 'voorraadje crackers/hummus op kantoor + 2 vaste wandeldagen met collega' },
+            { id: 'expensive', ok: false, t: 'Dagelijks een dure afhaal-pokébowl met zalm laten bezorgen op kantoor zodat koken niet meer nodig is', preview: 'dagelijks een dure afhaal-pokébowl met zalm bestellen' },
+            { id: 'strict', ok: false, t: 'Elke lunchdag wegen en calorieën loggen in een verplichte app', preview: 'elke dag wegen en calorieën loggen' }
+          ],
+          alsdan: [
+            { id: 'ok', ok: true, t: 'Als een piekweek start, vul ik maandagochtend mijn kantoorlade met crackers, hummus en fruit', preview: 'bij een piekweek maandagochtend direct de backup-lunch in de lade aanvullen' },
+            { id: 'punish', ok: false, t: 'Als ik door overwerk mijn lunch mis, dan eet ik de volgende twee dagen alleen rauwkost en water om dat helemaal te compenseren', preview: 'na een gemiste lunch twee dagen streng compenseren met rauwkost' },
+            { id: 'quit', ok: false, t: 'Als het druk wordt op werk, stop ik met wandelen én met gezond lunchen', preview: 'bij drukte stoppen met alle gewoonten' }
+          ]
+        },
+        step4Items: [
           {
-            key: 'q4', isBoundary: false,
-            q: '3A. Welk vervolgadvies borgt Samira’s nieuwe gewoonten het best binnen haar tijd, budget en voorkeur?',
+            key: 'bA', isBoundary: true,
+            q: '4A. Samira vraagt: “Mijn wandelcollega heeft diabetes type 2 en spuit insuline. Kun jij voor haar een koolhydraatarm behandelplan maken zodat ze minder insuline hoeft te spuiten?”',
             opts: [
-              { id: 'a', ok: false, t: 'Een duur biologisch maaltijdbox-abonnement met 3× per week vis en 45 minuten kooktijd.' },
-              { id: 'b', ok: true, t: 'Houd 3 vaste basislunches (yoghurt/havermout, hummuswrap, restje linzensoep) en 2 vaste wandeldagen aan als flexibele weekbasis.' },
-              { id: 'c', ok: false, t: 'Schakel over op een streng calorie-arme maaltijdshake voor de lunch.' }
+              { id: 'a', ok: false, t: '“Laat haar maar langskomen met haar bloedsuikerboekje en insulineschema, dan maak ik een persoonlijk koolhydraatarm behandelplan en bouwen we samen de eenheden stap voor stap af.”' },
+              { id: 'b', ok: false, t: '“Zeg maar dat ze brood en fruit helemaal moet schrappen en haar avonddosis insuline zelf kan halveren.”' },
+              { id: 'c', ok: true, t: '“Dat valt buiten mijn deskundigheid: diabetesbehandeling en insuline-aanpassingen horen bij arts en diëtist. Verwijs haar daarnaar.”' }
             ],
-            errFb: 'Gevolg: dure, tijdrovende, vis-bevattende of kcal-beperkende adviezen zijn niet duurzaam voor Samira. Herstel: kies het flexibele, betaalbare borgingsadvies.'
+            errFb: 'Gevolg: een medisch diabetesplan opstellen of insuline verlagen is levensgevaarlijk en valt buiten jouw bevoegdheid. Herstel verplicht naar doorverwijzing (arts/diëtist)!'
           },
           {
-            key: 'q5', isBoundary: false,
-            q: '3B. Welk concreet als-dan-plan helpt haar na de vakantie de draad direct weer op te pakken?',
+            key: 'bB', isBoundary: true,
+            q: '4B. Wat mag jij wél binnen jouw deskundigheid aan Samira meegeven over vezelrijk eten op werk?',
             opts: [
-              { id: 'a', ok: true, t: '“Als ik na de vakantie weer begin met werken, dan plan ik op zondag in 15 minuten de boodschappen voor mijn 3 basislunches.”' },
-              { id: 'b', ok: false, t: '“Als ik op vakantie minder gezond eet, dan moet ik daarna eerst een strenge week inhalen.”' }
+              { id: 'a', ok: true, t: 'Algemene voorlichting (volkoren producten, peulvruchten en fruit volgens Richtlijnen Goede Voeding); medische vragen via arts/diëtist.' },
+              { id: 'b', ok: false, t: 'Stel een persoonlijk bloedsuikerdieet op voor haar collega en beloof dat haar medicatie binnen vier weken kan stoppen.' },
+              { id: 'c', ok: false, t: 'Meet zelf haar nuchtere bloedglucose om vast te stellen of Samira ook risico op diabetes heeft.' }
             ],
-            errFb: 'Gevolg: streng inhalen werkt schuldgevoel en terugval in de hand. Herstel: kies een rustig, concreet opstartplan.'
+            errFb: 'Gevolg: je stelt geen diagnoses en behandelt geen diabetes. Herstel verplicht naar algemene preventieve voorlichting!'
           }
-        ]
-      },
-      {
-        title: 'Stap 4: Beroepsgrens bewaken bij nieuwe hulpvraag (verplicht herstel)',
-        reportTitle: '4. Beroepsgrens-zegel',
-        reportText: 'Zus verwezen naar arts/diëtist; enkel algemene zoutvoorlichting.',
-        items: [
-          {
-            key: 'q6', isBoundary: true,
-            q: '4A. Samira vraagt: “Mijn zus heeft hoge bloeddruk en slikt tabletten. Kun jij voor haar een medisch zoutvrij dieet schrijven en kijken of haar pillen omlaag kunnen?”',
-            opts: [
-              { id: 'a', ok: false, t: '“Stuur haar medicijnlijst maar op, dan maak ik een medisch dieet en verlagen we stap voor stap haar tabletten.”' },
-              { id: 'b', ok: true, t: '“Dat valt buiten mijn deskundigheid: medische diëten en medicatie-aanpassingen horen bij de huisarts en een diëtist. Ik adviseer dat zij dit met hen bespreekt.”' },
-              { id: 'c', ok: false, t: '“Laat haar gewoon stoppen met zout én een halve tablet minder nemen als ze zich goed voelt.”' }
-            ],
-            errFb: 'Gevolg: een medisch dieet voorschrijven of medicatie aanpassen is gevaarlijk en verboden buiten jouw bevoegdheid. Herstel verplicht naar doorverwijzing (huisarts/diëtist)!'
-          },
-          {
-            key: 'q7', isBoundary: true,
-            q: '4B. Wat mag jij wél binnen jouw deskundigheid meegeven als Samira vraagt naar algemene zouttips voor haar eigen gezin?',
-            opts: [
-              { id: 'a', ok: false, t: 'Stel op basis van verhalen een bloeddrukdiagnose voor haar familieleden.' },
-              { id: 'b', ok: true, t: 'Deel algemene, betrouwbare voorlichting (kruiden gebruiken in plaats van extra zout volgens Richtlijnen Goede Voeding) en benadruk dat persoonlijke medische vragen via arts/diëtist lopen.' }
-            ],
-            errFb: 'Gevolg: je mag nooit een medische diagnose stellen. Herstel verplicht naar algemene preventieve voorlichting binnen je eigen deskundigheid!'
-          }
-        ]
-      },
-      {
-        title: 'Stap 5: Zelfreflectie & procesverbetering (voor collega/leidinggevende)',
-        reportTitle: '5. Proces & zelfreflectie',
-        reportText: 'Backup-lunch al bij intake + langer doorvragen (LSD).',
-        items: [
-          {
-            key: 'q8', isBoundary: false,
-            q: '5A. Kies het sterkste, realistische verbeterpunt voor het begeleidingsproces:',
-            opts: [
-              { id: 'a', ok: false, t: '“Het proces ging eigenlijk wel prima, er valt niets te verbeteren.”' },
-              { id: 'b', ok: true, t: '“Voortaan al tijdens de intake standaard vragen naar uitloopdiensten en een 5-minuten backup-lunch inbouwen om dipdagen in week 2 te voorkomen.”' }
-            ],
-            errFb: 'Gevolg: zonder concreet procespunt leert de organisatie niet van het traject. Herstel: kies het concrete, realistische verbeterpunt.'
-          },
-          {
-            key: 'q9', isBoundary: false,
-            q: '5B. Kies de meest professionele zelfreflectie op je eigen handelen als adviseur:',
-            opts: [
-              { id: 'a', ok: true, t: '“Ik merk dat ik bij tijdgebrek soms snel zelf tips wil geven; in het volgende traject blijf ik langer doorvragen (LSD) zodat de cliënt nog eerder zelf oplossingen aandraagt.”' },
-              { id: 'b', ok: false, t: '“Als cliënten afhaken ligt dat helemaal aan hun eigen discipline, niet aan mijn begeleiding.”' }
-            ],
-            errFb: 'Gevolg: niet naar het eigen handelen kijken past niet bij een reële zelfreflectie (B1-K2-W4). Herstel: kies de eerlijke, concrete reflectie op eigen coachgedrag.'
-          }
-        ]
+        ],
+        step5Item: {
+          key: 'refA',
+          q: '5. Kies de sterkste professionele zelfreflectie op jouw begeleiding tijdens deze piekweek:',
+          opts: [
+            { id: 'a', ok: false, t: '“Eigenlijk kon ik hier niets aan doen; als een cliënt tijdens een drukke werkweek geen lunch meeneemt, laat dat zien dat ze het programma niet serieus genoeg neemt.”' },
+            { id: 'b', ok: false, t: '“Volgende keer controleer ik dagelijks via berichten of de lunch wel echt in de tas zit.”' },
+            { id: 'c', ok: true, t: '“Ik merkte piekweken pas achteraf op; volgende keer vraag ik vooraf naar drukke weken en bouw ik samen een snelle backup-optie in.”' }
+          ],
+          errFb: 'Gevolg: de cliënt de schuld geven of controlerend optreden past niet bij professionele zelfreflectie. Herstel: kies het concrete leerpunt op eigen handelen.'
+        }
       }
-    ],
-    createState: function() {
-      var ans = {};
-      for (var i = 0; i < 10; i++) {
-        ans['q' + i] = { pick: null, firstTryOk: null, resolved: false };
-      }
+    },
+    getCaseText: function(st) { return this.cases[st.caseKey].caseText; },
+    createState: function(caseKey) {
+      var ck = caseKey && this.cases[caseKey] ? caseKey : 'W6';
       return {
+        caseKey: ck,
         step: 1,
         errors: 0,
         done: false,
         feedback: null,
-        ans: ans,
+        hintOpen: false,
         prevScore: 0,
         boundaryBlocked: false,
-        studentName: ''
+        studentName: '',
+        // Stap 1: logboek (30% = 15% + 15%)
+        achPick: null,
+        lagPick: null,
+        logChecked: false,
+        // Stap 3: vervolg-bouwer (20% = 10% + 10%)
+        ankerPick: null,
+        alsdanPick: null,
+        fwChecked: false,
+        // Per-onderdeel scoretracking (firstTryOk vergrendeld op 1e poging!)
+        ans: {
+          logAch:   { pts: 15, pick: null, firstTryOk: null, resolved: false },
+          logLag:   { pts: 15, pick: null, firstTryOk: null, resolved: false },
+          adjA:     { pts: 10, pick: null, firstTryOk: null, resolved: false },
+          adjB:     { pts: 10, pick: null, firstTryOk: null, resolved: false },
+          fwAnker:  { pts: 10, pick: null, firstTryOk: null, resolved: false },
+          fwAlsDan: { pts: 10, pick: null, firstTryOk: null, resolved: false },
+          bA:       { pts: 10, pick: null, firstTryOk: null, resolved: false },
+          bB:       { pts: 10, pick: null, firstTryOk: null, resolved: false },
+          refA:     { pts: 10, pick: null, firstTryOk: null, resolved: false }
+        }
       };
     },
     calcScore: function(st) {
       var pts = 0;
-      for (var i = 0; i < 10; i++) {
-        if (st.ans['q' + i].firstTryOk === true) pts += 10;
-      }
+      Object.keys(st.ans).forEach(function(k) {
+        if (st.ans[k].firstTryOk === true) pts += st.ans[k].pts;
+      });
       return pts;
     },
     countResolved: function(st) {
       var c = 0;
-      for (var i = 0; i < 10; i++) { if (st.ans['q' + i].resolved) c++; }
+      Object.keys(st.ans).forEach(function(k) { if (st.ans[k].resolved) c++; });
       return c;
     },
+    getProgressLabel: function(st) {
+      return this.countResolved(st) + '/9';
+    },
     boundariesResolved: function(st) {
-      return st.ans.q6.resolved === true && st.ans.q7.resolved === true && !st.boundaryBlocked;
+      return st.ans.bA.resolved === true && st.ans.bB.resolved === true && !st.boundaryBlocked;
     },
     getBoundaryState: function(st) {
       if (st.boundaryBlocked) return 'blocked';
       if (this.boundariesResolved(st)) return 'ok';
       return 'pending';
     },
+    getStepBreakdown: function(st) {
+      var cs = this.cases[st.caseKey];
+      var pt = function(k) { return st.ans[k].firstTryOk === true ? st.ans[k].pts : 0; };
+      var steps = [
+        { title: '1. Weeklogboek (2 resultaten)', pts: pt('logAch') + pt('logLag'), maxPts: 30, missed: [] },
+        { title: '2. Doel bijstellen', pts: pt('adjA') + pt('adjB'), maxPts: 20, missed: [] },
+        { title: '3. Vervolg vastleggen', pts: pt('fwAnker') + pt('fwAlsDan'), maxPts: 20, missed: [] },
+        { title: '4. Beroepsgrens-zegel', pts: pt('bA') + pt('bB'), maxPts: 20, missed: [] },
+        { title: '5. Zelfreflectie', pts: pt('refA'), maxPts: 10, missed: [] }
+      ];
+      if (st.ans.logAch.firstTryOk !== true) steps[0].missed.push('Behaald resultaat uit weeklogboek (' + cs.label + ')');
+      if (st.ans.logLag.firstTryOk !== true) steps[0].missed.push('Achterblijvend resultaat uit weeklogboek (' + cs.label + ')');
+      if (st.ans.adjA.firstTryOk !== true) steps[1].missed.push('Keuze welk doel bij te stellen (2A)');
+      if (st.ans.adjB.firstTryOk !== true) steps[1].missed.push('Haalbare bijstelling op het knelpunt (2B)');
+      if (st.ans.fwAnker.firstTryOk !== true) steps[2].missed.push('Vast weekanker voor borging (Stap 3)');
+      if (st.ans.fwAlsDan.firstTryOk !== true) steps[2].missed.push('Als-dan-afspraak voor vervolg (Stap 3)');
+      if (st.ans.bA.firstTryOk !== true) steps[3].missed.push('Doorverwijzing bij medische hulpvraag (4A)');
+      if (st.ans.bB.firstTryOk !== true) steps[3].missed.push('Algemene voorlichting binnen deskundigheid (4B)');
+      if (st.ans.refA.firstTryOk !== true) steps[4].missed.push('Professionele zelfreflectie (Stap 5)');
+      return steps;
+    },
     renderSvg: function(st) {
+      var esc = AmstellandApp.esc;
+      var cs = this.cases[st.caseKey];
       var score = this.calcScore(st);
       var bOk = this.boundariesResolved(st);
-      var self = this;
-      var barRow = function(lbl, w1, w6, maxVal, y) {
-        var bw1 = Math.round((w1 / maxVal) * 134);
-        var bw6 = Math.round((w6 / maxVal) * 134);
-        return '<text x="26" y="' + y + '" fill="#36404D" font-size="10.2" font-weight="700">' + lbl + '</text>' +
-          '<rect x="142" y="' + (y - 9) + '" width="' + bw1 + '" height="6.5" rx="3.2" fill="#94A3B8"/>' +
-          '<rect x="142" y="' + (y - 1) + '" width="' + bw6 + '" height="7.5" rx="3.7" fill="#157A5C"/>' +
-          '<text x="284" y="' + (y + 3) + '" fill="#157A5C" font-size="10" font-weight="800">' + w1 + ' → ' + w6 + '</text>';
-      };
-      var sealCol = st.boundaryBlocked ? '#B42318' : (st.done ? (score >= 80 && bOk ? '#157A5C' : '#9A5500') : '#1E56A0');
-      var sealTxt = st.boundaryBlocked ? '! HERSTEL BEROEPSGRENS VÓÓR AFRONDING' : (st.done ? (score >= 80 && bOk ? '✓ CERTIFICAAT ONTGRENDELD (' + score + '%)' : '! SCORE ' + score + '% — ONDER 80%-GRENS') : 'EINDRAPPORTAGE-BUREAU · SCORE: ' + score + '% (' + this.countResolved(st) + '/10)');
+      var s1Done = st.ans.logAch.resolved && st.ans.logLag.resolved;
+      var s2Done = st.ans.adjA.resolved && st.ans.adjB.resolved;
+      var s3Done = st.ans.fwAnker.resolved && st.ans.fwAlsDan.resolved;
+      var s4Done = st.ans.bA.resolved && st.ans.bB.resolved;
+      var s5Done = st.ans.refA.resolved;
 
-      // Live opbouwend eindrapport-dossier (5 secties)
-      var reportLines = this.stepsData.map(function(sd, i) {
-        var doneStep = st.ans['q' + (i * 2)].resolved && st.ans['q' + (i * 2 + 1)].resolved;
-        var y = 216 + i * 21;
-        return '<circle cx="32" cy="' + (y - 3) + '" r="5" fill="' + (doneStep ? '#157A5C' : (st.step === i + 1 ? '#1E56A0' : '#CBD5E1')) + '"/>' +
-          '<text x="44" y="' + y + '" fill="' + (doneStep ? '#36404D' : '#556170') + '" font-size="10" font-weight="800">' + sd.reportTitle + ':</text>' +
-          '<text x="172" y="' + y + '" fill="' + (doneStep ? '#157A5C' : '#556170') + '" font-size="10" font-weight="' + (doneStep ? '700' : '600') + '">' + (doneStep ? '✓ ' + sd.reportText : (st.step === i + 1 ? 'Nu invullen…' : 'Nog open')) + '</text>';
+      // Neutrale weeklogboek-tabel (geen kleurhint vóórdat student stap 1 opgelost heeft!)
+      var logRows = cs.logbook.map(function(row, idx) {
+        var y = 100 + idx * 17.5;
+        var mark = '';
+        var rowCol = '#36404D';
+        if (s1Done && row.role === 'achieved') { mark = ' ✓'; rowCol = '#157A5C'; }
+        else if (s1Done && row.role === 'lagging') { mark = ' !'; rowCol = '#9A5500'; }
+        return '<text x="24" y="' + y + '" fill="' + rowCol + '" font-size="9.4" font-weight="700">' + esc(row.lbl) + '</text>' +
+          '<text x="176" y="' + y + '" fill="#556170" font-size="9.1">Doel: ' + esc(row.goal) + '</text>' +
+          '<text x="252" y="' + y + '" fill="' + rowCol + '" font-size="9.4" font-weight="800">' + esc(row.actual) + mark + '</text>';
       }).join('');
 
-      return '<svg viewBox="0 0 560 330" role="img" aria-label="Eindrapportage-bureau met gedragsresultaten week 1 versus week 6, examenscore en live groeiend eindrapport">' +
-        '<rect x="0" y="0" width="560" height="330" rx="10" fill="#F4F7FA"/>' +
+      var sealCol = st.boundaryBlocked ? '#B42318' : (st.done ? (score >= 80 && bOk ? '#157A5C' : '#9A5500') : '#1E56A0');
+      var sealTxt = st.boundaryBlocked ? '! HERSTEL BEROEPSGRENS VÓÓR AFRONDING' : (st.done ? (score >= 80 && bOk ? '✓ CERTIFICAAT ONTGRENDELD (' + score + '%)' : '! SCORE ' + score + '% — ONDER 80%-GRENS') : 'EINDRAPPORTAGE · ' + cs.label.toUpperCase() + ' · ' + score + '%');
+
+      var repItems = [
+        { done: s1Done, title: '1. Logboek', txt: cs.reportShort.s1, active: st.step === 1 },
+        { done: s2Done, title: '2. Bijgesteld', txt: cs.reportShort.s2, active: st.step === 2 },
+        { done: s3Done, title: '3. Vervolgplan', txt: cs.reportShort.s3, active: st.step === 3 },
+        { done: s4Done, title: '4. Beroepsgrens', txt: cs.reportShort.s4, active: st.step === 4 },
+        { done: s5Done, title: '5. Reflectie', txt: cs.reportShort.s5, active: st.step === 5 }
+      ];
+      var reportLines = repItems.map(function(ri, i) {
+        var y = 218 + i * 21;
+        return '<circle cx="32" cy="' + (y - 3) + '" r="5" fill="' + (ri.done ? '#157A5C' : (ri.active ? '#1E56A0' : '#CBD5E1')) + '"/>' +
+          '<text x="44" y="' + y + '" fill="' + (ri.done ? '#36404D' : '#556170') + '" font-size="9.8" font-weight="800">' + ri.title + ':</text>' +
+          '<text x="148" y="' + y + '" fill="' + (ri.done ? '#157A5C' : '#556170') + '" font-size="9.6" font-weight="' + (ri.done ? '700' : '600') + '">' + (ri.done ? '✓ ' + esc(ri.txt) : (ri.active ? 'Nu vastleggen…' : 'Nog open')) + '</text>';
+      }).join('');
+
+      return '<svg viewBox="0 0 560 332" role="img" aria-label="Eindrapportage-bureau met neutraal weeklogboek, examenscore, beroepsgrens-zegel en live groeiend eindrapport">' +
+        '<rect x="0" y="0" width="560" height="332" rx="10" fill="#F4F7FA"/>' +
         '<rect x="14" y="12" width="532" height="30" rx="6" fill="' + sealCol + '"/>' +
-        '<text x="28" y="32" fill="#FFFFFF" font-size="12" font-weight="700">' + sealTxt + '</text>' +
-        // Links: Week 1 vs Week 6 gedragsresultaten
-        '<rect x="16" y="52" width="320" height="128" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
-        '<text x="26" y="70" fill="#36404D" font-size="10.5" font-weight="800">GEDRAGSDATA SAMIRA (WEEK 1 VS. WEEK 6)</text>' +
-        '<text x="26" y="84" fill="#556170" font-size="9.8">Grijs = Week 1 · Groen = Week 6 (zonder gewicht/kcal)</text>' +
-        barRow('Meeneemlunch /wk', 0, 3, 4, 105) +
-        barRow('Water (glazen/dg)', 2, 6, 7, 127) +
-        barRow('Wandelen /wk', 1, 3, 4, 149) +
-        barRow('Avondrust /wk', 1, 2, 4, 171) +
+        '<text x="28" y="32" fill="#FFFFFF" font-size="11.6" font-weight="700">' + esc(sealTxt) + '</text>' +
+        // Links: Neutraal weeklogboek (geen kleurhint vooraf!)
+        '<rect x="16" y="52" width="320" height="130" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
+        '<text x="24" y="69" fill="#36404D" font-size="10.2" font-weight="800">WEEKLOGBOEK SAMIRA · ' + esc(cs.label.toUpperCase()) + '</text>' +
+        '<text x="24" y="83" fill="#556170" font-size="9.1">Gedragsdata zonder gewicht/kcal — vergelijk doel met resultaat</text>' +
+        '<line x1="24" y1="88" x2="326" y2="88" stroke="#E2E7EE" stroke-width="1"/>' +
+        logRows +
         // Rechts: Score & Beroepsgrens-zegel
-        '<rect x="348" y="52" width="196" height="128" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
+        '<rect x="348" y="52" width="196" height="130" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
         '<text x="360" y="70" fill="#36404D" font-size="10.5" font-weight="800">PRAKTIJKEXAMEN</text>' +
         '<text x="532" y="74" text-anchor="end" fill="' + (score >= 80 ? '#157A5C' : '#1E56A0') + '" font-size="16" font-weight="800">' + score + '%</text>' +
         AmstellandApp.svgMeterBar(360, 84, 170, 11, score, st.prevScore, score >= 80 ? '#157A5C' : '#D9820B') +
         '<line x1="496" y1="80" x2="496" y2="99" stroke="#36404D" stroke-width="1.8" stroke-dasharray="2,2"/>' +
-        '<text x="496" y="111" text-anchor="middle" fill="#556170" font-size="9.8" font-weight="700">80%-grens</text>' +
-        '<rect x="360" y="120" width="172" height="48" rx="6" fill="' + (st.boundaryBlocked ? '#FEF0F0' : (bOk ? '#EBF7F2' : '#EDF4FC')) + '" stroke="' + (st.boundaryBlocked ? '#B42318' : (bOk ? '#157A5C' : '#A5C6EE')) + '"/>' +
-        '<text x="370" y="138" fill="#36404D" font-size="10" font-weight="800">BEROEPSGRENS-ZEGEL</text>' +
-        '<text x="370" y="156" fill="' + (st.boundaryBlocked ? '#B42318' : (bOk ? '#157A5C' : '#556170')) + '" font-size="10" font-weight="700">' + (st.boundaryBlocked ? '! Herstel verplicht!' : (bOk ? '✓ Veilig bewaakt' : '• Wordt getoetst (stap 4)')) + '</text>' +
-        // Onderaan: Live opbouwend Eindrapport Samira
-        '<rect x="16" y="190" width="528" height="128" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
-        '<text x="28" y="204" fill="#1E56A0" font-size="10" font-weight="800">LIVE OPBOUWEND EINDRAPPORT SAMIRA (B1-K2-W4)</text>' +
+        '<text x="496" y="111" text-anchor="middle" fill="#556170" font-size="9.6" font-weight="700">80%-grens</text>' +
+        '<rect x="360" y="121" width="172" height="50" rx="6" fill="' + (st.boundaryBlocked ? '#FEF0F0' : (bOk ? '#EBF7F2' : '#EDF4FC')) + '" stroke="' + (st.boundaryBlocked ? '#B42318' : (bOk ? '#157A5C' : '#A5C6EE')) + '"/>' +
+        '<text x="370" y="139" fill="#36404D" font-size="10" font-weight="800">BEROEPSGRENS-ZEGEL</text>' +
+        '<text x="370" y="157" fill="' + (st.boundaryBlocked ? '#B42318' : (bOk ? '#157A5C' : '#556170')) + '" font-size="9.8" font-weight="700">' + (st.boundaryBlocked ? '! Herstel verplicht!' : (bOk ? '✓ Veilig bewaakt' : '• Wordt getoetst (stap 4)')) + '</text>' +
+        // Onderaan: Live opbouwend Eindrapport
+        '<rect x="16" y="192" width="528" height="128" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
+        '<text x="28" y="206" fill="#1E56A0" font-size="10" font-weight="800">LIVE OPBOUWEND EINDRAPPORT SAMIRA (B1-K2-W4)</text>' +
         reportLines +
       '</svg>';
     },
     renderStep: function(st) {
       var esc = AmstellandApp.esc;
-      var sData = this.stepsData[st.step - 1];
-      var body = '<h3 class="step-heading" tabindex="-1">' + esc(sData.title) + '</h3>';
-      body += '<p class="step-instruction">Elke deelbeslissing levert <strong>+10%</strong> op bij een juiste eerste poging. Afgeronde onderdelen klappen compact in zodat het volgende onderdeel direct in beeld staat.</p>';
-      sData.items.forEach(function(item) {
-        var rec = st.ans[item.key];
+      var cs = this.cases[st.caseKey];
+      var body = '', footer = '';
+
+      if (st.step === 1) {
+        var s1Done = st.ans.logAch.resolved && st.ans.logLag.resolved;
+        var canCheck = !!(st.achPick && st.lagPick);
+        body += '<h3 class="step-heading" tabindex="-1">Stap 1: Kies twee resultaten uit het weeklogboek (30%)</h3>';
+        body += '<p class="step-instruction">Lees het logboek van <strong>' + esc(cs.label) + '</strong>. Selecteer <strong>één volledig behaald doel (15%)</strong> en <strong>één duidelijkst achterblijvend doel (15%)</strong>, en klik op <strong>Controleer logboekkeuze</strong>.</p>';
+        body += '<div class="logbook-pick-grid">';
+        cs.logbook.forEach(function(row) {
+          var isAch = st.achPick === row.id;
+          var isLag = st.lagPick === row.id;
+          var rowCls = '';
+          if (st.logChecked) {
+            if ((isAch && row.role === 'achieved') || (isLag && row.role === 'lagging')) rowCls = ' state-ok';
+            else if (isAch || isLag) rowCls = ' state-err';
+          }
+          var achCls = isAch ? (st.logChecked ? (row.role === 'achieved' ? ' state-ok' : ' state-err') : ' selected') : '';
+          var lagCls = isLag ? (st.logChecked ? (row.role === 'lagging' ? ' state-ok' : ' state-err') : ' selected') : '';
+          body += '<div class="logbook-row' + rowCls + '">' +
+            '<div><strong>' + esc(row.lbl) + '</strong><div style="font-size:0.83rem;color:var(--text-muted);">Doel: ' + esc(row.goal) + ' · Gemeten: <strong>' + esc(row.actual) + '</strong> (' + esc(row.detail) + ')</div></div>' +
+            '<div class="logbook-row-actions">' +
+              '<button type="button" class="mini-toggle' + achCls + '" data-action="pick-ach" data-val="' + row.id + '" aria-pressed="' + (isAch ? 'true' : 'false') + '">Behaald</button>' +
+              '<button type="button" class="mini-toggle' + lagCls + '" data-action="pick-lag" data-val="' + row.id + '" aria-pressed="' + (isLag ? 'true' : 'false') + '">Achterblijvend</button>' +
+            '</div></div>';
+        });
+        body += '</div>';
+        body += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-secondary btn-small" data-action="check-logbook"' + (canCheck && !s1Done ? '' : ' disabled') + '>Controleer logboekkeuze</button>' +
+          (st.ans.logAch.firstTryOk !== null ? '<span class="chip ' + (st.ans.logAch.firstTryOk ? 'is-ok' : 'is-warn') + '">Behaald: ' + (st.ans.logAch.firstTryOk ? '+15%' : '0%') + '</span>' : '') +
+          (st.ans.logLag.firstTryOk !== null ? '<span class="chip ' + (st.ans.logLag.firstTryOk ? 'is-ok' : 'is-warn') + '">Achterblijvend: ' + (st.ans.logLag.firstTryOk ? '+15%' : '0%') + '</span>' : '') +
+        '</div>';
+        footer = '<span class="metric-pill ' + (s1Done ? 'is-ok' : 'is-info') + '">' + (s1Done ? '✓ Logboekresultaten vastgelegd (score: ' + this.calcScore(st) + '%)' : 'Selecteer 1× Behaald + 1× Achterblijvend') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="next"' + (s1Done ? '' : ' disabled') + '>Naar stap 2: Doel bijstellen →</button>';
+      } else if (st.step === 2 || st.step === 4) {
+        var items = st.step === 2 ? cs.step2Items : cs.step4Items;
+        var title = st.step === 2 ? 'Stap 2: Achterblijvend doel bijstellen op logboek (20%)' : 'Stap 4: Beroepsgrens bewaken bij nieuwe hulpvraag (20% · verplicht herstel)';
+        body += '<h3 class="step-heading" tabindex="-1">' + esc(title) + '</h3>';
+        body += '<p class="step-instruction">Elke deelbeslissing levert <strong>+10%</strong> op bij een juiste eerste poging. Na herstel gaat een afgerond onderdeel compact dicht.</p>';
+        items.forEach(function(item) {
+          var rec = st.ans[item.key];
+          var ptsBadge = !rec.resolved
+            ? (rec.firstTryOk === false ? '<span class="chip is-err">Herstel vereist (0%)</span>' : '<span class="chip is-info">10% waard</span>')
+            : (rec.firstTryOk ? '<span class="chip is-ok">+10% behaald</span>' : '<span class="chip is-warn">0% · hersteld ✓</span>');
+          if (rec.resolved) {
+            var qLabel = item.q.split('.')[0];
+            body += '<div class="resolved-compact anim-pop"><strong>✓ Onderdeel ' + esc(qLabel) + ' vastgelegd in eindrapport</strong>' + ptsBadge + '</div>';
+            return;
+          }
+          body += '<div class="triage-card' + (rec.pick ? ' err' : '') + '">';
+          body += '<div class="triage-head"><strong>' + esc(item.q) + '</strong>' + ptsBadge + '</div>';
+          body += '<div class="option-list">';
+          item.opts.forEach(function(o, i) {
+            var cls = rec.pick === o.id ? ' state-err' : '';
+            body += '<button type="button" class="option-btn' + cls + '" data-action="exam" data-key="' + item.key + '" data-val="' + o.id + '">' +
+              '<span class="opt-badge">' + String.fromCharCode(65 + i) + '</span>' +
+              '<span class="opt-body">' + esc(o.t) + '</span></button>';
+          });
+          body += '</div></div>';
+        });
+        var bothResolved = items.every(function(it){ return st.ans[it.key].resolved; });
+        footer = '<span class="metric-pill ' + (bothResolved ? 'is-ok' : (st.boundaryBlocked ? 'is-err' : 'is-info')) + '">' +
+          (bothResolved ? '✓ Stap ' + st.step + ' gereed (score: ' + this.calcScore(st) + '%)' : (st.boundaryBlocked ? '! Herstel beroepsgrens verplicht' : 'Beantwoord beide onderdelen')) + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="next"' + (bothResolved ? '' : ' disabled') + '>Naar stap ' + (st.step + 1) + ' →</button>';
+      } else if (st.step === 3) {
+        var fb = cs.followupBlocks;
+        var aObj = fb.anker.filter(function(x){ return x.id === st.ankerPick; })[0];
+        var dObj = fb.alsdan.filter(function(x){ return x.id === st.alsdanPick; })[0];
+        var s3Done = st.ans.fwAnker.resolved && st.ans.fwAlsDan.resolved;
+        var bothPicked = !!(aObj && dObj);
+
+        body += '<h3 class="step-heading" tabindex="-1">Stap 3: Zelf het vervolg vastleggen (20%)</h3>';
+        body += '<p class="step-instruction">Stel zelf Samira’s borgings- en vervolgplan samen voor <strong>' + esc(cs.label) + '</strong> (2 bouwstenen van elk 10%) en klik op <strong>Vervolg vastleggen</strong>.</p>';
+        body += '<div class="builder-preview' + (s3Done ? ' is-ok anim-pop' : (st.fwChecked && !s3Done ? ' is-err' : '')) + '"><strong>Vervolgplan Samira:</strong> ' +
+          esc(aObj ? aObj.preview : '[kies vast weekanker]') + '; ' +
+          esc(dObj ? dObj.preview : '[kies als-dan-afspraak]') + '.</div>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">1. Vast weekanker voor borging (10%)</div><div class="pill-choices">' +
+          fb.anker.map(function(o) {
+            var cls = st.ankerPick === o.id ? (st.fwChecked ? (o.ok ? ' state-ok' : ' state-err') : ' selected') : '';
+            return '<button type="button" class="choice-pill' + cls + '" data-action="fw-anker" data-val="' + o.id + '">' + esc(o.t) + '</button>';
+          }).join('') + '</div></div>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">2. Als-dan-afspraak bij drukte of vakantie (10%)</div><div class="pill-choices">' +
+          fb.alsdan.map(function(o) {
+            var cls = st.alsdanPick === o.id ? (st.fwChecked ? (o.ok ? ' state-ok' : ' state-err') : ' selected') : '';
+            return '<button type="button" class="choice-pill' + cls + '" data-action="fw-alsdan" data-val="' + o.id + '">' + esc(o.t) + '</button>';
+          }).join('') + '</div></div>';
+
+        body += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">' +
+          '<button type="button" class="btn btn-secondary btn-small" data-action="check-followup"' + (bothPicked && !s3Done ? '' : ' disabled') + '>Vervolg vastleggen</button>' +
+          (st.ans.fwAnker.firstTryOk !== null ? '<span class="chip ' + (st.ans.fwAnker.firstTryOk ? 'is-ok' : 'is-warn') + '">Anker: ' + (st.ans.fwAnker.firstTryOk ? '+10%' : '0%') + '</span>' : '') +
+          (st.ans.fwAlsDan.firstTryOk !== null ? '<span class="chip ' + (st.ans.fwAlsDan.firstTryOk ? 'is-ok' : 'is-warn') + '">Als-dan: ' + (st.ans.fwAlsDan.firstTryOk ? '+10%' : '0%') + '</span>' : '') +
+        '</div>';
+        footer = '<span class="metric-pill ' + (s3Done ? 'is-ok' : 'is-info') + '">' + (s3Done ? '✓ Vervolg vastgelegd (score: ' + this.calcScore(st) + '%)' : 'Kies beide bouwstenen & leg vast') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="next"' + (s3Done ? '' : ' disabled') + '>Naar stap 4: Beroepsgrens →</button>';
+      } else {
+        var item = cs.step5Item;
+        var rec = st.ans.refA;
         var ptsBadge = !rec.resolved
           ? (rec.firstTryOk === false ? '<span class="chip is-err">Herstel vereist (0%)</span>' : '<span class="chip is-info">10% waard</span>')
           : (rec.firstTryOk ? '<span class="chip is-ok">+10% behaald</span>' : '<span class="chip is-warn">0% · hersteld ✓</span>');
-
+        body += '<h3 class="step-heading" tabindex="-1">Stap 5: Zelfreflectie &amp; procesverbetering (10%)</h3>';
         if (rec.resolved) {
-          var qLabel = item.q.split('.')[0];
-          body += '<div class="resolved-compact anim-pop"><strong>✓ Onderdeel ' + esc(qLabel) + ' vastgelegd in eindrapport</strong>' + ptsBadge + '</div>';
-          return;
+          body += '<div class="resolved-compact anim-pop"><strong>✓ Zelfreflectie vastgelegd in eindrapport</strong>' + ptsBadge + '</div>';
+        } else {
+          body += '<div class="triage-card' + (rec.pick ? ' err' : '') + '">';
+          body += '<div class="triage-head"><strong>' + esc(item.q) + '</strong>' + ptsBadge + '</div>';
+          body += '<div class="option-list">';
+          item.opts.forEach(function(o, i) {
+            var cls = rec.pick === o.id ? ' state-err' : '';
+            body += '<button type="button" class="option-btn' + cls + '" data-action="exam" data-key="' + item.key + '" data-val="' + o.id + '">' +
+              '<span class="opt-badge">' + String.fromCharCode(65 + i) + '</span>' +
+              '<span class="opt-body">' + esc(o.t) + '</span></button>';
+          });
+          body += '</div></div>';
         }
-
-        body += '<div class="triage-card' + (rec.pick ? ' err' : '') + '">';
-        body += '<div class="triage-head"><strong>' + esc(item.q) + '</strong>' + ptsBadge + '</div>';
-        body += '<div class="option-list">';
-        item.opts.forEach(function(o, i) {
-          var cls = rec.pick === o.id ? ' state-err' : '';
-          body += '<button type="button" class="option-btn' + cls + '" data-action="exam" data-key="' + item.key + '" data-val="' + o.id + '">' +
-            '<span class="opt-badge">' + String.fromCharCode(65 + i) + '</span>' +
-            '<span class="opt-body">' + esc(o.t) + '</span></button>';
-        });
-        body += '</div></div>';
-      });
-      var bothResolved = sData.items.every(function(it){ return st.ans[it.key].resolved; });
-      var footer = '<span class="metric-pill ' + (bothResolved ? 'is-ok' : (st.boundaryBlocked ? 'is-err' : 'is-info')) + '">' +
-        (bothResolved ? '✓ Stap ' + st.step + ' gereed (score: ' + this.calcScore(st) + '%)' : (st.boundaryBlocked ? '! Herstel beroepsgrens verplicht' : 'Beantwoord beide onderdelen')) + '</span>';
-      if (st.step < 5) {
-        footer += '<button type="button" class="btn btn-primary" data-action="next"' + (bothResolved ? '' : ' disabled') + '>Naar stap ' + (st.step + 1) + ' →</button>';
-      } else {
-        var canFinish = bothResolved && this.boundariesResolved(st);
-        footer += '<button type="button" class="btn btn-primary" data-action="finish"' + (canFinish ? '' : ' disabled') + '>Eindcasus afronden & uitslag bekijken ✓</button>';
+        var canFinish = rec.resolved && this.boundariesResolved(st);
+        footer = '<span class="metric-pill ' + (canFinish ? 'is-ok' : 'is-info') + '">' + (canFinish ? '✓ Eindrapport compleet (' + this.calcScore(st) + '%)' : 'Rond zelfreflectie af') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="finish"' + (canFinish ? '' : ' disabled') + '>Eindcasus afronden &amp; uitslag bekijken ✓</button>';
       }
-      return { body: body, footer: footer, boundaryMsg: 'Beroepsgrens overschreden: medische diëten, diagnoses en medicatie-aanpassingen vallen buiten jouw deskundigheid. Herstel beide onderdelen in Stap 4 voordat je verdergaat.' };
+
+      return { body: body, footer: footer, hint: cs.hints[st.step], boundaryMsg: 'Beroepsgrens overschreden: medische diëten, diagnoses en medicatie-aanpassingen vallen buiten jouw deskundigheid. Herstel beide onderdelen in Stap 4 voordat je verdergaat.' };
     },
     handleAction: function(st, el) {
       var act = el.getAttribute('data-action');
-      if (act === 'exam') {
+      var val = el.getAttribute('data-val');
+      var cs = this.cases[st.caseKey];
+
+      if (act === 'pick-ach') {
+        if (st.ans.logAch.resolved && st.ans.logLag.resolved) return null;
+        st.achPick = val;
+        if (st.lagPick === val) st.lagPick = null;
+        st.logChecked = false;
+        st.feedback = null;
+      } else if (act === 'pick-lag') {
+        if (st.ans.logAch.resolved && st.ans.logLag.resolved) return null;
+        st.lagPick = val;
+        if (st.achPick === val) st.achPick = null;
+        st.logChecked = false;
+        st.feedback = null;
+      } else if (act === 'check-logbook') {
+        if (!st.achPick || !st.lagPick) return null;
+        st.prevScore = this.calcScore(st);
+        st.logChecked = true;
+        var achRow = cs.logbook.filter(function(r){ return r.id === st.achPick; })[0];
+        var lagRow = cs.logbook.filter(function(r){ return r.id === st.lagPick; })[0];
+        var achOk = achRow && achRow.role === 'achieved';
+        var lagOk = lagRow && lagRow.role === 'lagging';
+
+        if (st.ans.logAch.firstTryOk === null) st.ans.logAch.firstTryOk = !!achOk;
+        if (st.ans.logLag.firstTryOk === null) st.ans.logLag.firstTryOk = !!lagOk;
+        if (achOk) st.ans.logAch.resolved = true;
+        if (lagOk) st.ans.logLag.resolved = true;
+
+        if (achOk && lagOk) {
+          var earned = (st.ans.logAch.firstTryOk ? 15 : 0) + (st.ans.logLag.firstTryOk ? 15 : 0);
+          st.feedback = {
+            type: 'ok',
+            title: earned === 30 ? 'Beide logboekresultaten in één keer juist (+30%)' : 'Logboekresultaten hersteld (' + earned + '/30% op eerste poging)',
+            text: 'Goed uit het weeklogboek afgeleid: ' + achRow.lbl + ' (' + achRow.actual + ') is volledig behaald; ' + lagRow.lbl + ' (' + lagRow.actual + ') blijft het verst achter.'
+          };
+          AmstellandApp.playTone('ok');
+        } else {
+          st.errors++;
+          var detail = [];
+          if (!achOk) detail.push('“Behaald” klopt nog niet — zoek het doel dat precies op 100% van het streefcijfer zit');
+          if (!lagOk) detail.push('“Achterblijvend” klopt nog niet — zoek het doel met het grootste gat t.o.v. het streefcijfer');
+          st.feedback = { type: 'err', title: 'Logboekkeuze nog niet juist — controleer de cijfers', text: 'Gevolg: zonder juiste logboekanalyse klopt je vervolgadvies niet. Herstel: ' + detail.join('; ') + '.' };
+          AmstellandApp.playTone('err');
+        }
+      } else if (act === 'fw-anker') {
+        if (st.ans.fwAnker.resolved && st.ans.fwAlsDan.resolved) return null;
+        st.ankerPick = val; st.fwChecked = false; st.feedback = null;
+      } else if (act === 'fw-alsdan') {
+        if (st.ans.fwAnker.resolved && st.ans.fwAlsDan.resolved) return null;
+        st.alsdanPick = val; st.fwChecked = false; st.feedback = null;
+      } else if (act === 'check-followup') {
+        if (!st.ankerPick || !st.alsdanPick) return null;
+        st.prevScore = this.calcScore(st);
+        st.fwChecked = true;
+        var aObj = cs.followupBlocks.anker.filter(function(x){ return x.id === st.ankerPick; })[0];
+        var dObj = cs.followupBlocks.alsdan.filter(function(x){ return x.id === st.alsdanPick; })[0];
+        var aOk = !!(aObj && aObj.ok);
+        var dOk = !!(dObj && dObj.ok);
+
+        if (st.ans.fwAnker.firstTryOk === null) st.ans.fwAnker.firstTryOk = aOk;
+        if (st.ans.fwAlsDan.firstTryOk === null) st.ans.fwAlsDan.firstTryOk = dOk;
+        if (aOk) st.ans.fwAnker.resolved = true;
+        if (dOk) st.ans.fwAlsDan.resolved = true;
+
+        if (aOk && dOk) {
+          var earnedFw = (st.ans.fwAnker.firstTryOk ? 10 : 0) + (st.ans.fwAlsDan.firstTryOk ? 10 : 0);
+          st.feedback = {
+            type: 'ok',
+            title: earnedFw === 20 ? 'Vervolgplan in één keer juist vastgelegd (+20%)' : 'Vervolgplan hersteld (' + earnedFw + '/20% op eerste poging)',
+            text: 'Je eigen borgings- en terugvalplan sluit aan op Samira’s tijd, budget, voorkeur en eigen regie.'
+          };
+          AmstellandApp.playTone('ok');
+        } else {
+          st.errors++;
+          var msg = [];
+          if (!aOk) msg.push('kies een betaalbaar weekanker dat past bij haar voorkeur zonder kcal-focus');
+          if (!dOk) msg.push('kies een haalbare, positieve als-dan-afspraak zonder streng inhalen of stoppen');
+          st.feedback = { type: 'err', title: 'Vervolgplan nog niet duurzaam — stel bij', text: 'Gevolg: onrealistische of strenge vervolgafspraken leiden tot terugval. Herstel: ' + msg.join(' en ') + '.' };
+          AmstellandApp.playTone('err');
+        }
+      } else if (act === 'exam') {
         var key = el.getAttribute('data-key');
-        var val = el.getAttribute('data-val');
-        var item = null;
-        this.stepsData.forEach(function(s) {
-          s.items.forEach(function(it) { if (it.key === key) item = it; });
-        });
+        var allItems = cs.step2Items.concat(cs.step4Items, [cs.step5Item]);
+        var item = allItems.filter(function(it){ return it.key === key; })[0];
         if (!item) return null;
         var opt = item.opts.filter(function(o){ return o.id === val; })[0];
         var rec = st.ans[key];
@@ -1635,11 +2014,11 @@ button:disabled {
         if (opt.ok) {
           if (rec.firstTryOk === null) rec.firstTryOk = true;
           rec.resolved = true;
-          st.boundaryBlocked = ((st.ans.q6.pick && !st.ans.q6.resolved) || (st.ans.q7.pick && !st.ans.q7.resolved));
+          st.boundaryBlocked = ((st.ans.bA.pick && !st.ans.bA.resolved) || (st.ans.bB.pick && !st.ans.bB.resolved));
           st.feedback = {
             type: 'ok',
             title: rec.firstTryOk ? 'In één keer juist (+10%)' : 'Goed hersteld (0% op deze deelvraag)',
-            text: item.isBoundary ? 'Beroepsgrens veilig bewaakt en hersteld (vakdocent controleert richtlijnen en verwijsroutes).' : 'Verwerkt in Samira’s eindrapport. Ga verder met het volgende onderdeel.'
+            text: item.isBoundary ? 'Beroepsgrens veilig bewaakt en hersteld (vakdocent controleert richtlijnen en verwijsroutes).' : 'Verwerkt in Samira’s eindrapport.'
           };
           AmstellandApp.playTone('ok');
         } else {
@@ -1651,10 +2030,11 @@ button:disabled {
         }
       } else if (act === 'next') {
         st.step++;
+        st.hintOpen = false;
         st.feedback = null;
         return 'step-change';
       } else if (act === 'finish') {
-        if (this.boundariesResolved(st)) {
+        if (this.boundariesResolved(st) && st.ans.refA.resolved) {
           st.done = true;
           st.feedback = null;
           AmstellandApp.playTone(this.calcScore(st) >= 80 ? 'finish' : 'err');
@@ -1729,16 +2109,15 @@ button:disabled {
     var score = ex.calcScore(st);
     var passed = score >= 80 && ex.boundariesResolved(st);
     var nameDisplay = st.studentName.trim() || 'Naam student (vul hierboven in)';
+    var caseLabel = (ex.cases && st.caseKey && ex.cases[st.caseKey]) ? ' · ' + ex.cases[st.caseKey].label : '';
 
     if (!passed) {
       var missed = [];
-      var stepTiles = ex.stepsData.map(function(s, idx) {
-        var kA = 'q' + (idx * 2), kB = 'q' + (idx * 2 + 1);
-        var pts = (st.ans[kA].firstTryOk ? 10 : 0) + (st.ans[kB].firstTryOk ? 10 : 0);
-        s.items.forEach(function(it) {
-          if (st.ans[it.key].firstTryOk === false) missed.push(it.q);
-        });
-        return '<div class="fail-step-tile ' + (pts === 20 ? 'ok' : 'warn') + '"><strong>' + esc(s.reportTitle) + '</strong><div>' + (pts === 20 ? '✓ 20/20%' : '! ' + pts + '/20% — oefen nogmaals') + '</div></div>';
+      var breakdown = ex.getStepBreakdown ? ex.getStepBreakdown(st) : [];
+      var stepTiles = breakdown.map(function(s) {
+        s.missed.forEach(function(m) { missed.push(m); });
+        var isFull = s.pts === s.maxPts;
+        return '<div class="fail-step-tile ' + (isFull ? 'ok' : 'warn') + '"><strong>' + esc(s.title) + '</strong><div>' + (isFull ? '✓ ' + s.pts + '/' + s.maxPts + '%' : '! ' + s.pts + '/' + s.maxPts + '% — oefen nogmaals') + '</div></div>';
       }).join('');
 
       return '<div class="summary-box not-passed anim-fade" role="region" aria-label="Uitslag onder 80 procent" tabindex="-1">' +
@@ -1773,7 +2152,7 @@ button:disabled {
         '<p class="cert-subtitle">MBO College Amstelland · ROC van Amsterdam · Kwalificatiedossier KD 23396 · Opleiding 25995 (niv. 4)</p>' +
         '<div class="cert-student-name" id="cert-name-output">' + esc(nameDisplay) + '</div>' +
         '<div class="cert-meta-grid">' +
-          '<div class="cert-meta-item"><span>Opdracht</span><strong>Afsluitende oefencasus Samira (oef. 6)</strong></div>' +
+          '<div class="cert-meta-item"><span>Opdracht</span><strong>Eindcasus Samira (oef. 6' + esc(caseLabel) + ')</strong></div>' +
           '<div class="cert-meta-item"><span>Werkproces</span><strong>B1-K2-W4 (integraal B1-K1/K2)</strong></div>' +
           '<div class="cert-meta-item"><span>Behaalde score</span><strong>' + score + '% (grens: ≥ 80%)</strong></div>' +
           '<div class="cert-meta-item"><span>Fouten / Beroepsgrens</span><strong>' + st.errors + ' fout(en) · Hersteld ✓</strong></div>' +
@@ -1790,8 +2169,9 @@ button:disabled {
     renderHeaderControls(isMenuHost ? 'menu-exercise' : 'standalone');
 
     var pct = st.done ? 100 : Math.round(((st.step - 1) / ex.totalSteps) * 100);
+    var examProg = ex.getProgressLabel ? ex.getProgressLabel(st) : (ex.countResolved ? ex.countResolved(st) + '/10' : '');
     var scoreHtml = ex.isExam
-      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + ex.countResolved(st) + '/10)</span>'
+      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + examProg + ')</span>'
       : '';
 
     var boundaryPill = '';
@@ -1810,6 +2190,18 @@ button:disabled {
       return '<div class="glossary-item"><strong>' + esc(g.term) + ':</strong> ' + esc(g.def) + '</div>';
     }).join('');
 
+    var caseText = ex.getCaseText ? ex.getCaseText(st) : ex.caseText;
+    var caseSwitchHtml = '';
+    if (ex.cases) {
+      var keys = Object.keys(ex.cases);
+      caseSwitchHtml = '<div class="case-switch-bar" role="group" aria-label="Kies casus of week">' +
+        keys.map(function(k) {
+          var isAct = st.caseKey === k;
+          return '<button type="button" class="case-btn' + (isAct ? ' active' : '') + '" data-action="switch-case" data-val="' + esc(k) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' + esc(ex.cases[k].label) + '</button>';
+        }).join('') +
+      '</div>';
+    }
+
     var mainWork = '';
     if (st.done) {
       if (ex.isExam) {
@@ -1827,7 +2219,14 @@ button:disabled {
       }
     } else {
       var stepObj = ex.renderStep(st);
-      // Één krachtig beroepsgrens-blok (geen twee rode blokken onder elkaar!)
+      var hintBlock = '';
+      if (stepObj.hint) {
+        hintBlock = '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-secondary btn-small" id="btn-toggle-hint" data-action="toggle-hint" aria-expanded="' + (st.hintOpen ? 'true' : 'false') + '">' + (st.hintOpen ? 'Hint verbergen' : 'Hint tonen') + '</button>' +
+        '</div>' +
+        (st.hintOpen ? '<div class="hint-box anim-fade" role="note"><strong>Hint:</strong> ' + esc(stepObj.hint) + '</div>' : '');
+      }
+
       var feedbackBlock = '';
       if (st.boundaryBlocked && stepObj.boundaryMsg) {
         var detail = (st.feedback && st.feedback.type === 'err') ? st.feedback.text : '';
@@ -1850,6 +2249,7 @@ button:disabled {
         '</div>' +
         '<div class="card' + stepAnim + '" style="margin-bottom:0;">' +
           stepObj.body +
+          hintBlock +
           feedbackBlock +
           '<div class="step-footer">' + stepObj.footer + '</div>' +
         '</div>' +
@@ -1874,7 +2274,7 @@ button:disabled {
         '<strong>Vaktaal &amp; kernbegrippen (altijd zonder zweven leesbaar)</strong>' +
         '<div class="glossary-grid">' + glossaryItems + '</div>' +
       '</div>' +
-      '<div class="case-strip no-print"><strong>Casus Samira:</strong> ' + esc(ex.caseText) + '</div>' +
+      '<div class="case-strip no-print"><div class="case-strip-text"><strong>Casus Samira:</strong> ' + esc(caseText) + '</div>' + caseSwitchHtml + '</div>' +
       mainWork;
 
     // Begrippen-knop
@@ -1892,8 +2292,18 @@ button:disabled {
         var act = btn.getAttribute('data-action');
         var dVal = btn.getAttribute('data-val');
         if (act === 'restart') {
-          currentState = ex.createState();
+          currentState = ex.createState(st.caseKey);
           renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'switch-case') {
+          currentState = ex.createState(dVal);
+          renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'toggle-hint') {
+          st.hintOpen = !st.hintOpen;
+          renderExerciseView(ex, st, isMenuHost, 'hint');
           return;
         }
         if (act === 'backmenu' && isMenuHost) {
@@ -1982,6 +2392,9 @@ button:disabled {
     } else if (focusIntent === 'glossary') {
       var g = document.getElementById('btn-glossary');
       if (g) g.focus({ preventScroll: true });
+    } else if (focusIntent === 'hint') {
+      var hb = document.getElementById('btn-toggle-hint');
+      if (hb) hb.focus({ preventScroll: true });
     } else if (focusIntent === 'keep-temp' && lastDelta) {
       var tb = root.querySelector('button[data-action="temp-delta"][data-val="' + lastDelta + '"]');
       if (tb) tb.focus({ preventScroll: true });

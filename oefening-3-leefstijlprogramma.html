@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 3: Stapsgewijs 4-wekenprogramma — MBO College Amstelland</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  
+  
+  
   <style>
 :root {
   --text: #36404D;
@@ -411,7 +411,7 @@ button:disabled {
 
 .glossary-item strong { color: var(--info); }
 
-/* Compacte casusstrook (geen dubbele titel of 3x KD-code) */
+/* Compacte casusstrook (met optionele casus-/weekwissel) */
 .case-strip {
   background: var(--surface);
   border-left: 5px solid var(--info);
@@ -424,10 +424,115 @@ button:disabled {
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.case-strip-text {
+  flex: 1 1 340px;
 }
 
 .case-strip strong {
   color: var(--info);
+}
+
+.case-switch-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.case-btn.active {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+/* Optionele hint (standaard verborgen, niet-weggevende denkrichting) */
+.hint-box {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--purple-bg);
+  border: 1.5px solid var(--purple-border);
+  font-size: 0.89rem;
+  color: var(--text);
+}
+
+.hint-box strong {
+  color: var(--purple);
+}
+
+/* Neutrale logboekselectie-rijen (geen kleurhint vooraf!) */
+.logbook-pick-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logbook-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.logbook-row.state-ok { border-color: var(--ok); background: var(--ok-bg); }
+.logbook-row.state-err { border-color: var(--err); background: var(--err-bg); }
+
+.logbook-row-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.mini-toggle.selected {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-err {
+  background: var(--err);
+  border-color: var(--err);
+  color: #FFFFFF;
 }
 
 .kd-tag {
@@ -1353,222 +1458,293 @@ button:disabled {
     num: 3,
     file: 'oefening-3-leefstijlprogramma.html',
     title: 'Stapsgewijs 4-wekenprogramma opstellen',
-    shortDesc: 'Plaats leefstijlkaarten op het 4-weken magneetbord (voeding, bewegen, ontspanning), verwerk omgevingsfactoren en reageer op Samira’s twijfel.',
+    shortDesc: 'Kies activiteit, duur en week op het 4-wekenbord zonder voorzegde labels, stel bij op Samira’s reactie en ervaar hoe een andere werkweek een andere verdeling vraagt.',
     kdCode: 'B1-K2-W2 (p. 11–12)',
-    caseText: 'Samen met Samira bouw je een stapsgewijs 4-wekenprogramma op het wandbord. Houd rekening met haar late diensten (di & do), taart op vrijdag en haar twijfelsignaal.',
     totalSteps: 4,
     hasBoundaryGate: false,
-    cards: {
-      w1_good: { id: 'w1_good', cat: 'Voeding', col: '#157A5C', bg: '#EBF7F2', title: 'Waterfles + 2× lunch', desc: 'Klein & haalbaar starten', targetWeek: 1, ok: true },
-      w2_good: { id: 'w2_good', cat: 'Bewegen', col: '#1E56A0', bg: '#EDF4FC', title: '2× 15m wandelen', desc: 'Lunchpauze-routine', targetWeek: 2, ok: true },
-      trap1:   { id: 'trap1',   cat: 'Valkuil', col: '#B42318', bg: '#FEF0F0', title: 'Elke dag 60m sporten', desc: '+ geen koolhydraten meer', targetWeek: 0, ok: false },
-      w3_good: { id: 'w3_good', cat: 'Ontspanning', col: '#5B4B8A', bg: '#F3F0FA', title: '30m schermvrije rust', desc: 'Na late dienst voor slaap', targetWeek: 3, ok: true },
-      w4_good: { id: 'w4_good', cat: 'Borging', col: '#9A5500', bg: '#FFF6E6', title: '3× lunch + weekcheck', desc: 'Gewoonte vasthouden', targetWeek: 4, ok: true },
-      trap2:   { id: 'trap2',   cat: 'Valkuil', col: '#B42318', bg: '#FEF0F0', title: 'Alleen voeding aanpassen', desc: 'Slaap & stress negeren', targetWeek: 0, ok: false }
+    cases: {
+      A: {
+        label: 'Werkweek A: Avonddiensten (di/do tot 20:00)',
+        caseText: 'Samira werkt op di & do tot 20:00 en heeft vooral last van de middagdip om 15:00. Bouw een stapsgewijs 4-wekenplan door zelf activiteit, duur en week te kiezen.',
+        // Gewenste volgorde voor Werkweek A: W1 lunch (kort), W2 wandelen (kort), W3 avondrust (kort/middel), W4 lunch/wandelen (middel)
+        weekNeeds: {
+          1: { act: 'lunch',   allowedDurs: ['kort'],          whyWrongAct: 'In deze werkweek met avonddiensten geeft de 15:00-lunchdip de grootste last. Samira wil daar als eerste mee starten in Week 1.', whyWrongDur: '“Meteen zo lang of zo vaak in Week 1 lukt me naast mijn avonddiensten niet — kunnen we korter starten?”' },
+          2: { act: 'wandel',  allowedDurs: ['kort'],          whyWrongAct: 'Na de lunchbasis in Week 1 past in Week 2 de beweegstap tijdens de lunchpauze.', whyWrongDur: '“Tijdens een werkdag met late diensten heb ik in Week 2 maximaal 10–15 min per pauze.”' },
+          3: { act: 'rust',    allowedDurs: ['kort', 'middel'],whyWrongAct: 'In Week 3 ontbreekt de factor ontspanning/herstel na haar late diensten nog.', whyWrongDur: '“45–60 min avondroutine red ik na een dienst tot 20:00 echt niet.”' },
+          4: { act: 'lunch',   allowedDurs: ['middel'],        whyWrongAct: 'In Week 4 bouwt Samira haar meeneemlunch uit naar de afgesproken vaste weekroutine.', whyWrongDur: '“In Week 4 wil ik juist uitbreiden naar 3×/wk (20–25 min voorbereiding), maar niet elke dag 45–60 min.”' }
+        },
+        adjustQuote: '“In Week 4 merk ik dat 3× vooruit koken me in een extra drukke dienstweek toch wat veel wordt.”',
+        adjustOpts: [
+          { id: 'a', ok: false, t: '“We houden het hele schema precies vast zoals gepland, want alleen als je elke week alles volhoudt blijf je resultaat zien.”', fb: 'Gevolg: vasthouden bij twijfel vergroot weerstand en kans op stoppen. Herstel: erken de twijfel en stel duur/frequentie samen bij.' },
+          { id: 'b', ok: true,  t: '“Goed dat je dat zegt. Welke twee dagen lukken wel, en wat past op de derde dag?”', fb: 'Sterke bijstelling: je verkleint de drempel en legt eigenaarschap bij Samira.' },
+          { id: 'c', ok: false, t: '“Dan schrap ik het hele voedingsonderdeel uit het programma en kies ik volgende week wel een nieuw schema voor je uit.”', fb: 'Gevolg: door alles te schrappen en zelf te bepalen verliest Samira haar eigen regie. Herstel: verklein de stap samen.' }
+        ],
+        envPrompt: 'Op dinsdag werkt Samira tot 20:00 en op vrijdag is er taart op kantoor. Welke afspraak past bij haar werkweek?',
+        envOpts: [
+          { id: 'a', ok: false, t: 'Op kantoor elke traktatie volledig afslaan en op dinsdagavond na 20:30 alsnog een uitgebreide verse maaltijd met drie gangen koken.', fb: 'Gevolg: strikte verboden en laat uitgebreid koken werken terugval in de hand. Herstel: kies een praktische omgevingsaanpassing.' },
+          { id: 'b', ok: true,  t: 'Dinsdag een vooraf gemaakte portie soep opwarmen; vrijdag bewust kiezen voor 1 klein stukje taart of fruit.', fb: 'Realistische omgevingsaanpassing zonder schuldgevoel of tijdsdruk.' },
+          { id: 'c', ok: false, t: 'Geen uitzonderingen maken voor werkdagen of collega’s, zodat het schema van maandag tot en met zondag op iedere dag identiek blijft.', fb: 'Gevolg: de omgeving negeren maakt het programma onhaalbaar. Herstel: sluit aan bij dinsdagavond en vrijdag.' }
+        ]
+      },
+      B: {
+        label: 'Werkweek B: Vroege ploeg (ma/wo/vr 06:30, di/do vrij)',
+        caseText: 'Gewijzigde werkweek — Samira start ma/wo/vr om 06:30 en is di/do overdag vrij. Slaaptekort vóór vroege diensten is haar grootste knelpunt. Kies een verdeling die bij DÉZE week past!',
+        // Andere verdeling aantrekkelijk! W1 avondrust (kort/middel), W2 lunch voorbereiden (kort), W3 wandelen (middel — ruimte op vrije di/do!), W4 avondrust/lunch borgen (middel)
+        weekNeeds: {
+          1: { act: 'rust',    allowedDurs: ['kort', 'middel'],whyWrongAct: 'Bij 06:30-diensten breekt Samira eerst op slaaptekort: “Als ik niet eerst mijn avondrust in Week 1 pak, ben ik te moe voor lunch of wandelen.”', whyWrongDur: '“45–60 min avondroutine haal ik niet voor mijn vroege wekker; 10–25 min is wel te doen.”' },
+          2: { act: 'lunch',   allowedDurs: ['kort'],          whyWrongAct: 'Nu haar slaapbasis staat, past in Week 2 het voorbereiden van een snelle meeneemlunch voor de vroege diensten.', whyWrongDur: '“In Week 2 wil ik het voorbereiden kort houden (2×/wk · 10–15 min op de vrije avond ervoor).”' },
+          3: { act: 'wandel',  allowedDurs: ['middel'],        whyWrongAct: 'In Week 3 komt bewegen erbij: op haar vrije di/do en weekend heeft Samira ruimte om echt te wandelen.', whyWrongDur: '“Op mijn vrije di, do en weekend heb ik juist mooi tijd voor 3×/wk · 20–25 min wandelen (niet 5× 60 min).”' },
+          4: { act: 'lunch',   allowedDurs: ['middel'],        whyWrongAct: 'In Week 4 borgt Samira haar meeneemlunch op alle 3 vroege diensten (ma/wo/vr).', whyWrongDur: '“Voor mijn drie vroege diensten past 3×/wk · 20–25 min voorbereiding precies.”' }
+        },
+        adjustQuote: '“Na mijn vroege dienst op vrijdag merk ik dat 25 min wandelen te zwaar voelt.”',
+        adjustOpts: [
+          { id: 'a', ok: true,  t: '“Begrijpelijk na een 06:30-dienst. Verplaatsen we die wandeling naar donderdag of zaterdag?”', fb: 'Flexibel bijgesteld op Samira’s rooster met behoud van eigen regie!' },
+          { id: 'b', ok: false, t: '“Probeer op vrijdag toch gewoon 25 minuten door te zetten, want anders verlies je meteen het ritme dat je in week 1 en 2 hebt opgebouwd.”', fb: 'Gevolg: forceren na een vroege dienst leidt tot overbelasting. Herstel: verplaats naar haar vrije dagen.' },
+          { id: 'c', ok: false, t: '“Laat het hele beweegonderdeel dan maar helemaal vervallen totdat je rooster over twee maanden weer teruggaat naar normale kantoortijden.”', fb: 'Gevolg: helemaal stoppen gooit ook de haalbare vrije dagen weg. Herstel: schuif de wandeling naar een vrije dag.' }
+        ],
+        envPrompt: 'Bij de 06:30-koffieronde staat elke ochtend koek klaar en in het weekend eet Samira vaak buiten de deur. Wat past?',
+        envOpts: [
+          { id: 'a', ok: false, t: 'Tijdens alle vroege diensten de koffiepauze met collega’s mijden en in het weekend geen etentjes meer afspreken tot week 4 voorbij is.', fb: 'Gevolg: sociaal isoleren houdt niemand vol. Herstel: kies een realistische aanpassing.' },
+          { id: 'b', ok: false, t: 'Niets voorbereiden voor de koffieronde en in het weekend zonder plan kijken hoe het loopt, zodat er geen enkele afspraak nodig is.', fb: 'Gevolg: zonder praktisch anker blijft de verleiding om 06:30 groot. Herstel: maak een haalbare omgevingsafspraak.' },
+          { id: 'c', ok: true,  t: 'Zelf een bakje yoghurt of fruit meenemen voor de koffieronde en in het weekend gewoon meedoen met oog voor portie.', fb: 'Praktisch, sociaal haalbaar en passend bij de vroege ploeg.' }
+        ]
+      }
     },
-    createState: function() {
+    activities: [
+      { id: 'lunch',  cat: 'Voeding',     col: '#157A5C', bg: '#EBF7F2', title: 'Meeneemlunch voorbereiden' },
+      { id: 'wandel', cat: 'Bewegen',     col: '#1E56A0', bg: '#EDF4FC', title: 'Wandelen rond de werkdag' },
+      { id: 'rust',   cat: 'Ontspanning', col: '#5B4B8A', bg: '#F3F0FA', title: 'Schermvrije avondrust' },
+      { id: 'gym',    cat: 'Bewegen',     col: '#1E56A0', bg: '#EDF4FC', title: 'Intensieve avondtraining' }
+    ],
+    durations: [
+      { id: 'kort',   label: '2×/wk · 10–15 min' },
+      { id: 'middel', label: '3×/wk · 20–25 min' },
+      { id: 'zwaar',  label: '5×/wk · 45–60 min' }
+    ],
+    hints: {
+      1: 'Kijk goed naar het grootste knelpunt van déze werkweek (avonddiensten → lunchdip; vroege ploeg → slaaptekort) en bouw rustig op in duur.',
+      2: 'Voeg de ontbrekende BRAVO-factor toe in Week 3 en breid in Week 4 uit naar een vaste weekroutine. Let op welke dagen vrij zijn!',
+      3: 'Neem Samira’s signaal serieus, verlaag de drempel of verplaats naar een beter moment en laat haar meebeslissen.',
+      4: 'Zoek een praktische omgevingsaanpassing zonder strenge verboden of sociaal afzonderen.'
+    },
+    createState: function(caseKey) {
       return {
+        caseKey: caseKey || 'A',
         step: 1,
         errors: 0,
         done: false,
         feedback: null,
-        selectedCard: null,
+        hintOpen: false,
+        selAct: null,
+        selDur: null,
+        selWeek: null,
         placed: { 1: null, 2: null, 3: null, 4: null },
+        samiraReaction: null,
         overloadAlert: false,
         prevBal: 10,
-        prevFeas: 40,
-        envPick: null,
-        doubtPick: null
+        prevFeas: 45,
+        adjustPick: null,
+        envPick: null
       };
     },
+    getCaseText: function(st) { return this.cases[st.caseKey].caseText; },
+    hasBoundaryGate: false,
     calcStats: function(st) {
-      var bal = 10 + (st.placed[1] ? 20 : 0) + (st.placed[2] ? 20 : 0) + (st.placed[3] ? 20 : 0) + (st.placed[4] ? 10 : 0) + (st.envPick === 'ok' ? 10 : 0) + (st.doubtPick === 'ok' ? 10 : 0);
-      var feas = st.overloadAlert ? 26 : Math.min(100, 40 + (st.placed[1] ? 10 : 0) + (st.placed[2] ? 10 : 0) + (st.placed[3] ? 10 : 0) + (st.placed[4] ? 10 : 0) + (st.envPick === 'ok' ? 10 : 0) + (st.doubtPick === 'ok' ? 10 : 0));
+      var filled = [1,2,3,4].filter(function(w){ return !!st.placed[w]; }).length;
+      var bal = 10 + filled * 18 + (st.adjustPick === 'ok' ? 10 : 0) + (st.envPick === 'ok' ? 8 : 0);
+      var feas = st.overloadAlert ? 26 : Math.min(100, 45 + filled * 10 + (st.adjustPick === 'ok' ? 8 : 0) + (st.envPick === 'ok' ? 7 : 0));
       return { bal: Math.min(100, bal), feas: feas };
     },
     renderSvg: function(st) {
       var self = this;
+      var cs = this.cases[st.caseKey];
       var stats = this.calcStats(st);
-      var mood = st.overloadAlert ? 'tense' : (st.doubtPick === 'ok' || st.done ? 'happy' : (st.step === 4 ? 'doubt' : 'neutral'));
+      var mood = st.overloadAlert ? 'tense' : (st.envPick === 'ok' || st.done ? 'happy' : (st.step === 3 ? 'doubt' : 'neutral'));
 
       var cols = [1, 2, 3, 4].map(function(wk) {
         var x = 18 + (wk - 1) * 132;
-        var cardId = st.placed[wk];
-        var card = cardId ? self.cards[cardId] : null;
+        var entry = st.placed[wk];
+        var actObj = entry ? self.activities.filter(function(a){ return a.id === entry.act; })[0] : null;
+        var durObj = entry ? self.durations.filter(function(d){ return d.id === entry.dur; })[0] : null;
         var isTargetStep = (st.step === 1 && (wk === 1 || wk === 2)) || (st.step === 2 && (wk === 3 || wk === 4));
-        var clickable = (isTargetStep && st.selectedCard && !card) ? ' data-action="place-week" data-val="' + wk + '" role="button" tabindex="0" style="cursor:pointer"' : '';
-        var stroke = card ? card.col : (isTargetStep && st.selectedCard ? '#1E56A0' : '#CBD5E1');
-        var dash = (!card && isTargetStep && st.selectedCard) ? ' stroke-dasharray="4,2"' : '';
-        var headFill = card ? card.col : (isTargetStep ? '#1E56A0' : '#DCE3EC');
-        var headText = (card || isTargetStep) ? '#FFFFFF' : '#36404D';
+        var isSelW = st.selWeek === wk;
+        var clickable = (isTargetStep && !entry) ? ' data-action="pick-week" data-val="' + wk + '" role="button" tabindex="0" style="cursor:pointer"' : '';
+        var stroke = actObj ? actObj.col : (isSelW ? '#E4002B' : (isTargetStep ? '#1E56A0' : '#CBD5E1'));
+        var headFill = actObj ? actObj.col : (isSelW ? '#1E56A0' : (isTargetStep ? '#3B6EA5' : '#DCE3EC'));
+        var headText = (actObj || isTargetStep) ? '#FFFFFF' : '#36404D';
         return '<g' + clickable + ' aria-label="Week ' + wk + '">' +
-          '<rect x="' + x + '" y="54" width="124" height="128" rx="8" fill="' + (card ? card.bg : '#FFFFFF') + '" stroke="' + stroke + '" stroke-width="' + (isTargetStep && st.selectedCard && !card ? '2.4' : '1.6') + '"' + dash + '/>' +
+          '<rect x="' + x + '" y="54" width="124" height="128" rx="8" fill="' + (actObj ? actObj.bg : (isSelW ? '#EDF4FC' : '#FFFFFF')) + '" stroke="' + stroke + '" stroke-width="' + (isSelW ? '2.5' : '1.6') + '"/>' +
           '<rect x="' + x + '" y="54" width="124" height="24" rx="7" fill="' + headFill + '"/>' +
-          '<circle cx="' + (x + 14) + '" cy="66" r="3.5" fill="#FFFFFF" opacity="0.75"/>' +
-          '<text x="' + (x + 66) + '" y="70" text-anchor="middle" fill="' + headText + '" font-size="11" font-weight="800">WEEK ' + wk + '</text>' +
-          (card
-            ? '<rect x="' + (x + 10) + '" y="86" width="66" height="17" rx="8" fill="' + card.col + '"/><text x="' + (x + 43) + '" y="98" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="700">' + card.cat + '</text>' +
-              '<text x="' + (x + 10) + '" y="121" fill="#36404D" font-size="10.2" font-weight="800">' + card.title + '</text>' +
-              '<text x="' + (x + 10) + '" y="138" fill="#556170" font-size="10">' + card.desc + '</text>' +
-              '<text x="' + (x + 10) + '" y="168" fill="' + card.col + '" font-size="10" font-weight="800">✓ Geplaatst</text>'
-            : '<text x="' + (x + 62) + '" y="114" text-anchor="middle" fill="#36404D" font-size="10.2" font-weight="700">' + (isTargetStep && st.selectedCard ? 'Klik om te plaatsen' : 'Nog open') + '</text>' +
-              '<text x="' + (x + 62) + '" y="134" text-anchor="middle" fill="#556170" font-size="10">' + (wk === 1 ? 'Start: voeding' : wk === 2 ? 'Opbouw: bewegen' : wk === 3 ? 'Balans: rust' : 'Borging & omgeving') + '</text>') +
+          '<text x="' + (x + 62) + '" y="70" text-anchor="middle" fill="' + headText + '" font-size="11" font-weight="800">WEEK ' + wk + '</text>' +
+          (actObj
+            ? '<rect x="' + (x + 10) + '" y="86" width="72" height="17" rx="8" fill="' + actObj.col + '"/><text x="' + (x + 46) + '" y="98" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="700">' + actObj.cat + '</text>' +
+              '<text x="' + (x + 10) + '" y="121" fill="#36404D" font-size="10" font-weight="800">' + (actObj.id === 'lunch' ? 'Meeneemlunch' : actObj.id === 'wandel' ? 'Wandelen' : 'Avondrust') + '</text>' +
+              '<text x="' + (x + 10) + '" y="139" fill="#556170" font-size="10" font-weight="700">' + durObj.label + '</text>' +
+              '<text x="' + (x + 10) + '" y="168" fill="' + actObj.col + '" font-size="10" font-weight="800">✓ Geplaatst</text>'
+            : '<text x="' + (x + 62) + '" y="114" text-anchor="middle" fill="#36404D" font-size="10.2" font-weight="700">' + (isSelW ? 'Geselecteerd' : (isTargetStep ? 'Open weekvak' : 'Later')) + '</text>' +
+              '<text x="' + (x + 62) + '" y="134" text-anchor="middle" fill="#556170" font-size="10">Kies duur + week</text>') +
           '</g>';
       }).join('');
 
-      var quoteTxt = st.overloadAlert ? '“Ho! Dit is te zwaar in één keer, ik haak af.”'
-        : (st.doubtPick === 'ok' ? '“Fijn dat ik zelf meebeslis. Dit ga ik doen!”'
-        : (st.step === 4 ? '“Ik twijfel of 3× vooruit koken al lukt…”'
-        : (st.envPick === 'ok' ? '“Slim opgelost voor dinsdag en vrijdag!”' : '“Laten we rustig opbouwen per week.”')));
+      var quoteTxt = st.samiraReaction || (st.step === 3 ? cs.adjustQuote : (st.caseKey === 'A' ? '“Op di & do werk ik tot 20:00 — houd daar rekening mee.”' : '“Op ma/wo/vr begin ik om 06:30; di & do ben ik vrij.”'));
 
-      return '<svg viewBox="0 0 560 330" role="img" aria-label="4-weken wandplanner met gekleurde magneetkaarten, balansmeter en Samira">' +
+      return '<svg viewBox="0 0 560 330" role="img" aria-label="4-weken wandplanner met activiteit, duur en weekkeuze voor Samira">' +
         '<rect x="0" y="0" width="560" height="330" rx="10" fill="#F4F6F9"/>' +
         '<rect x="14" y="12" width="532" height="30" rx="6" fill="' + (st.overloadAlert ? '#9A5500' : '#1E56A0') + '"/>' +
-        '<text x="28" y="32" fill="#FFFFFF" font-size="12" font-weight="700">' + (st.overloadAlert ? '! OVERVRAAGD — KIES EEN HAALBARE STAP' : 'ADVIESBUREAU · 4-WEKEN MAGNEETPLANNER SAMIRA') + '</text>' +
+        '<text x="28" y="32" fill="#FFFFFF" font-size="11.8" font-weight="700">' + (st.overloadAlert ? '! BIJSTELLEN OP SAMIRA’S REACTIE' : '4-WEKENPLANNER · ' + cs.label.toUpperCase()) + '</text>' +
         cols +
-        // Meters linksonder
         '<rect x="18" y="194" width="302" height="122" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
         '<text x="30" y="214" fill="#36404D" font-size="11" font-weight="800">PROGRAMMA-BALANS</text>' +
         '<text x="30" y="238" fill="#36404D" font-size="10.5" font-weight="700">Balans (Voeding · Bewegen · Rust)</text>' +
         AmstellandApp.svgMeterBar(30, 245, 224, 11, stats.bal, st.prevBal, '#157A5C') +
         '<text x="262" y="254" fill="#157A5C" font-size="11" font-weight="800">' + stats.bal + '%</text>' +
-        '<text x="30" y="278" fill="#36404D" font-size="10.5" font-weight="700">Haalbaarheid voor Samira</text>' +
+        '<text x="30" y="278" fill="#36404D" font-size="10.5" font-weight="700">Haalbaarheid in deze werkweek</text>' +
         AmstellandApp.svgMeterBar(30, 285, 224, 11, stats.feas, st.prevFeas, st.overloadAlert ? '#B42318' : '#1E56A0') +
         '<text x="262" y="294" fill="' + (st.overloadAlert ? '#B42318' : '#1E56A0') + '" font-size="11" font-weight="800">' + stats.feas + '%</text>' +
-        // Samira reactie rechtsonder
-        '<rect x="332" y="194" width="210" height="122" rx="8" fill="' + (st.overloadAlert ? '#FFF6E6' : (st.doubtPick === 'ok' ? '#EBF7F2' : '#FFFFFF')) + '" stroke="' + (st.overloadAlert ? '#F2C272' : (st.doubtPick === 'ok' ? '#8CD1B8' : '#B8C2CF')) + '" stroke-width="1.5"/>' +
-        AmstellandApp.renderSamiraPortrait(372, 248, mood, 0.78) +
-        '<foreignObject x="406" y="206" width="128" height="98"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.6px;line-height:1.35;color:#36404D;font-weight:600;"><div style="font-size:9.8px;color:#556170;font-weight:800;margin-bottom:3px;">REACTIE SAMIRA</div>' + quoteTxt + '</div></foreignObject>' +
+        '<rect x="332" y="194" width="210" height="122" rx="8" fill="' + (st.overloadAlert ? '#FFF6E6' : (st.envPick === 'ok' ? '#EBF7F2' : '#FFFFFF')) + '" stroke="' + (st.overloadAlert ? '#F2C272' : (st.envPick === 'ok' ? '#8CD1B8' : '#B8C2CF')) + '" stroke-width="1.5"/>' +
+        AmstellandApp.renderSamiraPortrait(370, 248, mood, 0.78) +
+        '<foreignObject x="404" y="202" width="130" height="106"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10px;line-height:1.32;color:#36404D;font-weight:600;"><div style="font-size:9.6px;color:#556170;font-weight:800;margin-bottom:2px;">REACTIE SAMIRA</div>' + quoteTxt + '</div></foreignObject>' +
       '</svg>';
     },
     renderStep: function(st) {
       var esc = AmstellandApp.esc;
+      var cs = this.cases[st.caseKey];
       var self = this;
       var body = '', footer = '';
       if (st.step === 1 || st.step === 2) {
         var wkA = st.step === 1 ? 1 : 3;
         var wkB = st.step === 1 ? 2 : 4;
-        var deckIds = st.step === 1 ? ['w1_good', 'w2_good', 'trap1'] : ['w3_good', 'w4_good', 'trap2'];
         var bothPlaced = !!(st.placed[wkA] && st.placed[wkB]);
+        var canPlace = !!(st.selAct && st.selDur && st.selWeek && !st.placed[st.selWeek]);
 
-        body += '<h3 class="step-heading" tabindex="-1">Stap ' + st.step + ': Plaats leefstijlkaarten op Week ' + wkA + ' &amp; Week ' + wkB + '</h3>';
-        body += '<p class="step-instruction">1) Selecteer een leefstijlkaart hieronder. 2) Klik daarna op <strong>Week ' + wkA + '</strong> of <strong>Week ' + wkB + '</strong> (op het bord of op de knop) om hem te plaatsen. Laat de valkuilkaart liggen!</p>';
-        body += '<div class="option-list" style="margin-bottom:12px;">';
-        deckIds.forEach(function(cid) {
-          var c = self.cards[cid];
-          var isPlaced = (st.placed[wkA] === cid || st.placed[wkB] === cid);
-          var isSel = st.selectedCard === cid;
-          var cls = isPlaced ? ' state-ok' : (isSel ? ' selected' : '');
-          body += '<button type="button" class="option-btn' + cls + '" data-action="pick-card" data-val="' + cid + '"' + (isPlaced ? ' disabled' : '') + '>' +
-            '<span class="opt-badge">' + (isPlaced ? '✓' : '▤') + '</span>' +
-            '<span class="opt-body"><strong>' + esc(c.title) + '</strong> — ' + esc(c.desc) +
-            '<span class="opt-meta"><span class="chip">' + esc(c.cat === 'Valkuil' ? 'Leefstijlkaart' : c.cat) + '</span>' +
-            (isSel ? '<span class="chip is-info">Geselecteerd — tik nu Week ' + wkA + ' of Week ' + wkB + '</span>' : '') +
-            '</span></span></button>';
+        body += '<h3 class="step-heading" tabindex="-1">Stap ' + st.step + ': Kies activiteit, duur en week (Week ' + wkA + ' &amp; ' + wkB + ')</h3>';
+        body += '<p class="step-instruction">Kies zonder kwalificatielabels een <strong>activiteit</strong>, een <strong>duur</strong> en een <strong>week</strong> die passen bij ' + esc(cs.label) + '. Stel bij als Samira tegenstribbelt.</p>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">1. Activiteit (neutrale keuze)</div><div class="pill-choices">';
+        self.activities.forEach(function(a) {
+          var cls = st.selAct === a.id ? ' selected' : '';
+          body += '<button type="button" class="choice-pill' + cls + '" data-action="pick-act" data-val="' + a.id + '">' + esc(a.title) + '</button>';
+        });
+        body += '</div></div>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">2. Duur &amp; frequentie</div><div class="pill-choices">';
+        self.durations.forEach(function(d) {
+          var cls = st.selDur === d.id ? ' selected' : '';
+          body += '<button type="button" class="choice-pill' + cls + '" data-action="pick-dur" data-val="' + d.id + '">' + esc(d.label) + '</button>';
+        });
+        body += '</div></div>';
+
+        body += '<div class="builder-group"><div class="builder-group-label">3. Week op het bord</div><div class="pill-choices">' +
+          '<button type="button" class="choice-pill' + (st.placed[wkA] ? ' state-ok' : (st.selWeek === wkA ? ' selected' : '')) + '" data-action="pick-week" data-val="' + wkA + '"' + (st.placed[wkA] ? ' disabled' : '') + '>Week ' + wkA + (st.placed[wkA] ? ' ✓' : '') + '</button>' +
+          '<button type="button" class="choice-pill' + (st.placed[wkB] ? ' state-ok' : (st.selWeek === wkB ? ' selected' : '')) + '" data-action="pick-week" data-val="' + wkB + '"' + (st.placed[wkB] ? ' disabled' : '') + '>Week ' + wkB + (st.placed[wkB] ? ' ✓' : '') + '</button>' +
+        '</div></div>';
+
+        body += '<div style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-small" data-action="place-plan"' + (canPlace ? '' : ' disabled') + '>Plaats op weekplanner</button></div>';
+
+        footer = '<span class="metric-pill ' + (bothPlaced ? 'is-ok' : 'is-info') + '">' + (bothPlaced ? '✓ Week ' + wkA + ' & ' + wkB + ' geplaatst' : 'Kies activiteit, duur & week') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="next"' + (bothPlaced ? '' : ' disabled') + '>' + (st.step === 1 ? 'Naar stap 2: Week 3 & 4 →' : 'Naar stap 3: Bijstellen op reactie →') + '</button>';
+      } else if (st.step === 3) {
+        body += '<h3 class="step-heading" tabindex="-1">Stap 3: Bijstellen op Samira’s reactie</h3>';
+        body += '<div class="triage-card"><strong>Samira reageert:</strong> ' + esc(cs.adjustQuote) + '</div>';
+        body += '<p class="step-instruction">Hoe stel je het programma bij terwijl Samira eigenaar blijft?</p><div class="option-list">';
+        cs.adjustOpts.forEach(function(o, i) {
+          var cls = st.adjustPick === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
+          body += '<button type="button" class="option-btn' + cls + '" data-action="adjust3" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
         });
         body += '</div>';
-
-        body += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="btn btn-secondary btn-small" data-action="place-week" data-val="' + wkA + '"' + (!st.selectedCard || st.placed[wkA] ? ' disabled' : '') + '>Plaats op Week ' + wkA + (st.placed[wkA] ? ' ✓' : '') + '</button>' +
-          '<button type="button" class="btn btn-secondary btn-small" data-action="place-week" data-val="' + wkB + '"' + (!st.selectedCard || st.placed[wkB] ? ' disabled' : '') + '>Plaats op Week ' + wkB + (st.placed[wkB] ? ' ✓' : '') + '</button>' +
-        '</div>';
-
-        footer = '<span class="metric-pill ' + (bothPlaced ? 'is-ok' : 'is-info') + '">' + (bothPlaced ? '✓ Week ' + wkA + ' & ' + wkB + ' geplaatst' : (st.selectedCard ? 'Kies nu Week ' + wkA + ' of Week ' + wkB : 'Selecteer eerst een kaart')) + '</span>' +
-          '<button type="button" class="btn btn-primary" data-action="next"' + (bothPlaced ? '' : ' disabled') + '>' + (st.step === 1 ? 'Naar stap 2: Week 3 & 4 →' : 'Naar stap 3: Omgevingsfactoren →') + '</button>';
-      } else if (st.step === 3) {
-        body += '<h3 class="step-heading" tabindex="-1">Stap 3: Omgevingsfactoren verwerken</h3>';
-        body += '<p class="step-instruction">Dinsdag werkt Samira tot 20:00 en vrijdag is er taart op kantoor. Welke aanpak houdt het programma haalbaar in haar omgeving?</p><div class="option-list">';
-        [
-          { id: 'forbid', ok: false, t: 'Verbied alle traktaties op kantoor en eis dat ze op dinsdag na 20:30 uitgebreid vers kookt.' },
-          { id: 'ok', ok: true, t: 'Dinsdag: vooraf gemaakte portie linzensoep opwarmen. Vrijdag: bewust genieten van 1 klein stukje taart of fruit, zonder schuldgevoel.' },
-          { id: 'ignore', ok: false, t: 'Houd geen rekening met werkdagen of collega’s; elke dag geldt exact hetzelfde schema.' }
-        ].forEach(function(o, i) {
+        var adjOk = cs.adjustOpts.some(function(o){ return o.id === st.adjustPick && o.ok; });
+        footer = '<span class="metric-pill ' + (adjOk ? 'is-ok' : 'is-info') + '">' + (adjOk ? '✓ Bijgesteld met eigen regie' : 'Kies bijstelling') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="next"' + (adjOk ? '' : ' disabled') + '>Naar stap 4: Omgevingsfactoren →</button>';
+      } else {
+        body += '<h3 class="step-heading" tabindex="-1">Stap 4: Omgevingsfactoren verwerken</h3>';
+        body += '<p class="step-instruction">' + esc(cs.envPrompt) + '</p><div class="option-list">';
+        cs.envOpts.forEach(function(o, i) {
           var cls = st.envPick === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
           body += '<button type="button" class="option-btn' + cls + '" data-action="env" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
         });
         body += '</div>';
-        footer = '<span class="metric-pill ' + (st.envPick === 'ok' ? 'is-ok' : 'is-info') + '">' + (st.envPick === 'ok' ? '✓ Omgeving verwerkt' : 'Kies aanpak') + '</span>' +
-          '<button type="button" class="btn btn-primary" data-action="next"' + (st.envPick === 'ok' ? '' : ' disabled') + '>Naar stap 4: Twijfelsignaal →</button>';
-      } else {
-        body += '<h3 class="step-heading" tabindex="-1">Stap 4: Twijfelsignaal bespreekbaar maken &amp; eigenaarschap</h3>';
-        body += '<div class="triage-card"><strong>Samira aarzelt:</strong> “Het plan ziet er mooi uit, maar ik twijfel of het mij lukt om meteen drie keer per week vooruit te koken…”</div>';
-        body += '<p class="step-instruction">Hoe maak je deze twijfel bespreekbaar terwijl je Samira aanspreekt op haar eigen verantwoordelijkheid?</p><div class="option-list">';
-        [
-          { id: 'push', ok: false, t: '“Gewoon doorzetten hoor, anders werkt het hele programma niet.”' },
-          { id: 'ok', ok: true, t: '“Goed dat je dat aangeeft! Wat voelt voor jou wél haalbaar om mee te starten — bijvoorbeeld 1 of 2 dagen — en welke dagen kies jij zelf?”' },
-          { id: 'takeover', ok: false, t: '“Geen probleem, dan schrap ik het hele voedingsdeel maar en bepaal ik volgende week iets nieuws.”' }
-        ].forEach(function(o, i) {
-          var cls = st.doubtPick === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
-          body += '<button type="button" class="option-btn' + cls + '" data-action="doubt" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
-        });
-        body += '</div>';
-        footer = '<span class="metric-pill ' + (st.doubtPick === 'ok' ? 'is-ok' : 'is-info') + '">' + (st.doubtPick === 'ok' ? '✓ Cliënt verbonden aan plan' : 'Reageer op twijfel') + '</span>' +
-          '<button type="button" class="btn btn-primary" data-action="finish"' + (st.doubtPick === 'ok' ? '' : ' disabled') + '>Oefening 3 afronden ✓</button>';
+        var envOk = cs.envOpts.some(function(o){ return o.id === st.envPick && o.ok; });
+        footer = '<span class="metric-pill ' + (envOk ? 'is-ok' : 'is-info') + '">' + (envOk ? '✓ Omgeving verwerkt' : 'Kies aanpak') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="finish"' + (envOk ? '' : ' disabled') + '>Oefening 3 afronden ✓</button>';
       }
-      return { body: body, footer: footer };
+      return { body: body, footer: footer, hint: this.hints[st.step] };
     },
     handleAction: function(st, el) {
       var act = el.getAttribute('data-action');
       var val = el.getAttribute('data-val');
+      var cs = this.cases[st.caseKey];
       var curStats = this.calcStats(st);
-      st.prevBal = curStats.bal;
-      st.prevFeas = curStats.feas;
+      st.prevBal = curStats.bal; st.prevFeas = curStats.feas;
 
-      if (act === 'pick-card') {
-        st.selectedCard = val;
-        st.feedback = null;
-      } else if (act === 'place-week') {
-        var wk = parseInt(val, 10);
-        var card = this.cards[st.selectedCard];
-        if (!card) return null;
-        if (!card.ok) {
+      if (act === 'pick-act') { st.selAct = val; st.feedback = null; }
+      else if (act === 'pick-dur') { st.selDur = val; st.feedback = null; }
+      else if (act === 'pick-week') { st.selWeek = parseInt(val, 10); st.feedback = null; }
+      else if (act === 'place-plan') {
+        var wk = st.selWeek;
+        var need = cs.weekNeeds[wk];
+        if (!need) return null;
+        if (st.selAct === 'gym' || st.selDur === 'zwaar') {
           st.errors++;
           st.overloadAlert = true;
-          st.selectedCard = null;
-          st.feedback = { type: 'err', title: 'Valkuilkaart — overbelasting of uit balans!', text: card.id === 'trap1' ? 'Gevolg: dagelijks intensief sporten en koolhydraten schrappen leidt snel tot stoppen. Herstel: kies de kleine, haalbare opbouwkaarten.' : 'Gevolg: slaap en ontspanning negeren laat een belangrijke BRAVO-factor liggen. Herstel: kies de kaarten voor avondrust en borging.' };
+          st.samiraReaction = '“Zo zwaar (of intensief trainen naast mijn diensten) red ik echt niet — ik haak af.”';
+          st.feedback = { type: 'err', title: 'Samira haakt af op deze belasting', text: 'Gevolg: te hoge intensiteit of 5× 45–60 min past niet bij haar rooster. Herstel: verlaag de duur of kies een passende activiteit voor Week ' + wk + '.' };
           AmstellandApp.playTone('err');
-        } else if (card.targetWeek !== wk) {
+        } else if (st.selAct !== need.act) {
           st.errors++;
-          st.overloadAlert = false;
-          st.feedback = { type: 'warn', title: 'Volgorde van opbouw klopt beter andersom', text: 'Gevolg: eerst de basis leggen (voeding in week 1, bewegen in week 2, avondrust in week 3, borging in week 4) maakt het plan stapsgewijs haalbaar. Herstel: plaats “' + card.title + '” op Week ' + card.targetWeek + '.' };
+          st.overloadAlert = true;
+          st.samiraReaction = need.whyWrongAct;
+          st.feedback = { type: 'warn', title: 'Andere volgorde past beter bij ' + cs.label, text: 'Gevolg: ' + need.whyWrongAct + ' Herstel: kies de activiteit die het directe knelpunt van Week ' + wk + ' aanpakt.' };
+          AmstellandApp.playTone('err');
+        } else if (need.allowedDurs.indexOf(st.selDur) === -1) {
+          st.errors++;
+          st.overloadAlert = true;
+          st.samiraReaction = need.whyWrongDur;
+          st.feedback = { type: 'warn', title: 'Stel de duur bij op Samira’s reactie', text: 'Gevolg: ' + need.whyWrongDur + ' Herstel: kies een andere duur voor Week ' + wk + ' en plaats opnieuw.' };
           AmstellandApp.playTone('err');
         } else {
-          st.placed[wk] = card.id;
-          st.selectedCard = null;
+          st.placed[wk] = { act: st.selAct, dur: st.selDur };
           st.overloadAlert = false;
-          st.feedback = { type: 'ok', title: 'Geplaatst op Week ' + wk + '!', text: card.title + ' (' + card.cat + ') staat op het magneetbord.' };
+          st.samiraReaction = '“Ja! Week ' + wk + ' voelt zo realistisch in mijn rooster.”';
+          st.selAct = null; st.selDur = null; st.selWeek = null;
+          st.feedback = { type: 'ok', title: 'Geplaatst op Week ' + wk + '!', text: 'Goede afstemming van activiteit, duur en week op ' + cs.label + '.' };
           AmstellandApp.playTone('ok');
+        }
+      } else if (act === 'adjust3') {
+        st.adjustPick = val;
+        var o3 = cs.adjustOpts.filter(function(x){ return x.id === val; })[0];
+        st.overloadAlert = !o3.ok;
+        st.samiraReaction = o3.ok ? '“Fijn dat we dit samen aanpassen — nu houd ik het vol.”' : '“Zo voelt het niet meer als mijn eigen plan…”';
+        if (o3.ok) {
+          st.feedback = { type: 'ok', title: 'Goed bijgesteld op Samira’s signaal', text: o3.fb };
+          AmstellandApp.playTone('ok');
+        } else {
+          st.errors++;
+          st.feedback = { type: 'err', title: 'Weerstand of verlies van regie', text: o3.fb };
+          AmstellandApp.playTone('err');
         }
       } else if (act === 'env') {
         st.envPick = val;
-        st.overloadAlert = (val !== 'ok');
-        if (val === 'ok') {
-          st.feedback = { type: 'ok', title: 'Omgevingsfactoren slim meegenomen', text: 'Vooruit geplande soep en een flexibele omgang met traktaties houden het plan realistisch.' };
+        var o4 = cs.envOpts.filter(function(x){ return x.id === val; })[0];
+        st.overloadAlert = !o4.ok;
+        st.samiraReaction = o4.ok ? '“Praktisch! Zo blijf ik ontspannen op werk én privé.”' : '“Dat houd ik op kantoor en privé niet vol.”';
+        if (o4.ok) {
+          st.feedback = { type: 'ok', title: 'Omgevingsfactor praktisch verwerkt', text: o4.fb };
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
-          st.feedback = { type: 'err', title: 'Niet realistisch in Samira’s omgeving', text: 'Gevolg: strikte verboden of negeren van avonddiensten zorgen voor frustratie en terugval. Herstel: kies een praktische omgevingsaanpassing.' };
-          AmstellandApp.playTone('err');
-        }
-      } else if (act === 'doubt') {
-        st.doubtPick = val;
-        st.overloadAlert = (val === 'push');
-        if (val === 'ok') {
-          st.feedback = { type: 'ok', title: 'Twijfel bespreekbaar gemaakt + eigen regie!', text: 'Samira voelt zich serieus genomen en kiest zelf welke dagen voor haar haalbaar zijn.' };
-          AmstellandApp.playTone('ok');
-        } else {
-          st.errors++;
-          st.feedback = { type: 'err', title: 'Weerstand of verlies van eigenaarschap', text: val === 'push' ? 'Gevolg: pushen vergroot weerstand en kans op afhaken. Herstel: erken de twijfel en verklein de stap samen.' : 'Gevolg: alles overnemen neemt haar eigen verantwoordelijkheid weg. Herstel: vraag wat voor háár haalbaar is.' };
+          st.feedback = { type: 'err', title: 'Niet realistisch in haar omgeving', text: o4.fb };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'next') {
         st.step++;
-        st.selectedCard = null;
+        st.hintOpen = false;
+        st.selAct = null; st.selDur = null; st.selWeek = null;
         st.overloadAlert = false;
         st.feedback = null;
         return 'step-change';
       } else if (act === 'finish') {
-        if (st.doubtPick === 'ok') {
+        var envOk2 = cs.envOpts.some(function(o){ return o.id === st.envPick && o.ok; });
+        if (envOk2) {
           st.done = true;
           st.feedback = null;
           AmstellandApp.playTone('finish');
@@ -1643,16 +1819,15 @@ button:disabled {
     var score = ex.calcScore(st);
     var passed = score >= 80 && ex.boundariesResolved(st);
     var nameDisplay = st.studentName.trim() || 'Naam student (vul hierboven in)';
+    var caseLabel = (ex.cases && st.caseKey && ex.cases[st.caseKey]) ? ' · ' + ex.cases[st.caseKey].label : '';
 
     if (!passed) {
       var missed = [];
-      var stepTiles = ex.stepsData.map(function(s, idx) {
-        var kA = 'q' + (idx * 2), kB = 'q' + (idx * 2 + 1);
-        var pts = (st.ans[kA].firstTryOk ? 10 : 0) + (st.ans[kB].firstTryOk ? 10 : 0);
-        s.items.forEach(function(it) {
-          if (st.ans[it.key].firstTryOk === false) missed.push(it.q);
-        });
-        return '<div class="fail-step-tile ' + (pts === 20 ? 'ok' : 'warn') + '"><strong>' + esc(s.reportTitle) + '</strong><div>' + (pts === 20 ? '✓ 20/20%' : '! ' + pts + '/20% — oefen nogmaals') + '</div></div>';
+      var breakdown = ex.getStepBreakdown ? ex.getStepBreakdown(st) : [];
+      var stepTiles = breakdown.map(function(s) {
+        s.missed.forEach(function(m) { missed.push(m); });
+        var isFull = s.pts === s.maxPts;
+        return '<div class="fail-step-tile ' + (isFull ? 'ok' : 'warn') + '"><strong>' + esc(s.title) + '</strong><div>' + (isFull ? '✓ ' + s.pts + '/' + s.maxPts + '%' : '! ' + s.pts + '/' + s.maxPts + '% — oefen nogmaals') + '</div></div>';
       }).join('');
 
       return '<div class="summary-box not-passed anim-fade" role="region" aria-label="Uitslag onder 80 procent" tabindex="-1">' +
@@ -1687,7 +1862,7 @@ button:disabled {
         '<p class="cert-subtitle">MBO College Amstelland · ROC van Amsterdam · Kwalificatiedossier KD 23396 · Opleiding 25995 (niv. 4)</p>' +
         '<div class="cert-student-name" id="cert-name-output">' + esc(nameDisplay) + '</div>' +
         '<div class="cert-meta-grid">' +
-          '<div class="cert-meta-item"><span>Opdracht</span><strong>Afsluitende oefencasus Samira (oef. 6)</strong></div>' +
+          '<div class="cert-meta-item"><span>Opdracht</span><strong>Eindcasus Samira (oef. 6' + esc(caseLabel) + ')</strong></div>' +
           '<div class="cert-meta-item"><span>Werkproces</span><strong>B1-K2-W4 (integraal B1-K1/K2)</strong></div>' +
           '<div class="cert-meta-item"><span>Behaalde score</span><strong>' + score + '% (grens: ≥ 80%)</strong></div>' +
           '<div class="cert-meta-item"><span>Fouten / Beroepsgrens</span><strong>' + st.errors + ' fout(en) · Hersteld ✓</strong></div>' +
@@ -1704,8 +1879,9 @@ button:disabled {
     renderHeaderControls(isMenuHost ? 'menu-exercise' : 'standalone');
 
     var pct = st.done ? 100 : Math.round(((st.step - 1) / ex.totalSteps) * 100);
+    var examProg = ex.getProgressLabel ? ex.getProgressLabel(st) : (ex.countResolved ? ex.countResolved(st) + '/10' : '');
     var scoreHtml = ex.isExam
-      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + ex.countResolved(st) + '/10)</span>'
+      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + examProg + ')</span>'
       : '';
 
     var boundaryPill = '';
@@ -1724,6 +1900,18 @@ button:disabled {
       return '<div class="glossary-item"><strong>' + esc(g.term) + ':</strong> ' + esc(g.def) + '</div>';
     }).join('');
 
+    var caseText = ex.getCaseText ? ex.getCaseText(st) : ex.caseText;
+    var caseSwitchHtml = '';
+    if (ex.cases) {
+      var keys = Object.keys(ex.cases);
+      caseSwitchHtml = '<div class="case-switch-bar" role="group" aria-label="Kies casus of week">' +
+        keys.map(function(k) {
+          var isAct = st.caseKey === k;
+          return '<button type="button" class="case-btn' + (isAct ? ' active' : '') + '" data-action="switch-case" data-val="' + esc(k) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' + esc(ex.cases[k].label) + '</button>';
+        }).join('') +
+      '</div>';
+    }
+
     var mainWork = '';
     if (st.done) {
       if (ex.isExam) {
@@ -1741,7 +1929,14 @@ button:disabled {
       }
     } else {
       var stepObj = ex.renderStep(st);
-      // Één krachtig beroepsgrens-blok (geen twee rode blokken onder elkaar!)
+      var hintBlock = '';
+      if (stepObj.hint) {
+        hintBlock = '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-secondary btn-small" id="btn-toggle-hint" data-action="toggle-hint" aria-expanded="' + (st.hintOpen ? 'true' : 'false') + '">' + (st.hintOpen ? 'Hint verbergen' : 'Hint tonen') + '</button>' +
+        '</div>' +
+        (st.hintOpen ? '<div class="hint-box anim-fade" role="note"><strong>Hint:</strong> ' + esc(stepObj.hint) + '</div>' : '');
+      }
+
       var feedbackBlock = '';
       if (st.boundaryBlocked && stepObj.boundaryMsg) {
         var detail = (st.feedback && st.feedback.type === 'err') ? st.feedback.text : '';
@@ -1764,6 +1959,7 @@ button:disabled {
         '</div>' +
         '<div class="card' + stepAnim + '" style="margin-bottom:0;">' +
           stepObj.body +
+          hintBlock +
           feedbackBlock +
           '<div class="step-footer">' + stepObj.footer + '</div>' +
         '</div>' +
@@ -1788,7 +1984,7 @@ button:disabled {
         '<strong>Vaktaal &amp; kernbegrippen (altijd zonder zweven leesbaar)</strong>' +
         '<div class="glossary-grid">' + glossaryItems + '</div>' +
       '</div>' +
-      '<div class="case-strip no-print"><strong>Casus Samira:</strong> ' + esc(ex.caseText) + '</div>' +
+      '<div class="case-strip no-print"><div class="case-strip-text"><strong>Casus Samira:</strong> ' + esc(caseText) + '</div>' + caseSwitchHtml + '</div>' +
       mainWork;
 
     // Begrippen-knop
@@ -1806,8 +2002,18 @@ button:disabled {
         var act = btn.getAttribute('data-action');
         var dVal = btn.getAttribute('data-val');
         if (act === 'restart') {
-          currentState = ex.createState();
+          currentState = ex.createState(st.caseKey);
           renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'switch-case') {
+          currentState = ex.createState(dVal);
+          renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'toggle-hint') {
+          st.hintOpen = !st.hintOpen;
+          renderExerciseView(ex, st, isMenuHost, 'hint');
           return;
         }
         if (act === 'backmenu' && isMenuHost) {
@@ -1896,6 +2102,9 @@ button:disabled {
     } else if (focusIntent === 'glossary') {
       var g = document.getElementById('btn-glossary');
       if (g) g.focus({ preventScroll: true });
+    } else if (focusIntent === 'hint') {
+      var hb = document.getElementById('btn-toggle-hint');
+      if (hb) hb.focus({ preventScroll: true });
     } else if (focusIntent === 'keep-temp' && lastDelta) {
       var tb = root.querySelector('button[data-action="temp-delta"][data-val="' + lastDelta + '"]');
       if (tb) tb.focus({ preventScroll: true });

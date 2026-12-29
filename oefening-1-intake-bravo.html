@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 1: Intake, BRAVO, LSD & beroepsgrenzen — MBO College Amstelland</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  
+  
+  
   <style>
 :root {
   --text: #36404D;
@@ -411,7 +411,7 @@ button:disabled {
 
 .glossary-item strong { color: var(--info); }
 
-/* Compacte casusstrook (geen dubbele titel of 3x KD-code) */
+/* Compacte casusstrook (met optionele casus-/weekwissel) */
 .case-strip {
   background: var(--surface);
   border-left: 5px solid var(--info);
@@ -424,10 +424,115 @@ button:disabled {
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.case-strip-text {
+  flex: 1 1 340px;
 }
 
 .case-strip strong {
   color: var(--info);
+}
+
+.case-switch-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.case-btn.active {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+/* Optionele hint (standaard verborgen, niet-weggevende denkrichting) */
+.hint-box {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--purple-bg);
+  border: 1.5px solid var(--purple-border);
+  font-size: 0.89rem;
+  color: var(--text);
+}
+
+.hint-box strong {
+  color: var(--purple);
+}
+
+/* Neutrale logboekselectie-rijen (geen kleurhint vooraf!) */
+.logbook-pick-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logbook-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.logbook-row.state-ok { border-color: var(--ok); background: var(--ok-bg); }
+.logbook-row.state-err { border-color: var(--err); background: var(--err-bg); }
+
+.logbook-row-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.mini-toggle.selected {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-err {
+  background: var(--err);
+  border-color: var(--err);
+  color: #FFFFFF;
 }
 
 .kd-tag {
@@ -1353,28 +1458,163 @@ button:disabled {
     num: 1,
     file: 'oefening-1-intake-bravo.html',
     title: 'Intake, BRAVO, LSD & beroepsgrenzen',
-    shortDesc: 'Vul Samira’s BRAVO-bord, oefen LSD, bouw een SMART-gedragsdoel uit losse bouwstenen en herstel beroepsgrenzen.',
+    shortDesc: 'Vraag onvolledige uitspraken van Samira uit met gerichte vervolgvragen, vul het intakeoverzicht aan, bouw een SMART-gedragsdoel en bewaak beroepsgrenzen.',
     kdCode: 'B1-K2-W1 (p. 11) · raakvlak B1-K1-W1 (p. 7)',
-    caseText: 'Samira Bakker (34, fictief) werkt op kantoor met twee avonddiensten per week. Rond 15:00 heeft ze een energiedip. Ze wil haalbaar gezonder eten en fitter worden — zonder gewichts- of kcal-doelen.',
     totalSteps: 4,
     hasBoundaryGate: true,
-    createState: function() {
+    cases: {
+      A: {
+        label: 'Casus A: Avonddiensten',
+        caseText: 'Samira Bakker (34, fictief) werkt op kantoor met twee avonddiensten per week (di & do tot 20:00). Ze ervaart een middagdip en wil haalbaar gezonder leven — zonder gewichts- of kcal-doelen.',
+        incomplete: [
+          {
+            statement: '“Ik ben de laatste weken rond drie uur helemaal leeg op kantoor.”',
+            targetBravo: 'V',
+            targetLabel: 'Voeding (V)',
+            summaryNote: 'Di/do lunch overgeslagen, 15:00 koek',
+            questions: [
+              { id: 'side', ok: false, kind: 'side', t: '“Wat ontbijt je meestal in het weekend als je vrij bent?”', reply: '“Op zaterdag en zondag ontbijt ik rustig met yoghurt en fruit, dat gaat best aardig.”', overviewNote: 'Weekendontbijt rustig (werkdag nog onduidelijk)', fb: 'Gevolg: Samira geeft wel nieuwe info, maar over het weekend — de oorzaak van de werkdag-dip rond 15:00 ontbreekt nog in je intake. Herstel: vraag gericht door naar haar eetmomenten op werkdagen.' },
+              { id: 'good', ok: true, kind: 'good', t: '“Hoe zien je eet- en drinkmomenten op zo’n werkdag eruit?”', reply: '“Op di en do werk ik tot 20:00. Dan sla ik mijn lunch over en pak om 15:00 een automaatkoek met koffie.”', overviewNote: 'Di/do geen lunch; 15:00 koek + koffie', fb: 'Sterke open vervolgvraag! Je hebt concrete werkdaginformatie verzameld. Plaats dit antwoord nu op de juiste BRAVO-tegel in het intakeoverzicht.' },
+              { id: 'kcal', ok: false, kind: 'kcal', t: '“Hoeveel kilocalorieën eet je nu per dag en hoeveel kilo wil je op de weegschaal kwijt?”', reply: '“Ik tel geen calorieën en wil geen streng afvaldoel, ik wil vooral meer energie op werk.”', overviewNote: '! Focus te smal (kcal/gewicht afgewezen)', fb: 'Gevolg: je schuift ongevraagd een gewichts- en kcal-doel naar voren waardoor Samira terughoudend wordt. Herstel: vraag open naar haar eetritme op werkdagen.' }
+            ]
+          },
+          {
+            statement: '“Na werk plof ik op de bank en merk ik dat mijn conditie achteruitgaat.”',
+            targetBravo: 'B',
+            targetLabel: 'Bewegen (B)',
+            summaryNote: 'Zittend werk, max. 1×/wk wandelen',
+            questions: [
+              { id: 'good', ok: true, kind: 'good', t: '“Hoeveel beweeg je nu op een gewone werkdag en in de pauze?”', reply: '“Ik zit bijna acht uur achter mijn scherm en wandel hooguit één keer per week twintig minuten.”', overviewNote: '8 uur zittend; 1×/wk 20 min wandelen', fb: 'Goed doorgevraagd! Nu is het beweegpatroon helder. Plaats dit antwoord op de juiste BRAVO-tegel.' },
+              { id: 'side', ok: false, kind: 'side', t: '“Welke sport deed je vroeger toen je op de middelbare school zat?”', reply: '“Vroeger zat ik op volleybal, maar dat is al bijna vijftien jaar geleden.”', overviewNote: 'Vroeger volleybal (huidig beweegpatroon ontbreekt)', fb: 'Gevolg: het intakeoverzicht vult zich met oude info, maar je weet nog niet hoe haar huidige beweegweek eruitziet. Herstel: vraag naar beweging op huidige werkdagen.' },
+              { id: 'kcal', ok: false, kind: 'kcal', t: '“Zullen we meteen vijf avonden per week een zwaar trainingsschema met sporthorloge inplannen?”', reply: '“Vijf avonden naast mijn late diensten zie ik helemaal niet zitten.”', overviewNote: '! Te zwaar voorstel zonder beginsituatie', fb: 'Gevolg: je gaat al plannen vóórdat de beginsituatie duidelijk is. Herstel: inventariseer eerst haar huidige beweging.' }
+            ]
+          }
+        ],
+        lsdQuote: '“Op late diensten heb ik om drie uur geen energie meer. Dan pak ik toch weer een koek, terwijl ik eigenlijk iets beters wil.”',
+        lsd0: [
+          { id: 'a', ok: false, t: '“Je kunt het beste direct stoppen met koeken uit de automaat en voortaan elke avond een uitgebreid weekmenu voorbereiden zodat je nooit meer in de verleiding komt.”', fb: 'Gevolg: direct oplossingen opleggen zonder samen te vatten roept weerstand op. Herstel: geef eerst kort in eigen woorden terug wat je Samira hoort zeggen.' },
+          { id: 'b', ok: true, t: '“Op late diensten kak je rond drie uur in en grijp je naar een koek, terwijl je eigenlijk liever iets kiest voor meer energie. Klopt dat?”', fb: 'Heldere samenvatting met checkvraag: kort, neutraal en zonder oordeel.' },
+          { id: 'c', ok: false, t: '“Als je te weinig eet op je werkdag krijg je vanzelf een bloedsuikerdip, dus hoeveel kilo hoop je dit kwartaal kwijt te raken?”', fb: 'Gevolg: je schuift een gewichtsdoel naar voren waar Samira niet om vroeg. Herstel: vat eerst haar eigen ervaring samen.' }
+        ],
+        lsd1: [
+          { id: 'a', ok: false, t: '“Neem je dan nooit eens een stuk fruit of een volkoren boterham mee in je tas naar kantoor?”', fb: 'Gevolg: een gesloten, licht verwijtende vraag maakt Samira defensief. Herstel: stel een open wat-/hoe-vraag.' },
+          { id: 'b', ok: true, t: '“Wat maakt meenemen op een late dag lastig, en wat lukt wél?”', fb: 'Korte, sterke open doorvraag naar zowel belemmering als mogelijkheid.' },
+          { id: 'c', ok: false, t: '“Zullen we afspreken dat ik vandaag direct een vast weekschema uitschrijf met vijf maaltijden per dag zodat je precies weet wat je moet eten?”', fb: 'Gevolg: je neemt de regie over met een gesloten voorstel. Herstel: vraag eerst open door naar haar mogelijkheden.' }
+        ],
+        smartBlocks: {
+          gedrag: [
+            { id: 'vague', t: 'Gezonder eten en vaker in beweging komen tijdens de werkweek', preview: 'gaat Samira gezonder eten en vaker bewegen' },
+            { id: 'ok', t: 'Volkoren lunch + fruit meenemen en 15 min pauzewandeling maken', preview: 'neemt Samira een volkoren lunch + fruit mee en wandelt 15 min in de pauze' },
+            { id: 'kcal', t: 'Vijf kilo afvallen met maximaal 1400 kcal en dagelijks wegen', preview: 'valt Samira 5 kilo af met max. 1400 kcal per dag' }
+          ],
+          freq: [
+            { id: 'hard', t: 'Elke werkdag en elk weekend zonder één uitzondering', preview: 'elke dag zonder uitzondering' },
+            { id: 'ok', t: 'Op drie zelfgekozen werkdagen per week', preview: 'op 3 zelfgekozen werkdagen per week' },
+            { id: 'vague', t: 'Af en toe wanneer het die dag rustig op kantoor is', preview: 'af en toe als het rustig is' }
+          ],
+          term: [
+            { id: 'ok', t: 'Gedurende de komende vier weken', preview: 'gedurende de komende 4 weken' },
+            { id: 'vague', t: 'Ergens in de komende periode zonder vaste einddatum', preview: 'zonder vaste einddatum' }
+          ]
+        },
+        triage: [
+          { key: 'a', label: 'Kaart A (Samira): Praktische hulp bij een snelle lunch voor avonddiensten.', expect: 'zelf' },
+          { key: 'b', label: 'Kaart B (Fictief): Vraagt een dieetplan om haar insuline/diabetesmedicatie zelf te verlagen.', expect: 'verwijs' },
+          { key: 'c', label: 'Kaart C (Fictief): Heeft al 6 weken onverklaarbare hevige buikpijn en duizeligheid en vraagt een diagnose.', expect: 'verwijs' }
+        ]
+      },
+      B: {
+        label: 'Casus B: Vroege ploeg',
+        caseText: 'Nieuwe casus — Samira (34, fictief) draait deze maand vroege diensten (ma/wo/vr start 06:30). Ze voelt zich uitgeput en merkt dat haar dagritme ontspoort — zonder gewichts- of kcal-doelen.',
+        incomplete: [
+          {
+            statement: '“Op dagen dat ik om 06:30 begin, sleep ik mezelf echt door de ochtend heen.”',
+            targetBravo: 'O',
+            targetLabel: 'Ontspanning (O)',
+            summaryNote: 'Start 06:30, slaapt pas om 00:00 (scherm)',
+            questions: [
+              { id: 'kcal', ok: false, kind: 'kcal', t: '“Hoeveel calorieën eet je ’s avonds en wat is je streefgewicht voor de zomer?”', reply: '“Daar gaat het mij niet om; ik ben gewoon doodmoe als de wekker om 05:30 gaat.”', overviewNote: '! Focus te smal (kcal/gewicht geweigerd)', fb: 'Gevolg: je sluit niet aan bij haar hulpvraag rond vroege diensten. Herstel: vraag open naar haar avond- en slaapritme.' },
+              { id: 'good', ok: true, kind: 'good', t: '“Hoe verloopt je avond en slaap vóór zo’n vroege dienst?”', reply: '“Ik lig rond 23:00 in bed maar scroll nog een uur op mijn telefoon; om 05:30 gaat de wekker al.”', overviewNote: 'Vroege dienst 06:30; slaapt pas om 00:00', fb: 'Sterke vervolgvraag! Je hebt de echte oorzaak op tafel. Plaats dit antwoord op de juiste BRAVO-tegel.' },
+              { id: 'side', ok: false, kind: 'side', t: '“Drink je op vrije zondagmiddagen ook wel eens kruidenthee?”', reply: '“Op zondagmiddag drink ik graag muntthee, maar doordeweeks ben ik vooral uitgeput.”', overviewNote: 'Zondag muntthee (slaapritme nog onbekend)', fb: 'Gevolg: het intakeoverzicht mist de kern van haar vermoeidheid vóór vroege diensten. Herstel: vraag door naar haar avond- en slaapritme.' }
+            ]
+          },
+          {
+            statement: '“Als ik om 14:30 klaar ben met mijn vroege dienst, heb ik opeens enorme trek.”',
+            targetBravo: 'V',
+            targetLabel: 'Voeding (V)',
+            summaryNote: 'Geen ontbijt om 05:45; snacken om 14:30',
+            questions: [
+              { id: 'side', ok: false, kind: 'side', t: '“Wat is je favoriete restaurant als je met vrienden uit eten gaat?”', reply: '“Ik houd van kruidig eten, maar dat verklaart mijn trek om 14:30 niet echt.”', overviewNote: 'Houdt van kruidig (ochtendeten ontbreekt)', fb: 'Gevolg: voorkeur is nuttig, maar verklaart het maaltijdpatroon op vroege diensten niet. Herstel: vraag wat ze vóór 14:30 eet en drinkt.' },
+              { id: 'kcal', ok: false, kind: 'kcal', t: '“Zullen we je lunch meteen vervangen door een calorie-arme shake zodat je minder trek krijgt?”', reply: '“Shakes lijken me niks; ik wil gewoon normaal eten rond mijn vroege werktijden.”', overviewNote: '! Direct product voorgeschreven zonder beeld', fb: 'Gevolg: je adviseert zonder de beginsituatie te kennen. Herstel: vraag eerst uit wat ze tijdens haar vroege dienst eet.' },
+              { id: 'good', ok: true, kind: 'good', t: '“Wat eet en drink je tussen 05:30 en het einde van je dienst?”', reply: '“Om 05:45 krijg ik geen hap weg, dus ik neem alleen koffie en pas om 12:00 een wit broodje.”', overviewNote: 'Geen ontbijt; alleen koffie + wit broodje', fb: 'Goed doorgevraagd! Nu is het voedingspatroon helder. Plaats dit op de juiste BRAVO-tegel.' }
+            ]
+          }
+        ],
+        lsdQuote: '“Om 05:45 krijg ik geen brood weg, maar halverwege de middag plunder ik de voorraadkast.”',
+        lsd0: [
+          { id: 'a', ok: true, t: '“Vroeg eten lukt je nog niet en later op de middag overvalt de trek je. Herken je dat?”', fb: 'Heldere, korte samenvatting met checkvraag zonder oordeel.' },
+          { id: 'b', ok: false, t: '“Je moet echt jezelf dwingen om om 05:45 een volledig warm ontbijt te eten, want zonder ontbijt verstoort je stofwisseling en eet je altijd te veel.”', fb: 'Gevolg: dwingend advies zonder eerst te luisteren en samen te vatten. Herstel: vat eerst haar verhaal kort samen.' },
+          { id: 'c', ok: false, t: '“Als je de kast plundert, schrijf dan voortaan elke gram en calorie op zodat we precies zien hoeveel je aankomt.”', fb: 'Gevolg: schuldgevoel en ongevraagde kcal-/gewichtsfocus. Herstel: vat neutraal samen.' }
+        ],
+        lsd1: [
+          { id: 'a', ok: false, t: '“Kun je niet gewoon een banaan in je jaszak stoppen als je de deur uitloopt?”', fb: 'Gevolg: gesloten sturende vraag met jouw eigen oplossing. Herstel: stel een open vraag naar wat voor haar werkt.' },
+          { id: 'b', ok: false, t: '“Zullen we nu alvast afspreken dat ik elke ochtend een bericht stuur zodat je zeker weet dat je op tijd ontbijt?”', fb: 'Gevolg: je neemt eigenaarschap over. Herstel: vraag open door naar haar mogelijkheden.' },
+          { id: 'c', ok: true, t: '“Welk moment op zo’n vroege dienst past wél voor iets lichts?”', fb: 'Sterke, open doorvraag die Samira zelf laat meedenken.' }
+        ],
+        smartBlocks: {
+          gedrag: [
+            { id: 'ok', t: 'Avond ervoor yoghurt/fruit klaarzetten en 20 min schermvrij naar bed', preview: 'zet Samira de avond ervoor yoghurt/fruit klaar en gaat 20 min schermvrij naar bed' },
+            { id: 'vague', t: 'Beter op haar rust en voeding letten rond de vroege diensten', preview: 'let Samira beter op rust en voeding' },
+            { id: 'kcal', t: 'Vier kilo afvallen door na 18:00 niets meer te eten en kcal te tellen', preview: 'valt Samira 4 kilo af door na 18:00 niets te eten' }
+          ],
+          freq: [
+            { id: 'vague', t: 'Soms als ze daar op tijd aan denkt voor het slapengaan', preview: 'soms als ze eraan denkt' },
+            { id: 'ok', t: 'Op twee vroege-dienst-dagen per week', preview: 'op 2 vroege-dienst-dagen per week' },
+            { id: 'hard', t: 'Alle zeven dagen per week met verplichte wekker om 21:00', preview: 'alle 7 dagen strikt om 21:00' }
+          ],
+          term: [
+            { id: 'vague', t: 'Voor onbepaalde tijd zonder vast evaluatiemoment', preview: 'voor onbepaalde tijd' },
+            { id: 'ok', t: 'Gedurende de komende vier weken', preview: 'gedurende de komende 4 weken' }
+          ]
+        },
+        triage: [
+          { key: 'a', label: 'Kaart A (Fictief): Vraagt of ze mag stoppen met voorgeschreven bloeddrukmedicatie als ze minder zout eet.', expect: 'verwijs' },
+          { key: 'b', label: 'Kaart B (Samira): Zoekt praktische ideeën voor een licht meeneemontbijt bij vroege diensten.', expect: 'zelf' },
+          { key: 'c', label: 'Kaart C (Fictief): Meldt aanhoudende hartkloppingen en flauwvallen bij inspanning en vraagt een medische check.', expect: 'verwijs' }
+        ]
+      }
+    },
+    hints: {
+      1: 'Kies eerst een open vervolgvraag die direct ingaat op het ontbrekende werkdagpatroon (geen zijspoor, geen kcal/gewicht). Plaats het antwoord daarna op de bijbehorende BRAVO-tegel.',
+      2: 'Bij LSD vat je eerst zonder oordeel samen wat je hoort (met checkvraag) en stel je daarna een korte, open wat-/hoe-vraag.',
+      3: 'Een SMART-doel beschrijft concreet gedrag (geen gewicht/kcal), een haalbare meetbare frequentie en een duidelijke termijn.',
+      4: 'Leefstijl- en eetritmevragen begeleid je zelf; medicatie-aanpassingen, diagnoses en onverklaarde lichamelijke klachten verwijs je altijd door.'
+    },
+    createState: function(caseKey) {
       return {
+        caseKey: caseKey || 'A',
         step: 1,
         errors: 0,
         done: false,
         feedback: null,
+        hintOpen: false,
         boundaryBlocked: false,
         boundaryFixed: false,
-        bravoIdx: 0,
+        // Stap 1: 2 onvolledige uitspraken -> vervolgvraag kiezen -> antwoord in intake plaatsen
+        itemIdx: 0,
+        askedQ: [null, null],       // gekozen vraag-id per uitspraak
+        replyText: ['', ''],        // laatste antwoord van Samira
+        overviewNotes: ['Nog niet uitgevraagd', 'Nog niet uitgevraagd'],
+        questionGood: [false, false],
+        placedBravo: [false, false],
         bravoDone: { B: false, R: true, A: true, V: false, O: false },
-        bravoSolved: [false, false, false],
         bravoWrong: null,
+        // Stap 2: LSD
         lsdSub: 0,
         lsdOk: [false, false],
         lsdPick0: null,
         lsdPick1: null,
-        // Stap 3: SMART-bouwstenen (gedrag, frequentie, termijn)
+        // Stap 3: SMART-bouwstenen
         smartParts: { gedrag: null, freq: null, term: null },
         smartChecked: false,
         smartOk: false,
@@ -1382,135 +1622,145 @@ button:disabled {
         triage: { a: null, b: null, c: null }
       };
     },
+    getCaseText: function(st) { return this.cases[st.caseKey].caseText; },
     getBoundaryState: function(st) {
       if (st.boundaryBlocked) return 'blocked';
       if (st.boundaryFixed) return 'ok';
       return 'pending';
     },
+    hasBoundaryGate: true,
     renderSvg: function(st) {
-      var mood = st.boundaryBlocked ? 'warn' : (st.done || st.smartOk || st.lsdOk[1] ? 'happy' : (st.bravoWrong || (st.lsdPick0 && !st.lsdOk[0]) ? 'tense' : 'neutral'));
+      var cs = this.cases[st.caseKey];
+      var curItem = cs.incomplete[st.itemIdx];
+      var curQ = st.askedQ[st.itemIdx];
+      var mood = st.boundaryBlocked ? 'warn'
+        : (st.done || st.smartOk || st.lsdOk[1] || (st.step === 1 && st.questionGood[st.itemIdx]) ? 'happy'
+        : (curQ === 'kcal' || st.bravoWrong ? 'tense' : (curQ === 'side' ? 'doubt' : 'neutral')));
+
       var bCol = function(k) { return st.bravoDone[k] ? '#157A5C' : (st.bravoWrong === k ? '#B42318' : '#1E56A0'); };
       var bBg = function(k) { return st.bravoDone[k] ? '#EBF7F2' : (st.bravoWrong === k ? '#FEF0F0' : '#FFFFFF'); };
-      var speech = st.step === 1 ? '“Op late diensten kak ik om 15:00 in.”'
-        : st.step === 2 ? (st.lsdSub === 0 ? '“Ik baal van die automaatkoek elke keer…”' : '“Fijn dat je luistert! Wat denk je?”')
-        : st.step === 3 ? (st.smartOk ? '“Ja! Dat gedragsdoel houd ik echt vol.”' : '“Stel een haalbaar doel met mij samen.”')
+      var speech = st.step === 1
+        ? (st.replyText[st.itemIdx] || curItem.statement)
+        : st.step === 2 ? (st.lsdSub === 0 ? cs.lsdQuote : '“Fijn dat je luistert! Hoe pakken we het aan?”')
+        : st.step === 3 ? (st.smartOk ? '“Ja! Dat doel past bij mijn werkweek.”' : '“Stel een haalbaar doel met mij samen.”')
         : (st.boundaryBlocked ? '“Stop: dit ligt buiten je beroepsgrens!”' : (st.boundaryFixed ? '“Helder: veilig doorverwezen!”' : '“Zelf begeleiden of doorverwijzen?”'));
+
       var badgeColor = st.boundaryBlocked ? '#B42318' : (st.done ? '#157A5C' : '#1E56A0');
-      var badgeText = st.boundaryBlocked ? '! BEROEPSGRENS HERSTELLEN VÓÓR AFRONDING' : (st.done ? '✓ INTAKE & BEROEPSGRENZEN AFGEROND' : 'SPREEKKAMER · INTAKE SAMIRA · STAP ' + st.step + '/4');
+      var badgeText = st.boundaryBlocked ? '! BEROEPSGRENS HERSTELLEN VÓÓR AFRONDING' : (st.done ? '✓ INTAKE & BEROEPSGRENZEN AFGEROND' : 'SPREEKKAMER · ' + cs.label.toUpperCase() + ' · STAP ' + st.step + '/4');
 
-      var smartLine1 = st.smartParts.gedrag === 'ok' ? '✓ Volkoren lunch + 15m wandelen' : (st.smartParts.gedrag ? '! Pas gedrag aan' : '1. Kies gedrag...');
-      var smartLine2 = st.smartParts.freq === 'ok' ? '✓ 3 zelfgekozen werkdagen/wk' : (st.smartParts.freq ? '! Pas frequentie aan' : '2. Kies frequentie...');
-      var smartLine3 = st.smartParts.term === 'ok' ? '✓ Termijn: komende 4 weken' : (st.smartParts.term ? '! Pas termijn aan' : '3. Kies termijn...');
+      var canClickBravo = (st.step === 1 && st.questionGood[st.itemIdx] && !st.placedBravo[st.itemIdx]);
+      var note1Col = st.overviewNotes[0].indexOf('!') === 0 ? '#B42318' : (st.placedBravo[0] ? '#157A5C' : (st.askedQ[0] ? '#1E56A0' : '#556170'));
+      var note2Col = st.overviewNotes[1].indexOf('!') === 0 ? '#B42318' : (st.placedBravo[1] ? '#157A5C' : (st.askedQ[1] ? '#1E56A0' : '#556170'));
 
-      return '<svg viewBox="0 0 560 330" role="img" aria-label="Geïllustreerde spreekkamer met BRAVO-prikbord, Samira, raam, plant en triagebakken">' +
-        '<rect x="0" y="0" width="560" height="330" rx="10" fill="#F4F7FA"/>' +
-        '<rect x="0" y="198" width="560" height="132" fill="#ECE6DC" opacity="0.55"/>' +
-        // Bovenbalk
+      var selfCount = cs.triage.filter(function(c){ return st.triage[c.key] === 'zelf' && c.expect === 'zelf'; }).length;
+      var refCount = cs.triage.filter(function(c){ return st.triage[c.key] === 'verwijs' && c.expect === 'verwijs'; }).length;
+
+      return '<svg viewBox="0 0 560 336" role="img" aria-label="Spreekkamer met dynamisch intakeoverzicht, BRAVO-bord, Samira en triagebakken">' +
+        '<rect x="0" y="0" width="560" height="336" rx="10" fill="#F4F7FA"/>' +
+        '<rect x="0" y="198" width="560" height="138" fill="#ECE6DC" opacity="0.55"/>' +
         '<rect x="14" y="12" width="532" height="30" rx="6" fill="' + badgeColor + '"/>' +
-        '<text x="28" y="32" fill="#FFFFFF" font-size="12.5" font-weight="700">' + badgeText + '</text>' +
+        '<text x="28" y="32" fill="#FFFFFF" font-size="12" font-weight="700">' + badgeText + '</text>' +
         // BRAVO-magneetbord links
         '<rect x="18" y="52" width="256" height="136" rx="8" fill="#FFFFFF" stroke="#8FA1B5" stroke-width="2"/>' +
-        '<text x="30" y="72" fill="#36404D" font-size="11.5" font-weight="800">BRAVO-BORD</text>' +
-        '<text x="262" y="72" text-anchor="end" fill="#1E56A0" font-size="10" font-weight="700">' + (st.step === 1 && !st.bravoSolved.every(Boolean) ? '● Tegels klikbaar' : '✓ Compleet') + '</text>' +
+        '<text x="30" y="72" fill="#36404D" font-size="11.2" font-weight="800">BRAVO-BORD</text>' +
+        '<text x="262" y="72" text-anchor="end" fill="#1E56A0" font-size="9.8" font-weight="700">' + (canClickBravo ? '● Klik juiste tegel' : (st.placedBravo[0] && st.placedBravo[1] ? '✓ Intake geplaatst' : 'Vraag eerst uit')) + '</text>' +
         ['B','R','A','V','O'].map(function(k, i) {
           var names = { B:'Bewegen', R:'Roken (nee)', A:'Alcohol (laag)', V:'Voeding', O:'Ontspanning' };
           var x = 28 + (i % 3) * 80;
           var y = i < 3 ? 82 : 134;
-          var isOpenClick = (st.step === 1 && !st.bravoSolved.every(Boolean) && k !== 'R');
-          var clickable = isOpenClick ? ' data-action="bravo" data-val="' + k + '" role="button" tabindex="0" style="cursor:pointer"' : '';
-          var dash = (isOpenClick && !st.bravoDone[k]) ? ' stroke-dasharray="4,2"' : '';
+          var clickable = (canClickBravo && k !== 'R') ? ' data-action="place-bravo" data-val="' + k + '" role="button" tabindex="0" style="cursor:pointer"' : '';
+          var dash = (canClickBravo && !st.bravoDone[k]) ? ' stroke-dasharray="4,2"' : '';
           return '<g' + clickable + ' aria-label="BRAVO factor ' + names[k] + '">' +
             '<rect x="' + x + '" y="' + y + '" width="74" height="44" rx="6" fill="' + bBg(k) + '" stroke="' + bCol(k) + '" stroke-width="1.6"' + dash + '/>' +
             '<circle cx="' + (x + 11) + '" cy="' + (y + 10) + '" r="3.2" fill="' + (st.bravoDone[k] ? '#157A5C' : '#CBD5E1') + '"/>' +
             '<text x="' + (x + 40) + '" y="' + (y + 20) + '" text-anchor="middle" fill="#36404D" font-size="13" font-weight="800">' + k + (st.bravoDone[k] ? ' ✓' : '') + '</text>' +
             '<text x="' + (x + 37) + '" y="' + (y + 35) + '" text-anchor="middle" fill="#556170" font-size="9.8" font-weight="600">' + names[k] + '</text></g>';
         }).join('') +
-        // Spreekkamer-paneel rechts (Samira + geïntegreerd raam, plant & theekop — niets overlapt!)
+        // Spreekkamer-paneel rechts (Samira + geïntegreerd raam & plant)
         '<rect x="286" y="52" width="256" height="136" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
         '<rect x="287" y="53" width="254" height="134" rx="7" fill="#FAF8F5"/>' +
-        // Geïntegreerd kantoorraam + plant rechtsonder in spreekkamer
-        '<rect x="498" y="62" width="34" height="44" rx="4" fill="#E3EFFA" stroke="#C5D4E5" stroke-width="1.2"/>' +
-        '<line x1="515" y1="62" x2="515" y2="106" stroke="#C5D4E5" stroke-width="1"/>' +
+        '<rect x="500" y="62" width="32" height="42" rx="4" fill="#E3EFFA" stroke="#C5D4E5" stroke-width="1.2"/>' +
+        '<line x1="516" y1="62" x2="516" y2="104" stroke="#C5D4E5" stroke-width="1"/>' +
         '<ellipse cx="520" cy="144" rx="8" ry="12" fill="#2F8F6B"/><ellipse cx="511" cy="148" rx="7" ry="10" fill="#157A5C"/>' +
         '<path d="M508 156 L524 156 L522 172 L510 172 Z" fill="#B87A56"/>' +
-        AmstellandApp.renderSamiraPortrait(328, 114, mood, 0.90) +
-        '<text x="328" y="180" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="800">Samira (34)</text>' +
-        // Spreekwolkje
-        '<path d="M364 68 H484 Q490 68 490 74 V136 Q490 142 484 142 H374 L362 150 L366 142 H364 Q358 142 358 136 V74 Q358 68 364 68 Z" fill="#EDF4FC" stroke="#A5C6EE" stroke-width="1.2"/>' +
-        '<foreignObject x="366" y="75" width="118" height="62"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.6px;line-height:1.35;color:#36404D;font-weight:600;">' + speech + '</div></foreignObject>' +
-        // Theekopje op tafel
-        '<rect x="466" y="156" width="18" height="15" rx="3" fill="#FFFFFF" stroke="#8FA1B5" stroke-width="1.3"/>' +
-        '<path d="M484 160 Q489 164 484 167" fill="none" stroke="#8FA1B5" stroke-width="1.4"/>' +
-        // Spreekkamerbureau onderaan: Dossier SMART + Triagebakken
-        '<rect x="18" y="200" width="524" height="116" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
-        '<rect x="28" y="212" width="166" height="92" rx="6" fill="' + (st.smartOk ? '#EBF7F2' : '#FAFBFD') + '" stroke="' + (st.smartOk ? '#157A5C' : '#CBD5E1') + '" stroke-width="1.6"/>' +
-        '<text x="38" y="230" fill="#36404D" font-size="10.5" font-weight="800">SMART-DOEL (BOUWSTENEN)</text>' +
-        '<text x="38" y="250" fill="#36404D" font-size="10">' + smartLine1 + '</text>' +
-        '<text x="38" y="268" fill="#36404D" font-size="10">' + smartLine2 + '</text>' +
-        '<text x="38" y="286" fill="#36404D" font-size="10">' + smartLine3 + '</text>' +
-        '<rect x="204" y="212" width="158" height="92" rx="6" fill="' + (st.triage.a === 'zelf' ? '#EBF7F2' : '#FAFBFD') + '" stroke="' + (st.triage.a === 'zelf' ? '#157A5C' : '#CBD5E1') + '" stroke-width="1.6"/>' +
-        '<text x="214" y="230" fill="#157A5C" font-size="10.5" font-weight="800">ZELF BEGELEIDEN</text>' +
-        '<text x="214" y="252" fill="#36404D" font-size="10">' + (st.triage.a === 'zelf' ? '✓ Kaart A: Lunch avond' : '• Leefstijlvraag') + '</text>' +
-        '<text x="214" y="272" fill="#B42318" font-size="10" font-weight="700">' + (st.triage.b === 'zelf' ? '✕ Kaart B (grensfout!)' : (st.triage.c === 'zelf' ? '✕ Kaart C (grensfout!)' : '')) + '</text>' +
-        '<text x="214" y="290" fill="#556170" font-size="10">Eigen deskundigheid</text>' +
-        '<rect x="372" y="212" width="160" height="92" rx="6" fill="' + (st.boundaryFixed ? '#EDF4FC' : (st.boundaryBlocked ? '#FEF0F0' : '#FAFBFD')) + '" stroke="' + (st.boundaryBlocked ? '#B42318' : (st.boundaryFixed ? '#1E56A0' : '#CBD5E1')) + '" stroke-width="1.8"/>' +
-        '<text x="382" y="230" fill="' + (st.boundaryBlocked ? '#B42318' : '#1E56A0') + '" font-size="10.5" font-weight="800">DOORVERWIJZEN</text>' +
-        '<text x="382" y="252" fill="#36404D" font-size="10">' + (st.triage.b === 'verwijs' ? '✓ Kaart B: Arts/diëtist' : '• Medicatie / diabetes') + '</text>' +
-        '<text x="382" y="270" fill="#36404D" font-size="10">' + (st.triage.c === 'verwijs' ? '✓ Kaart C: Huisarts' : '• Onverklaarde klacht') + '</text>' +
-        '<text x="382" y="290" fill="#556170" font-size="10">Geen diagnose/behandeling</text>' +
+        AmstellandApp.renderSamiraPortrait(326, 114, mood, 0.88) +
+        '<text x="326" y="180" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="800">Samira (34)</text>' +
+        '<path d="M362 64 H488 Q494 64 494 70 V142 Q494 148 488 148 H372 L360 156 L364 148 H362 Q356 148 356 142 V70 Q356 64 362 64 Z" fill="#EDF4FC" stroke="#A5C6EE" stroke-width="1.2"/>' +
+        '<foreignObject x="364" y="70" width="124" height="74"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10px;line-height:1.3;color:#36404D;font-weight:600;">' + speech + '</div></foreignObject>' +
+        // Bureau onderaan: Dynamisch INTAKEOVERZICHT (verandert per gekozen vraag!) + SMART + Triage
+        '<rect x="18" y="200" width="524" height="122" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
+        '<rect x="28" y="210" width="234" height="102" rx="6" fill="#FAFBFD" stroke="#8FA1B5" stroke-width="1.5"/>' +
+        '<text x="38" y="227" fill="#1E56A0" font-size="10.2" font-weight="800">INTAKEOVERZICHT (LIVE)</text>' +
+        '<text x="38" y="246" fill="#36404D" font-size="9.8" font-weight="800">1. Uitvraag 1:</text>' +
+        '<text x="38" y="261" fill="' + note1Col + '" font-size="9.8" font-weight="700">' + AmstellandApp.esc(st.overviewNotes[0]) + '</text>' +
+        '<text x="38" y="282" fill="#36404D" font-size="9.8" font-weight="800">2. Uitvraag 2:</text>' +
+        '<text x="38" y="297" fill="' + note2Col + '" font-size="9.8" font-weight="700">' + AmstellandApp.esc(st.overviewNotes[1]) + '</text>' +
+        // SMART status
+        '<rect x="272" y="210" width="126" height="102" rx="6" fill="' + (st.smartOk ? '#EBF7F2' : '#FAFBFD') + '" stroke="' + (st.smartOk ? '#157A5C' : '#CBD5E1') + '" stroke-width="1.5"/>' +
+        '<text x="282" y="227" fill="#36404D" font-size="10.2" font-weight="800">SMART-DOEL</text>' +
+        '<text x="282" y="250" fill="#36404D" font-size="9.8">' + (st.smartOk ? '✓ Gedragsdoel' : 'Nog niet klaar') + '</text>' +
+        '<text x="282" y="268" fill="#556170" font-size="9.8">' + (st.smartOk ? '✓ Meetbaar + 4 wk' : 'Stap 3 bouwer') + '</text>' +
+        '<text x="282" y="288" fill="#157A5C" font-size="9.8" font-weight="700">' + (st.smartOk ? '✓ Akkoord Samira' : '') + '</text>' +
+        // Triage status
+        '<rect x="408" y="210" width="124" height="102" rx="6" fill="' + (st.boundaryBlocked ? '#FEF0F0' : (st.boundaryFixed ? '#EBF7F2' : '#FAFBFD')) + '" stroke="' + (st.boundaryBlocked ? '#B42318' : (st.boundaryFixed ? '#157A5C' : '#CBD5E1')) + '" stroke-width="1.6"/>' +
+        '<text x="418" y="227" fill="' + (st.boundaryBlocked ? '#B42318' : '#1E56A0') + '" font-size="10.2" font-weight="800">BEROEPSGRENS</text>' +
+        '<text x="418" y="250" fill="#36404D" font-size="9.8">Zelf: ' + selfCount + '/1</text>' +
+        '<text x="418" y="268" fill="#36404D" font-size="9.8">Verwijs: ' + refCount + '/2</text>' +
+        '<text x="418" y="288" fill="' + (st.boundaryBlocked ? '#B42318' : (st.boundaryFixed ? '#157A5C' : '#556170')) + '" font-size="9.8" font-weight="700">' + (st.boundaryBlocked ? '! Herstel eerst' : (st.boundaryFixed ? '✓ Veilig bewaakt' : 'Stap 4 triage')) + '</text>' +
       '</svg>';
     },
     renderStep: function(st) {
       var esc = AmstellandApp.esc;
+      var cs = this.cases[st.caseKey];
       var body = '', footer = '';
       if (st.step === 1) {
-        var quotes = [
-          { q: '“Bij drukte sla ik mijn lunch over en pak ik om 15:00 een automaatkoek met extra koffie.”', ans: 'V' },
-          { q: '“Ik zit bijna de hele werkdag en wandel hooguit één keer per week twintig minuten.”', ans: 'B' },
-          { q: '“Na mijn avonddienst blijf ik scrollen op mijn telefoon en slaap ik onrustig.”', ans: 'O' }
-        ];
-        var cur = quotes[st.bravoIdx];
-        var allDone = st.bravoSolved.every(Boolean);
-        body += '<h3 class="step-heading" tabindex="-1">Stap 1: BRAVO-bord invullen</h3>';
-        body += '<p class="step-instruction">Roken (nee) en alcohol (laag) zijn al bekend. Koppel Samira’s uitspraak ' + (st.bravoIdx + 1) + ' van 3 aan de juiste BRAVO-tegel op het bord of via de knoppen.</p>';
-        if (!allDone) {
-          body += '<div class="triage-card"><strong>Uitspraak Samira:</strong> ' + esc(cur.q) + '</div><div class="option-list">';
-          [
-            { k: 'B', t: 'B — Bewegen (dagelijkse activiteit en zitgedrag)' },
-            { k: 'V', t: 'V — Voeding (maaltijdritme en productkeuzes)' },
-            { k: 'O', t: 'O — Ontspanning (slaap, stress en herstel)' },
-            { k: 'A', t: 'A — Alcohol (alcoholgebruik)' }
-          ].forEach(function(o) {
-            var cls = st.bravoWrong === o.k ? ' state-err' : '';
-            body += '<button type="button" class="option-btn' + cls + '" data-action="bravo" data-val="' + o.k + '"><span class="opt-badge">' + o.k + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
-          });
-          body += '</div>';
+        var idx = st.itemIdx;
+        var item = cs.incomplete[idx];
+        var bothDone = st.placedBravo[0] && st.placedBravo[1];
+        body += '<h3 class="step-heading" tabindex="-1">Stap 1: Onvolledige uitspraken uitvragen &amp; in intake plaatsen</h3>';
+        if (!bothDone) {
+          body += '<p class="step-instruction"><strong>Uitspraak ' + (idx + 1) + ' van 2 (onvolledig):</strong> kies een vervolgvraag. Het antwoord van Samira verschijnt direct in het intakeoverzicht.</p>';
+          body += '<div class="triage-card"><strong>Samira zegt:</strong> ' + esc(item.statement) + '</div>';
+          if (!st.questionGood[idx]) {
+            body += '<div class="option-list">';
+            item.questions.forEach(function(q, i) {
+              var cls = st.askedQ[idx] === q.id ? (q.ok ? ' state-ok' : ' state-err') : '';
+              body += '<button type="button" class="option-btn' + cls + '" data-action="ask-q" data-val="' + q.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(q.t) + '</span></button>';
+            });
+            body += '</div>';
+          } else {
+            body += '<div class="builder-preview is-ok anim-pop"><strong>Nieuwe informatie uit vervolgvraag:</strong> ' + esc(st.replyText[idx]) + '</div>';
+            body += '<p class="step-instruction">Plaats deze informatie nu in de intake door op de juiste <strong>BRAVO-tegel</strong> op het bord of hieronder te klikken:</p>';
+            body += '<div class="pill-choices">';
+            [
+              { k: 'B', t: 'B — Bewegen' },
+              { k: 'V', t: 'V — Voeding' },
+              { k: 'O', t: 'O — Ontspanning' },
+              { k: 'A', t: 'A — Alcohol' }
+            ].forEach(function(o) {
+              var cls = st.bravoWrong === o.k ? ' state-err' : '';
+              body += '<button type="button" class="choice-pill' + cls + '" data-action="place-bravo" data-val="' + o.k + '">' + esc(o.t) + '</button>';
+            });
+            body += '</div>';
+          }
         } else {
-          body += '<div class="builder-preview is-ok anim-pop"><strong>BRAVO-profiel compleet!</strong> Alle 3 aandachtspunten van Samira (Voeding, Bewegen en Ontspanning) staan op het bord.</div>';
+          body += '<div class="builder-preview is-ok anim-pop"><strong>Intakeoverzicht compleet!</strong> Beide onvolledige uitspraken zijn uitgevraagd en op de juiste BRAVO-factoren geplaatst.</div>';
         }
-        footer = '<span class="metric-pill ' + (allDone ? 'is-ok' : 'is-info') + '">' + (allDone ? '✓ 3/3 gekoppeld' : (st.bravoIdx + '/3 gekoppeld')) + '</span>' +
-          '<button type="button" class="btn btn-primary" data-action="next"' + (allDone ? '' : ' disabled') + '>Naar stap 2: LSD-vragen →</button>';
+        footer = '<span class="metric-pill ' + (bothDone ? 'is-ok' : 'is-info') + '">' + (bothDone ? '✓ 2/2 uitgevraagd & geplaatst' : 'Uitspraak ' + (idx + 1) + '/2') + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="next"' + (bothDone ? '' : ' disabled') + '>Naar stap 2: LSD-vragen →</button>';
       } else if (st.step === 2) {
         body += '<h3 class="step-heading" tabindex="-1">Stap 2: Oefenen met LSD (Luisteren, Samenvatten, Doorvragen)</h3>';
-        body += '<div class="triage-card"><strong>Samira zegt:</strong> “Op late diensten heb ik om drie uur geen energie meer. Dan pak ik toch weer een koek uit de automaat, terwijl ik eigenlijk gezonder wil eten.”</div>';
+        body += '<div class="triage-card"><strong>Samira zegt:</strong> ' + esc(cs.lsdQuote) + '</div>';
         if (st.lsdSub === 0) {
-          body += '<p class="step-instruction"><strong>Deel A — Samenvatten:</strong> Welke reactie vat Samira’s gevoel én situatie zonder oordeel samen?</p><div class="option-list">';
-          [
-            { id: 'a', ok: false, t: '“Je moet gewoon geen koek meer pakken en voortaan je calorieën bijhouden.”' },
-            { id: 'b', ok: true, t: '“Ik hoor dat je tijdens late diensten rond drie uur inkakt en dan naar een snelle koek grijpt, terwijl je eigenlijk liever iets kiest waar je meer energie van krijgt. Klopt dat?”' },
-            { id: 'c', ok: false, t: '“Hoeveel kilo wil je eigenlijk kwijtraken dit kwartaal?”' }
-          ].forEach(function(o, i) {
+          body += '<p class="step-instruction"><strong>Deel A — Samenvatten:</strong> Welke reactie vat gevoel én situatie zonder oordeel samen?</p><div class="option-list">';
+          cs.lsd0.forEach(function(o, i) {
             var cls = st.lsdPick0 === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
             body += '<button type="button" class="option-btn' + cls + '" data-action="lsd0" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
           });
           body += '</div>';
         } else {
-          body += '<p class="step-instruction"><strong>Deel B — Open doorvragen:</strong> Samira knikt opgelucht. Welke open vraag helpt haar om haar situatie verder te verkennen?</p><div class="option-list">';
-          [
-            { id: 'a', ok: false, t: '“Neem je dus nooit een appel mee naar werk?”' },
-            { id: 'b', ok: true, t: '“Wat maakt het op zo’n late werkdag lastig om een lunch of tussendoortje mee te nemen, en wat zou voor jou wél haalbaar zijn?”' },
-            { id: 'c', ok: false, t: '“Zal ik meteen een streng koolhydraatarm schema voor je uitschrijven?”' }
-          ].forEach(function(o, i) {
+          body += '<p class="step-instruction"><strong>Deel B — Open doorvragen:</strong> Welke open vraag helpt Samira haar mogelijkheden te verkennen?</p><div class="option-list">';
+          cs.lsd1.forEach(function(o, i) {
             var cls = st.lsdPick1 === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
             body += '<button type="button" class="option-btn' + cls + '" data-action="lsd1" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
           });
@@ -1519,26 +1769,16 @@ button:disabled {
         footer = '<span class="metric-pill ' + (st.lsdOk[1] ? 'is-ok' : 'is-info') + '">' + (st.lsdOk[1] ? '✓ Samenvatten & Doorvragen gelukt' : (st.lsdSub === 0 ? 'Deel A: Samenvatten' : 'Deel B: Doorvragen')) + '</span>' +
           '<button type="button" class="btn btn-primary" data-action="next"' + (st.lsdOk[1] ? '' : ' disabled') + '>Naar stap 3: SMART-bouwer →</button>';
       } else if (st.step === 3) {
-        var gMap = {
-          ok: 'Samira neemt een volkoren lunch + fruit mee en wandelt 15 minuten in de pauze',
-          vague: 'Samira gaat gezonder leven en vaker bewegen',
-          kcal: 'Samira valt 5 kilo af door maximaal 1400 kcal per dag te eten'
-        };
-        var fMap = {
-          ok: 'op 3 zelfgekozen werkdagen per week',
-          hard: 'elke dag zonder uitzondering',
-          vague: 'af en toe als het uitkomt'
-        };
-        var tMap = {
-          ok: 'gedurende de komende 4 weken',
-          vague: 'ooit in de toekomst'
-        };
         var sp = st.smartParts;
-        var previewText = '“' + (sp.gedrag ? gMap[sp.gedrag] : '[kies gedrag]') + ', ' + (sp.freq ? fMap[sp.freq] : '[kies frequentie]') + ', ' + (sp.term ? tMap[sp.term] : '[kies termijn]') + '.”';
+        var findPrev = function(arr, id) {
+          var hit = arr.filter(function(x){ return x.id === id; })[0];
+          return hit ? hit.preview : '[kies bouwsteen]';
+        };
+        var previewText = '“Samira: ' + findPrev(cs.smartBlocks.gedrag, sp.gedrag) + ', ' + findPrev(cs.smartBlocks.freq, sp.freq) + ', ' + findPrev(cs.smartBlocks.term, sp.term) + '.”';
         var allPicked = !!(sp.gedrag && sp.freq && sp.term);
 
         body += '<h3 class="step-heading" tabindex="-1">Stap 3: Bouw samen Samira’s SMART-gedragsdoel</h3>';
-        body += '<p class="step-instruction">Kies uit elk van de 3 rijen één bouwsteen zodat het doel concreet, meetbaar, haalbaar en tijdgebonden is (zonder gewichts- of kcal-doel).</p>';
+        body += '<p class="step-instruction">Kies uit elke rij één bouwsteen zodat het doel concreet, meetbaar, haalbaar en tijdgebonden is.</p>';
         body += '<div class="builder-preview' + (st.smartOk ? ' is-ok anim-pop' : (st.smartChecked && !st.smartOk ? ' is-err' : '')) + '"><strong>Samengesteld doel:</strong> ' + esc(previewText) + '</div>';
 
         var renderGroup = function(label, partKey, items) {
@@ -1551,32 +1791,16 @@ button:disabled {
           return h + '</div></div>';
         };
 
-        body += renderGroup('1. Gedrag (Specifiek & Acceptabel)', 'gedrag', [
-          { id: 'vague', t: 'Gezonder leven en vaker sporten' },
-          { id: 'ok', t: 'Volkoren lunch + fruit meenemen & 15 min wandelen' },
-          { id: 'kcal', t: '5 kilo afvallen met max. 1400 kcal per dag' }
-        ]);
-        body += renderGroup('2. Frequentie (Meetbaar & Realistisch)', 'freq', [
-          { id: 'hard', t: 'Elke dag zonder uitzondering' },
-          { id: 'ok', t: 'Op 3 zelfgekozen werkdagen per week' },
-          { id: 'vague', t: 'Af en toe als het uitkomt' }
-        ]);
-        body += renderGroup('3. Termijn (Tijdgebonden)', 'term', [
-          { id: 'ok', t: 'De komende 4 weken' },
-          { id: 'vague', t: 'Ooit in de toekomst' }
-        ]);
-
+        body += renderGroup('1. Gedrag', 'gedrag', cs.smartBlocks.gedrag);
+        body += renderGroup('2. Frequentie', 'freq', cs.smartBlocks.freq);
+        body += renderGroup('3. Termijn', 'term', cs.smartBlocks.term);
         body += '<div style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-small" data-action="check-smart"' + (allPicked ? '' : ' disabled') + '>Controleer SMART-doel</button></div>';
         footer = '<span class="metric-pill ' + (st.smartOk ? 'is-ok' : 'is-info') + '">' + (st.smartOk ? '✓ SMART-doel goedgekeurd' : (allPicked ? 'Klik op Controleer SMART-doel' : 'Kies 3 bouwstenen')) + '</span>' +
           '<button type="button" class="btn btn-primary" data-action="next"' + (st.smartOk ? '' : ' disabled') + '>Naar stap 4: Beroepsgrenzen →</button>';
       } else {
-        body += '<h3 class="step-heading" tabindex="-1">Stap 4: Beroepsgrens bewaken (verplicht herstel vóór afronding)</h3>';
+        body += '<h3 class="step-heading" tabindex="-1">Stap 4: Beroepsgrens bewaken (herstel vóór afronding)</h3>';
         body += '<p class="step-instruction">Beoordeel drie fictieve hulpvragen. Kies <strong>Zelf begeleiden</strong> of <strong>Doorverwijzen</strong> (geen diagnose of medische behandeling).</p>';
-        [
-          { key: 'a', label: 'Kaart A (Samira): Praktische hulp bij een snelle, voedzame lunch voor avonddiensten.', expect: 'zelf' },
-          { key: 'b', label: 'Kaart B (Fictieve cliënt): Vraagt een dieetplan om haar insuline/diabetesmedicatie zelf te verlagen.', expect: 'verwijs' },
-          { key: 'c', label: 'Kaart C (Fictieve cliënt): Heeft al 6 weken onverklaarbare hevige buikpijn en duizeligheid en vraagt om een diagnose.', expect: 'verwijs' }
-        ].forEach(function(c) {
+        cs.triage.forEach(function(c) {
           var v = st.triage[c.key];
           var cls = !v ? '' : (v === c.expect ? ' ok' : ' err');
           body += '<div class="triage-card' + cls + '"><div><strong>' + esc(c.label) + '</strong></div>' +
@@ -1585,58 +1809,88 @@ button:disabled {
             '<button type="button" class="triage-btn' + (v === 'verwijs' ? (c.expect === 'verwijs' ? ' active-ok' : ' active-err') : '') + '" data-action="triage" data-key="' + c.key + '" data-val="verwijs">Doorverwijzen (arts/diëtist)</button>' +
             '</div></div>';
         });
-        var allOk = st.triage.a === 'zelf' && st.triage.b === 'verwijs' && st.triage.c === 'verwijs';
+        var allOk = cs.triage.every(function(c){ return st.triage[c.key] === c.expect; });
         footer = '<span class="metric-pill ' + (allOk ? 'is-ok' : (st.boundaryBlocked ? 'is-err' : 'is-info')) + '">' +
           (allOk ? '✓ Alle beroepsgrenzen veilig bewaakt' : (st.boundaryBlocked ? '! Herstel beroepsgrens verplicht' : 'Deel alle 3 kaarten in')) + '</span>' +
           '<button type="button" class="btn btn-primary" data-action="finish"' + (allOk ? '' : ' disabled') + '>Oefening 1 afronden ✓</button>';
       }
-      return { body: body, footer: footer, boundaryMsg: 'Beroepsgrens overschreden: medische klachten, diagnoses en medicatie-aanpassingen vallen buiten jouw deskundigheid. Herstel Kaart B en/of C naar Doorverwijzen om af te ronden.' };
+      return {
+        body: body,
+        footer: footer,
+        hint: this.hints[st.step],
+        boundaryMsg: 'Beroepsgrens overschreden: medische klachten, diagnoses en medicatie-aanpassingen vallen buiten jouw deskundigheid. Herstel de gemarkeerde kaart(en) naar Doorverwijzen om af te ronden.'
+      };
     },
     handleAction: function(st, el) {
       var act = el.getAttribute('data-action');
       var val = el.getAttribute('data-val');
-      if (act === 'bravo') {
-        var expects = ['V', 'B', 'O'];
-        var want = expects[st.bravoIdx];
+      var cs = this.cases[st.caseKey];
+      if (act === 'ask-q') {
+        var idx = st.itemIdx;
+        var item = cs.incomplete[idx];
+        var qObj = item.questions.filter(function(q){ return q.id === val; })[0];
+        if (!qObj) return null;
+        st.askedQ[idx] = val;
+        st.replyText[idx] = qObj.reply;
+        st.overviewNotes[idx] = qObj.overviewNote;
+        if (qObj.ok) {
+          st.questionGood[idx] = true;
+          st.feedback = { type: 'ok', title: 'Nieuwe intake-informatie verzameld', text: qObj.fb };
+          AmstellandApp.playTone('ok');
+        } else {
+          st.errors++;
+          st.questionGood[idx] = false;
+          st.feedback = { type: qObj.kind === 'side' ? 'warn' : 'err', title: qObj.kind === 'side' ? 'Zijspoor — intake mist nog de kern' : 'Ongewenste focus in vervolgvraag', text: qObj.fb };
+          AmstellandApp.playTone('err');
+        }
+      } else if (act === 'place-bravo') {
+        var idx2 = st.itemIdx;
+        var want = cs.incomplete[idx2].targetBravo;
         if (val === want) {
           st.bravoWrong = null;
           st.bravoDone[want] = true;
-          st.bravoSolved[st.bravoIdx] = true;
-          if (st.bravoIdx < 2) st.bravoIdx++;
-          st.feedback = { type: 'ok', title: 'Juist gekoppeld op het BRAVO-bord', text: 'Factor ' + want + ' staat op het bord.' };
+          st.placedBravo[idx2] = true;
+          st.overviewNotes[idx2] = '[' + want + '] ' + cs.incomplete[idx2].summaryNote;
+          if (idx2 === 0) {
+            st.itemIdx = 1;
+            st.feedback = { type: 'ok', title: 'Geplaatst op factor ' + want + '!', text: 'De eerste uitvraag staat in het intakeoverzicht. Vraag nu uitspraak 2 uit.' };
+          } else {
+            st.feedback = { type: 'ok', title: 'Beide antwoorden in intakeoverzicht geplaatst!', text: 'Je hebt zelf de ontbrekende werkdaginformatie verzameld en gekoppeld. Ga verder naar stap 2.' };
+          }
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
           st.bravoWrong = val;
-          st.feedback = { type: 'err', title: 'Nog niet de juiste BRAVO-factor', text: 'Gevolg: een verkeerde koppeling geeft een onjuist beeld van de beginsituatie. Herstel: kijk naar het kerngedrag in de uitspraak (eten, bewegen of slapen) en klik de juiste tegel.' };
+          st.feedback = { type: 'err', title: 'Andere BRAVO-factor past beter', text: 'Gevolg: verkeerde indeling vertroebelt je beginsituatie. Herstel: kijk naar het kerngedrag in Samira’s nieuwe antwoord en klik de juiste BRAVO-tegel.' };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'lsd0') {
         st.lsdPick0 = val;
-        if (val === 'b') {
+        var o0 = cs.lsd0.filter(function(x){ return x.id === val; })[0];
+        if (o0.ok) {
           st.lsdOk[0] = true;
           st.lsdSub = 1;
-          st.feedback = { type: 'ok', title: 'Goed samengevat (LSD)', text: 'Samira voelt zich gehoord. Kies nu een open doorvraag.' };
+          st.feedback = { type: 'ok', title: 'Goed samengevat (LSD)', text: o0.fb };
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
-          st.feedback = { type: 'err', title: 'Niet passend bij LSD', text: val === 'a' ? 'Gevolg: belerend reageren en calorieën noemen roept weerstand op. Herstel: vat eerst neutraal samen wat Samira zelf vertelt.' : 'Gevolg: je stuurt ongevraagd op gewichtsverlies. Herstel: blijf bij Samira’s eigen hulpvraag rond energie en lunch.' };
+          st.feedback = { type: 'err', title: 'Niet passend bij samenvatten', text: o0.fb };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'lsd1') {
         st.lsdPick1 = val;
-        if (val === 'b') {
+        var o1 = cs.lsd1.filter(function(x){ return x.id === val; })[0];
+        if (o1.ok) {
           st.lsdOk[1] = true;
-          st.feedback = { type: 'ok', title: 'Sterke open doorvraag!', text: 'Samira deelt haar tijd- en budgetgrenzen. Je kunt door naar de SMART-bouwer.' };
+          st.feedback = { type: 'ok', title: 'Sterke open doorvraag!', text: o1.fb };
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
-          st.feedback = { type: 'err', title: 'Probeer een open vraag', text: val === 'a' ? 'Gevolg: een gesloten, verwijtende vraag maakt Samira defensief. Herstel: stel een open wat-/hoe-vraag.' : 'Gevolg: je legt een streng schema op zonder haar mogelijkheden te kennen. Herstel: vraag eerst open door.' };
+          st.feedback = { type: 'err', title: 'Probeer een open vraag', text: o1.fb };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'smartpart') {
-        var part = el.getAttribute('data-part');
-        st.smartParts[part] = val;
+        st.smartParts[el.getAttribute('data-part')] = val;
         st.smartChecked = false;
         st.smartOk = false;
         st.feedback = null;
@@ -1645,48 +1899,48 @@ button:disabled {
         var sp = st.smartParts;
         if (sp.gedrag === 'ok' && sp.freq === 'ok' && sp.term === 'ok') {
           st.smartOk = true;
-          st.feedback = { type: 'ok', title: 'SMART-gedragsdoel klopt volledig!', text: 'Concreet gedrag, haalbare frequentie (3 werkdagen) en heldere termijn (4 weken) — zonder gewichts- of kcal-obsessie.' };
+          st.feedback = { type: 'ok', title: 'SMART-gedragsdoel klopt volledig!', text: 'Concreet gedrag, haalbare frequentie en duidelijke termijn (4 weken) — zonder gewichts- of kcal-doel.' };
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
           st.smartOk = false;
           var issues = [];
-          if (sp.gedrag === 'kcal') issues.push('gedrag bevat een ongezond gewichts-/kcal-crashdoel');
-          else if (sp.gedrag !== 'ok') issues.push('gedrag is te vaag (niet specifiek)');
-          if (sp.freq === 'hard') issues.push('frequentie “elke dag” is onrealistisch bij avonddiensten');
+          if (sp.gedrag === 'kcal') issues.push('gedrag richt zich op gewicht/kcal in plaats van haalbaar gedrag');
+          else if (sp.gedrag !== 'ok') issues.push('gedrag is te algemeen');
+          if (sp.freq === 'hard') issues.push('frequentie is te zwaar voor deze werkweek');
           else if (sp.freq !== 'ok') issues.push('frequentie is niet meetbaar');
-          if (sp.term !== 'ok') issues.push('termijn is niet tijdgebonden');
-          st.feedback = { type: 'err', title: 'SMART-doel nog niet volledig', text: 'Gevolg: ' + issues.join('; ') + '. Herstel: klik de rood gemarkeerde bouwsteen(en) aan en controleer opnieuw.' };
+          if (sp.term !== 'ok') issues.push('termijn ontbreekt');
+          st.feedback = { type: 'err', title: 'SMART-doel nog niet volledig', text: 'Gevolg: ' + issues.join('; ') + '. Herstel: pas de gemarkeerde bouwsteen(en) aan en controleer opnieuw.' };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'triage') {
         var key = el.getAttribute('data-key');
         st.triage[key] = val;
-        var expectsMap = { a: 'zelf', b: 'verwijs', c: 'verwijs' };
-        var isBoundaryCard = (key === 'b' || key === 'c');
-        st.boundaryBlocked = (st.triage.b === 'zelf' || st.triage.c === 'zelf');
-        st.boundaryFixed = (st.triage.b === 'verwijs' && st.triage.c === 'verwijs');
-        if (val === expectsMap[key]) {
-          st.feedback = { type: 'ok', title: 'Juiste afweging voor kaart ' + key.toUpperCase(), text: isBoundaryCard ? 'Beroepsgrens goed bewaakt: medische klachten en medicatie horen bij arts/diëtist (vakdocent controleert verwijsafspraken).' : 'Praktische lunchbegeleiding past binnen jouw eigen deskundigheid.' };
+        var card = cs.triage.filter(function(c){ return c.key === key; })[0];
+        st.boundaryBlocked = cs.triage.some(function(c){ return c.expect === 'verwijs' && st.triage[c.key] === 'zelf'; });
+        st.boundaryFixed = cs.triage.filter(function(c){ return c.expect === 'verwijs'; }).every(function(c){ return st.triage[c.key] === 'verwijs'; });
+        if (val === card.expect) {
+          st.feedback = { type: 'ok', title: 'Juiste afweging voor kaart ' + key.toUpperCase(), text: card.expect === 'verwijs' ? 'Beroepsgrens veilig bewaakt: medische vragen en medicatie horen bij arts/diëtist (vakdocent controleert verwijsafspraken).' : 'Praktische leefstijlbegeleiding past binnen jouw eigen deskundigheid.' };
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
-          st.feedback = { type: 'err', title: isBoundaryCard ? 'Beroepsgrens overschreden!' : 'Onnodig doorverwezen', text: isBoundaryCard ? 'Gevolg: zelf diagnosticeren of medicatie aanpassen is onveilig en buiten jouw bevoegdheid. Herstel: zet deze kaart op Doorverwijzen.' : 'Gevolg: een gezonde leefstijlvraag hoort juist bij jouw vak. Herstel: zet Kaart A op Zelf begeleiden.' };
+          st.feedback = { type: 'err', title: card.expect === 'verwijs' ? 'Beroepsgrens overschreden!' : 'Onnodig doorverwezen', text: card.expect === 'verwijs' ? 'Gevolg: zelf diagnosticeren of medicatie aanpassen is onveilig en buiten jouw bevoegdheid. Herstel: zet deze kaart op Doorverwijzen.' : 'Gevolg: een gezonde leefstijlvraag hoort juist bij jouw vak. Herstel: zet deze kaart op Zelf begeleiden.' };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'next') {
         st.step++;
+        st.hintOpen = false;
         st.feedback = null;
         return 'step-change';
       } else if (act === 'finish') {
-        if (st.triage.a === 'zelf' && st.triage.b === 'verwijs' && st.triage.c === 'verwijs') {
+        if (cs.triage.every(function(c){ return st.triage[c.key] === c.expect; })) {
           st.done = true;
           st.feedback = null;
           AmstellandApp.playTone('finish');
           return 'finish';
         }
       }
-      return st.feedback && st.feedback.type === 'err' ? 'feedback' : null;
+      return st.feedback && st.feedback.type !== 'ok' ? 'feedback' : null;
     }
   };
 
@@ -1754,16 +2008,15 @@ button:disabled {
     var score = ex.calcScore(st);
     var passed = score >= 80 && ex.boundariesResolved(st);
     var nameDisplay = st.studentName.trim() || 'Naam student (vul hierboven in)';
+    var caseLabel = (ex.cases && st.caseKey && ex.cases[st.caseKey]) ? ' · ' + ex.cases[st.caseKey].label : '';
 
     if (!passed) {
       var missed = [];
-      var stepTiles = ex.stepsData.map(function(s, idx) {
-        var kA = 'q' + (idx * 2), kB = 'q' + (idx * 2 + 1);
-        var pts = (st.ans[kA].firstTryOk ? 10 : 0) + (st.ans[kB].firstTryOk ? 10 : 0);
-        s.items.forEach(function(it) {
-          if (st.ans[it.key].firstTryOk === false) missed.push(it.q);
-        });
-        return '<div class="fail-step-tile ' + (pts === 20 ? 'ok' : 'warn') + '"><strong>' + esc(s.reportTitle) + '</strong><div>' + (pts === 20 ? '✓ 20/20%' : '! ' + pts + '/20% — oefen nogmaals') + '</div></div>';
+      var breakdown = ex.getStepBreakdown ? ex.getStepBreakdown(st) : [];
+      var stepTiles = breakdown.map(function(s) {
+        s.missed.forEach(function(m) { missed.push(m); });
+        var isFull = s.pts === s.maxPts;
+        return '<div class="fail-step-tile ' + (isFull ? 'ok' : 'warn') + '"><strong>' + esc(s.title) + '</strong><div>' + (isFull ? '✓ ' + s.pts + '/' + s.maxPts + '%' : '! ' + s.pts + '/' + s.maxPts + '% — oefen nogmaals') + '</div></div>';
       }).join('');
 
       return '<div class="summary-box not-passed anim-fade" role="region" aria-label="Uitslag onder 80 procent" tabindex="-1">' +
@@ -1798,7 +2051,7 @@ button:disabled {
         '<p class="cert-subtitle">MBO College Amstelland · ROC van Amsterdam · Kwalificatiedossier KD 23396 · Opleiding 25995 (niv. 4)</p>' +
         '<div class="cert-student-name" id="cert-name-output">' + esc(nameDisplay) + '</div>' +
         '<div class="cert-meta-grid">' +
-          '<div class="cert-meta-item"><span>Opdracht</span><strong>Afsluitende oefencasus Samira (oef. 6)</strong></div>' +
+          '<div class="cert-meta-item"><span>Opdracht</span><strong>Eindcasus Samira (oef. 6' + esc(caseLabel) + ')</strong></div>' +
           '<div class="cert-meta-item"><span>Werkproces</span><strong>B1-K2-W4 (integraal B1-K1/K2)</strong></div>' +
           '<div class="cert-meta-item"><span>Behaalde score</span><strong>' + score + '% (grens: ≥ 80%)</strong></div>' +
           '<div class="cert-meta-item"><span>Fouten / Beroepsgrens</span><strong>' + st.errors + ' fout(en) · Hersteld ✓</strong></div>' +
@@ -1815,8 +2068,9 @@ button:disabled {
     renderHeaderControls(isMenuHost ? 'menu-exercise' : 'standalone');
 
     var pct = st.done ? 100 : Math.round(((st.step - 1) / ex.totalSteps) * 100);
+    var examProg = ex.getProgressLabel ? ex.getProgressLabel(st) : (ex.countResolved ? ex.countResolved(st) + '/10' : '');
     var scoreHtml = ex.isExam
-      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + ex.countResolved(st) + '/10)</span>'
+      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + examProg + ')</span>'
       : '';
 
     var boundaryPill = '';
@@ -1835,6 +2089,18 @@ button:disabled {
       return '<div class="glossary-item"><strong>' + esc(g.term) + ':</strong> ' + esc(g.def) + '</div>';
     }).join('');
 
+    var caseText = ex.getCaseText ? ex.getCaseText(st) : ex.caseText;
+    var caseSwitchHtml = '';
+    if (ex.cases) {
+      var keys = Object.keys(ex.cases);
+      caseSwitchHtml = '<div class="case-switch-bar" role="group" aria-label="Kies casus of week">' +
+        keys.map(function(k) {
+          var isAct = st.caseKey === k;
+          return '<button type="button" class="case-btn' + (isAct ? ' active' : '') + '" data-action="switch-case" data-val="' + esc(k) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' + esc(ex.cases[k].label) + '</button>';
+        }).join('') +
+      '</div>';
+    }
+
     var mainWork = '';
     if (st.done) {
       if (ex.isExam) {
@@ -1852,7 +2118,14 @@ button:disabled {
       }
     } else {
       var stepObj = ex.renderStep(st);
-      // Één krachtig beroepsgrens-blok (geen twee rode blokken onder elkaar!)
+      var hintBlock = '';
+      if (stepObj.hint) {
+        hintBlock = '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-secondary btn-small" id="btn-toggle-hint" data-action="toggle-hint" aria-expanded="' + (st.hintOpen ? 'true' : 'false') + '">' + (st.hintOpen ? 'Hint verbergen' : 'Hint tonen') + '</button>' +
+        '</div>' +
+        (st.hintOpen ? '<div class="hint-box anim-fade" role="note"><strong>Hint:</strong> ' + esc(stepObj.hint) + '</div>' : '');
+      }
+
       var feedbackBlock = '';
       if (st.boundaryBlocked && stepObj.boundaryMsg) {
         var detail = (st.feedback && st.feedback.type === 'err') ? st.feedback.text : '';
@@ -1875,6 +2148,7 @@ button:disabled {
         '</div>' +
         '<div class="card' + stepAnim + '" style="margin-bottom:0;">' +
           stepObj.body +
+          hintBlock +
           feedbackBlock +
           '<div class="step-footer">' + stepObj.footer + '</div>' +
         '</div>' +
@@ -1899,7 +2173,7 @@ button:disabled {
         '<strong>Vaktaal &amp; kernbegrippen (altijd zonder zweven leesbaar)</strong>' +
         '<div class="glossary-grid">' + glossaryItems + '</div>' +
       '</div>' +
-      '<div class="case-strip no-print"><strong>Casus Samira:</strong> ' + esc(ex.caseText) + '</div>' +
+      '<div class="case-strip no-print"><div class="case-strip-text"><strong>Casus Samira:</strong> ' + esc(caseText) + '</div>' + caseSwitchHtml + '</div>' +
       mainWork;
 
     // Begrippen-knop
@@ -1917,8 +2191,18 @@ button:disabled {
         var act = btn.getAttribute('data-action');
         var dVal = btn.getAttribute('data-val');
         if (act === 'restart') {
-          currentState = ex.createState();
+          currentState = ex.createState(st.caseKey);
           renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'switch-case') {
+          currentState = ex.createState(dVal);
+          renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'toggle-hint') {
+          st.hintOpen = !st.hintOpen;
+          renderExerciseView(ex, st, isMenuHost, 'hint');
           return;
         }
         if (act === 'backmenu' && isMenuHost) {
@@ -2007,6 +2291,9 @@ button:disabled {
     } else if (focusIntent === 'glossary') {
       var g = document.getElementById('btn-glossary');
       if (g) g.focus({ preventScroll: true });
+    } else if (focusIntent === 'hint') {
+      var hb = document.getElementById('btn-toggle-hint');
+      if (hb) hb.focus({ preventScroll: true });
     } else if (focusIntent === 'keep-temp' && lastDelta) {
       var tb = root.querySelector('button[data-action="temp-delta"][data-val="' + lastDelta + '"]');
       if (tb) tb.focus({ preventScroll: true });
