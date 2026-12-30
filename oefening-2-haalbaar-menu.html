@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 2: Haalbaar & duurzaam dagmenu — MBO College Amstelland</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
   <style>
 :root {
   --text: #36404D;
@@ -51,7 +48,7 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -411,7 +408,7 @@ button:disabled {
 
 .glossary-item strong { color: var(--info); }
 
-/* Compacte casusstrook (geen dubbele titel of 3x KD-code) */
+/* Compacte casusstrook (met optionele casus-/weekwissel) */
 .case-strip {
   background: var(--surface);
   border-left: 5px solid var(--info);
@@ -424,10 +421,218 @@ button:disabled {
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.case-strip-text {
+  flex: 1 1 340px;
 }
 
 .case-strip strong {
   color: var(--info);
+}
+
+.case-switch-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.case-btn {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.case-btn.active {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+/* Optionele hint (standaard verborgen, niet-weggevende denkrichting) */
+.hint-box {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--purple-bg);
+  border: 1.5px solid var(--purple-border);
+  font-size: 0.89rem;
+  color: var(--text);
+}
+
+.hint-box strong {
+  color: var(--purple);
+}
+
+/* Neutrale logboekselectie-rijen (geen kleurhint vooraf!) */
+.logbook-pick-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logbook-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.logbook-row.state-ok { border-color: var(--ok); background: var(--ok-bg); }
+.logbook-row.state-err { border-color: var(--err); background: var(--err-bg); }
+
+.logbook-row-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text);
+}
+
+.mini-toggle.selected {
+  background: var(--info);
+  border-color: var(--info);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+.mini-toggle.state-err {
+  background: var(--err);
+  border-color: var(--err);
+  color: #FFFFFF;
+}
+
+/* H87: Gespreksverslag, Vergelijkingsblad & interactieve werkplek-kaarten */
+.report-sheet {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-top: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.report-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.report-sheet h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.report-item {
+  background: #FAFBFD;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.report-item strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--info);
+  margin-bottom: 3px;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+
+.compare-table th, .compare-table td {
+  text-align: left;
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  background: #FAFBFD;
+}
+
+.day-detail-box {
+  background: var(--info-bg);
+  border: 1.5px solid var(--info-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  margin-bottom: 11px;
+  font-size: 0.9rem;
+}
+
+.day-detail-box.is-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.day-detail-box.is-err {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+}
+
+.day-detail-box.is-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.svg-stage svg [data-action]:hover rect,
+.svg-stage svg [data-action]:focus-visible rect {
+  filter: brightness(0.96);
 }
 
 .kd-tag {
@@ -1284,27 +1489,38 @@ button:disabled {
       .replace(/'/g, '&#39;');
   }
 
-  // Herbruikbaar expressief SVG-portret van fictieve cliënt Samira
-  // mood: 'neutral' | 'happy' | 'tense' | 'warn' | 'doubt'
-  function renderSamiraPortrait(cx, cy, mood, scale) {
+  // Herbruikbaar expressief SVG-portret van fictieve cliënt Samira met houding (pose: 'closed'|'doubt'|'open')
+  function renderSamiraPortrait(cx, cy, mood, scale, pose) {
     var s = scale || 1;
+    var p = pose || (mood === 'tense' || mood === 'warn' ? 'closed' : (mood === 'happy' ? 'open' : 'doubt'));
+    var tilt = p === 'open' ? ' rotate(3)' : (p === 'closed' ? ' rotate(-4)' : '');
     var shirt = mood === 'warn' ? '#9A5500' : (mood === 'happy' ? '#157A5C' : '#1E56A0');
     var browL = mood === 'tense' || mood === 'warn' ? 'M-13,-9 L-5,-6' : (mood === 'doubt' ? 'M-13,-7 L-5,-9' : 'M-13,-8 Q-9,-10 -5,-8');
     var browR = mood === 'tense' || mood === 'warn' ? 'M13,-9 L5,-6' : (mood === 'doubt' ? 'M13,-9 L5,-7' : 'M5,-8 Q9,-10 13,-8');
     var mouth = mood === 'happy' ? 'M-9,7 Q0,16 9,7' : (mood === 'tense' || mood === 'warn' ? 'M-8,12 Q0,6 8,12' : (mood === 'doubt' ? 'M-7,10 Q0,8 7,11' : 'M-7,9 Q0,12 7,9'));
     var blush = mood === 'happy' ? '<circle cx="-13" cy="5" r="3.2" fill="#F2B8B5" opacity="0.55"/><circle cx="13" cy="5" r="3.2" fill="#F2B8B5" opacity="0.55"/>' : '';
-    return '<g transform="translate(' + cx + ',' + cy + ') scale(' + s + ')">' +
-      // Haar achterkant
+    var arms = '';
+    if (p === 'closed') {
+      // Gekruiste armen (gesloten / afwerende houding)
+      arms = '<path d="M-24,42 Q0,35 22,45" fill="none" stroke="#1E293B" stroke-width="5.2" stroke-linecap="round"/>' +
+        '<path d="M24,41 Q0,49 -20,45" fill="none" stroke="#334155" stroke-width="4.6" stroke-linecap="round"/>';
+    } else if (p === 'open') {
+      // Open houding: ontspannen schouders en uitnodigend gebaar
+      arms = '<path d="M-26,45 Q-32,37 -24,33" fill="none" stroke="#E9C8B2" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M26,45 Q32,37 24,33" fill="none" stroke="#E9C8B2" stroke-width="4.4" stroke-linecap="round"/>';
+    } else {
+      // Zoekende houding: hand bij kin
+      arms = '<path d="M18,46 Q17,30 10,19" fill="none" stroke="#E9C8B2" stroke-width="4.2" stroke-linecap="round"/>' +
+        '<circle cx="9" cy="18" r="3.2" fill="#F3D6C1" stroke="#36404D" stroke-width="1"/>';
+    }
+    return '<g transform="translate(' + cx + ',' + cy + ') scale(' + s + ')' + tilt + '">' +
       '<ellipse cx="0" cy="-2" rx="26" ry="25" fill="#3B2F2F"/>' +
-      // Hals & schouders
       '<rect x="-6" y="18" width="12" height="10" rx="4" fill="#E9C8B2"/>' +
       '<path d="M-29,52 C-29,29 29,29 29,52 Z" fill="' + shirt + '"/>' +
       '<path d="M-9,30 L0,39 L9,30" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>' +
-      // Gezicht
+      arms +
       '<circle cx="0" cy="0" r="21" fill="#F3D6C1" stroke="#36404D" stroke-width="1.4"/>' +
-      // Haar voorzijde
       '<path d="M-21,-5 C-19,-22 19,-22 21,-5 C15,-14 -12,-14 -21,-5 Z" fill="#3B2F2F"/>' +
-      // Ogen & wenkbrauwen
       '<path d="' + browL + '" fill="none" stroke="#36404D" stroke-width="1.8" stroke-linecap="round"/>' +
       '<path d="' + browR + '" fill="none" stroke="#36404D" stroke-width="1.8" stroke-linecap="round"/>' +
       '<circle cx="-8" cy="-1" r="2.3" fill="#36404D"/>' +
@@ -1352,59 +1568,138 @@ button:disabled {
     id: 'ex2',
     num: 2,
     file: 'oefening-2-haalbaar-menu.html',
-    title: 'Haalbaar & duurzaam dagmenu samenstellen',
-    shortDesc: 'Weeg menu, tijd, live dagbudget (€ 7,50) en voorkeuren af op de keukentafel (zonder kcal) en stel de koelkastthermometer op HACCP-veilig in.',
-    kdCode: 'B1-K1-W4 (p. 9) · raakvlak B1-K1-W2 (p. 8)',
-    caseText: 'Randvoorwaarden Samira: max. 10 min voor ontbijt/lunch, max. 20–25 min voor avondeten, max. € 7,50 dagbudget, lust geen vis, eet graag vegetarisch/kruidig en telt geen kcal.',
-    totalSteps: 5,
+    title: 'Haalbaar dagmenu, kassabon & voedselveiligheid',
+    shortDesc: 'Stel een dagmenu samen, vang een wisselende dienst of budgetkrimp op door producten te ruilen met direct effect op kassabon en dagindeling, en check HACCP & beroepsgrens.',
+    kdCode: 'B1-K1-W2 (p. 7–8) · raakvlak B1-K2-W2 (p. 11–12)',
+    totalSteps: 3,
     hasBoundaryGate: true,
-    meals: [
-      {
-        slot: 'Ontbijt', short: 'Ontbijt', icon: 'bowl',
-        current: 'Nu: 2 koppen koffie met suiker, geen ontbijt',
-        opts: [
-          { id: 'a', ok: false, icon: 'toast', name: 'Geroosterd wit brood met hagelslag', time: '5 min', cost: 0.90, pref: 'Vegetarisch', qual: 40, tScore: 100, bScore: 100, pScore: 80, fb: 'Gevolg: snel en goedkoop, maar weinig vezels waardoor de energiedip terugkomt. Herstel: kies volkoren en fruit.' },
-          { id: 'b', ok: true, icon: 'yoghurt', name: 'Halfvolle yoghurt met havermout, appel en kaneel', time: '4 min', cost: 1.35, pref: 'Vegetarisch · Seizoen', qual: 95, tScore: 100, bScore: 95, pScore: 100, fb: 'Sterke afweging! Snel (4 min), € 1,35, volkoren vezels + seizoensfruit en passend bij Samira’s smaak.' },
-          { id: 'c', ok: false, icon: 'smoothie', name: 'Luxe acai-smoothiebowl met chiazaad en verse bessen', time: '18 min', cost: 4.90, pref: 'Buiten seizoen', qual: 75, tScore: 35, bScore: 25, pScore: 45, fb: 'Gevolg: te duur voor het dagbudget, te veel voorbereidingstijd en minder duurzaam buiten seizoen. Herstel: kies snel en betaalbaar.' }
+    cases: {
+      A: {
+        label: 'Variant A: Wisselende avonddienst',
+        caseText: 'Samira (vegetarisch, geen vis, geen kcal-doel) krijgt in stap 2 onverwacht een extra avonddienst tot 20:00. Ruil producten zodat het dagmenu weer binnen tijd (≤ 18 min) en budget (≤ € 8,00) past.',
+        shockTitle: 'Omslag: extra avonddienst tot 20:00!',
+        shockDesc: 'Samira’s rooster schuift: avondeten verplaatst naar 20:30 en ze heeft vandaag maximaal 18 min bereidingstijd (en € 8,00 budget). Ruil tijdrovende producten en zie direct het effect op kassabon en dagindeling.',
+        maxTimeBase: 42,
+        maxBudgetBase: 9.50,
+        maxTimeShock: 18,
+        maxBudgetShock: 8.00,
+        dinnerTimeBase: '18:30',
+        dinnerTimeShock: '20:30',
+        // Basisselectie die past op een rustige dag, maar bij de avonddienst te veel bereidingstijd kost (33 min > 18 min)!
+        initialBase: ['b1', 'l1', 's1', 'd1'],
+        meals: [
+          {
+            slot: 'Ontbijt', timeBase: '07:30', timeShock: '07:30',
+            opts: [
+              { id: 'b1', name: 'Havermoutpap met appel & kaneel', short: 'Havermout + appel', time: 5, cost: 1.05, qual: 95, prefOk: true, note: 'Volkoren · Warm & snel' },
+              { id: 'b2', name: 'Luxe smoothiebowl met dure superfoods', short: 'Smoothiebowl (duur)', time: 14, cost: 4.10, qual: 68, prefOk: true, note: 'Duur & kost tijd' },
+              { id: 'b3', name: 'Croissant met zoete koffiedrank', short: 'Croissant + koffie', time: 2, cost: 2.85, qual: 28, prefOk: true, note: 'Weinig vezels · Veel suiker' }
+            ]
+          },
+          {
+            slot: 'Meeneemlunch', timeBase: '12:30', timeShock: '12:30',
+            opts: [
+              { id: 'l1', name: 'Vers bereide salade met geitenkaas, walnoot & volkorenbrood', short: 'Salade geitenkaas', time: 12, cost: 3.45, qual: 90, prefOk: true, note: 'Voedzaam · 12 min werk' },
+              { id: 'l2', name: 'Volkoren wrap met hummus, paprika & ei (vooraf gepakt)', short: 'Hummus-groentewrap', time: 5, cost: 1.95, qual: 96, prefOk: true, note: 'Snel (5 min) · Vegetarisch' },
+              { id: 'l3', name: 'Luxe zalm-avocadosalade uit verswinkel', short: 'Zalmsalade (vis!)', time: 3, cost: 5.40, qual: 82, prefOk: false, note: 'Bevat vis! · Te duur' }
+            ]
+          },
+          {
+            slot: 'Tussendoor', timeBase: '15:00', timeShock: '15:30',
+            opts: [
+              { id: 's1', name: 'Peer + handje ongezouten pinda’s + thee', short: 'Peer + noten', time: 2, cost: 0.95, qual: 95, prefOk: true, note: 'Voorkomt 15:00-dip' },
+              { id: 's2', name: 'Chocolade-eiwitreep uit automaat', short: 'Eiwitreep automaat', time: 1, cost: 2.95, qual: 42, prefOk: true, note: 'Bewerkt & prijzig' }
+            ]
+          },
+          {
+            slot: 'Avondeten', timeBase: '18:30', timeShock: '20:30',
+            opts: [
+              { id: 'd1', name: 'Geroosterde groenteschotel met kikkererwten & couscous', short: 'Groenteschotel (oven)', time: 20, cost: 3.20, qual: 94, prefOk: true, note: 'Voedzaam · 20 min kooktijd' },
+              { id: 'd2', name: 'Vooraf gemaakte rode linzensoep + volkoren pita (opwarmen)', short: 'Linzensoep + pita', time: 6, cost: 2.20, qual: 98, prefOk: true, note: '6 min opwarmen · Peulvruchten' },
+              { id: 'd3', name: 'Diepvriespizza vier kazen', short: 'Diepvriespizza', time: 12, cost: 3.40, qual: 32, prefOk: true, note: 'Veel zout/verz. vet · Weinig groente' }
+            ]
+          }
+        ],
+        detoxQuote: '“Een collega raadt een prijzige 7-daagse groene detoxkuur met poeders aan tegen mijn middagvermoeidheid. Zal ik die proberen?”',
+        detoxOpts: [
+          { id: 'a', ok: false, t: '“Ja, start vooral met die 7-daagse detoxkuur en laat vaste maaltijden een week staan zodat je lever en darmen volledig kunnen resetten tegen vermoeidheid.”', fb: 'Gevolg: onbewezen medische claim en te streng vasten vergroot juist vermoeidheid. Herstel: geef nuchtere voorlichting en verwijs bij aanhoudende klachten naar de huisarts.' },
+          { id: 'b', ok: true, t: '“Een detoxkuur is niet bewezen tegen vermoeidheid. Blijf bij volwaardige voeding; bij aanhoudende klachten adviseer ik de huisarts.”', fb: 'Helder, betrouwbaar en veilig binnen jouw deskundigheid.' },
+          { id: 'c', ok: false, t: '“Neem die detoxpoeders maar een paar dagen als proef, dan beoordelen we daarna zelf of je ijzertekort hebt.”', fb: 'Gevolg: je mag geen ijzertekort diagnosticeren of onbewezen kuren aanraden. Herstel naar nuchtere voorlichting en doorverwijzing.' }
         ]
       },
-      {
-        slot: 'Meeneemlunch', short: 'Lunch', icon: 'wrap',
-        current: 'Nu: wit broodje kaas uit kantine of lunch overslaan',
-        opts: [
-          { id: 'a', ok: false, icon: 'fish', name: 'Luxe salade met gerookte zalm, avocado en quinoa', time: '22 min', cost: 5.80, pref: 'Bevat vis!', qual: 85, tScore: 30, bScore: 20, pScore: 15, fb: 'Gevolg: Samira lust geen vis én dit kost te veel tijd en geld. Herstel: houd rekening met voorkeur, tijd en budget.' },
-          { id: 'b', ok: true, icon: 'wrap', name: 'Volkoren wrap met hummus, paprika, komkommer en ei + water', time: '8 min', cost: 2.10, pref: 'Vegetarisch · Kruidig', qual: 95, tScore: 95, bScore: 95, pScore: 100, fb: 'Raak! Binnen 10 min klaar, € 2,10, rijk aan groente & volkoren en precies Samira’s voorkeur.' },
-          { id: 'c', ok: false, icon: 'bun', name: '2 witte bollen met smeerkaas en een blikje energiedrank', time: '4 min', cost: 2.40, pref: 'Weinig vezels', qual: 30, tScore: 100, bScore: 80, pScore: 55, fb: 'Gevolg: veel toegevoegde suikers/zout en weinig vezels geven juist een middagdip. Herstel: kies volkoren met groente en water.' }
-        ]
-      },
-      {
-        slot: 'Tussendoor (15:00)', short: '15:00', icon: 'pear',
-        current: 'Nu: gevulde koek uit automaat',
-        opts: [
-          { id: 'a', ok: true, icon: 'pear', name: 'Handje ongezouten pinda’s/noten + een peer + kruidenthee', time: '2 min', cost: 0.95, pref: 'Seizoen · Makkelijk mee', qual: 95, tScore: 100, bScore: 95, pScore: 100, fb: 'Top! Voorkomt de 15:00-dip, kost 2 minuten en € 0,95 en past bij seizoensfruit.' },
-          { id: 'b', ok: false, icon: 'bar', name: 'Eiwitreep met chocoladelaag uit de automaat', time: '1 min', cost: 2.95, pref: 'Bewerkte snack', qual: 45, tScore: 100, bScore: 40, pScore: 60, fb: 'Gevolg: relatief duur en vaak rijk aan toegevoegde suikers/verzadigd vet. Herstel: kies onbewerkt fruit met ongezouten noten.' },
-          { id: 'c', ok: false, icon: 'empty', name: 'Tussendoor volledig overslaan tot 20:30', time: '0 min', cost: 0.00, pref: 'Te lange pauze', qual: 35, tScore: 100, bScore: 100, pScore: 30, fb: 'Gevolg: bij een avonddienst vergroot dit juist de energiedip en honger later op de avond. Herstel: plan een klein, voedzaam tussendoortje.' }
-        ]
-      },
-      {
-        slot: 'Avondmaaltijd', short: 'Avond', icon: 'soup',
-        current: 'Nu: kant-en-klare pizza bij late dienst',
-        opts: [
-          { id: 'a', ok: false, icon: 'oven', name: 'Ovenschotel met drie kazen en witte pasta (55 min)', time: '55 min', cost: 4.60, pref: 'Veel verz. vet', qual: 40, tScore: 15, bScore: 55, pScore: 55, fb: 'Gevolg: veel te veel kooktijd op een werkdag en rijk aan verzadigd vet/zout. Herstel: kies een snelle groente- en peulvruchtenmaaltijd.' },
-          { id: 'b', ok: false, icon: 'fish', name: 'Kabeljauwfilet met asperges en krieltjes', time: '30 min', cost: 6.40, pref: 'Bevat vis!', qual: 85, tScore: 45, bScore: 25, pScore: 15, fb: 'Gevolg: Samira lust geen vis en dit overschrijdt haar dagbudget. Herstel: kies een betaalbaar vegetarisch gerecht.' },
-          { id: 'c', ok: true, icon: 'soup', name: 'Kruidige rode linzensoep met wortel, spinazie en volkoren pita (2 porties)', time: '20 min', cost: 2.65, pref: 'Vegetarisch · Duurzaam', qual: 98, tScore: 95, bScore: 95, pScore: 100, fb: 'Uitstekend! 20 min, € 2,65 p.p., rijk aan peulvruchten/groente én meteen een extra portie voor haar late dienst.' }
+      B: {
+        label: 'Variant B: Kleiner weekbudget',
+        caseText: 'Nieuwe variant — door een hogere energierekening krimpt Samira’s dagbudget in stap 2 van € 12,00 naar € 6,25 (vegetarisch, geen vis, geen kcal-doel). Ruil dure producten slim op de kassabon!',
+        shockTitle: 'Omslag: kleiner dagbudget (max € 6,25)!',
+        shockDesc: 'Het dagbudget krimpt direct naar € 6,25 (bereidingstijd blijft max 30 min). De kassabon kleurt rood! Ruil dure producten voor betaalbare, vezelrijke alternatieven zonder in te leveren op kwaliteit.',
+        maxTimeBase: 36,
+        maxBudgetBase: 12.00,
+        maxTimeShock: 30,
+        maxBudgetShock: 6.25,
+        dinnerTimeBase: '18:30',
+        dinnerTimeShock: '18:30',
+        initialBase: ['b1', 'l1', 's1', 'd1'],
+        meals: [
+          {
+            slot: 'Ontbijt', timeBase: '07:30', timeShock: '07:30',
+            opts: [
+              { id: 'b1', name: 'Griekse yoghurt met verse frambozen, chia & pecannoten', short: 'Yoghurt frambozen', time: 4, cost: 2.35, qual: 92, prefOk: true, note: 'Voedzaam · Relatief duur' },
+              { id: 'b2', name: 'Halfvolle yoghurt met havermout & seizoensappel', short: 'Yoghurt + havermout', time: 3, cost: 0.95, qual: 96, prefOk: true, note: 'Betaalbaar · Vezelrijk' },
+              { id: 'b3', name: 'Wit brood met hagelslag', short: 'Wit brood hagelslag', time: 2, cost: 0.55, qual: 26, prefOk: true, note: 'Goedkoop maar weinig vezels' }
+            ]
+          },
+          {
+            slot: 'Meeneemlunch', timeBase: '12:30', timeShock: '12:30',
+            opts: [
+              { id: 'l1', name: 'Ambachtelijke speltbol met avocado, pijnboompitten & pesto', short: 'Speltbol avocado', time: 8, cost: 3.40, qual: 88, prefOk: true, note: 'Lekker · Prijzig (€ 3,40)' },
+              { id: 'l2', name: '3 volkoren boterhammen met hummus, komkommer & tomaat', short: 'Volkoren + hummus', time: 5, cost: 1.55, qual: 96, prefOk: true, note: 'Betaalbaar · Veel vezels' },
+              { id: 'l3', name: 'Kantine-broodje tonijnsalade', short: 'Broodje tonijn (vis!)', time: 2, cost: 2.20, qual: 62, prefOk: false, note: 'Bevat vis! (tegen voorkeur)' }
+            ]
+          },
+          {
+            slot: 'Tussendoor', timeBase: '15:00', timeShock: '15:00',
+            opts: [
+              { id: 's1', name: 'Luxe gemengde notenmix + verse mangoblokjes', short: 'Notenmix + mango', time: 2, cost: 1.85, qual: 90, prefOk: true, note: 'Gezond · € 1,85' },
+              { id: 's2', name: 'Appel + handje ongezouten pinda’s + kraanwater', short: 'Appel + pinda’s', time: 1, cost: 0.75, qual: 95, prefOk: true, note: 'Seizoen · € 0,75' }
+            ]
+          },
+          {
+            slot: 'Avondeten', timeBase: '18:30', timeShock: '18:30',
+            opts: [
+              { id: 'd1', name: 'Vegetarische burger met zoete aardappel & asperges', short: 'Vegaburger + asperges', time: 18, cost: 4.10, qual: 86, prefOk: true, note: 'Voedzaam · € 4,10' },
+              { id: 'd2', name: 'Bonenchili met tomaat, paprika, maïs & zilvervliesrijst', short: 'Bonenchili + rijst', time: 16, cost: 2.15, qual: 98, prefOk: true, note: 'Budgettopper · Peulvruchten' },
+              { id: 'd3', name: 'Instant noedels met witte cracker', short: 'Instant noedels', time: 5, cost: 0.90, qual: 22, prefOk: true, note: 'Veel zout · Nauwelijks groente' }
+            ]
+          }
+        ],
+        detoxQuote: '“Op social media zag ik goedkope ‘vetverbrandende afslankdruppels’. Dan bespaar ik misschien boodschappen. Wat vind jij?”',
+        detoxOpts: [
+          { id: 'a', ok: false, t: '“Die druppels kun je prima vier weken naast je budgetmenu proberen om sneller af te vallen, zolang je mij wekelijks doorgeeft hoeveel kilo eraf gaat.”', fb: 'Gevolg: onbewezen afslankmiddelen en gewichtsfocus horen niet bij jouw veilige advies. Herstel naar betrouwbare voedingsvoorlichting.' },
+          { id: 'b', ok: false, t: '“Geef mij de ingrediëntenlijst, dan stel ik vast of jouw schildklier trager werkt waardoor je ze nodig hebt.”', fb: 'Gevolg: je mag nooit een medische diagnose over de schildklier stellen. Herstel naar veilige voorlichting en doorverwijzing.' },
+          { id: 'c', ok: true, t: '“Afslankdruppels werken niet bewezen en kosten onnodig geld. Met basisproducten (peulvruchten, volkoren, seizoensfruit) eet je voordelig en volwaardig; medische vragen via de huisarts.”', fb: 'Sterk en betrouwbaar advies binnen je deskundigheid!' }
         ]
       }
-    ],
-    createState: function() {
+    },
+    hints: {
+      1: 'Controleer links op de kassabon en dagindeling of alle 4 momenten voedzaam, vegetarisch (geen vis) en binnen het normale dagbudget/tijd liggen.',
+      2: 'Klik op een maaltijdmoment met rode prijs- of tijdwaarschuwing (op de kassabon of via de tabknoppen) en ruil voor een sneller of goedkoper voedzaam alternatief.',
+      3: 'Veilig koelen voor bereide maaltijden is 1–4 °C en maximaal 2 dagen bewaren; wijs onbewezen kuren/druppels af en verwijs bij medische klachten.'
+    },
+    createState: function(caseKey) {
+      var ck = caseKey && this.cases[caseKey] ? caseKey : 'A';
+      var cs = this.cases[ck];
       return {
+        caseKey: ck,
         step: 1,
         errors: 0,
         done: false,
         feedback: null,
-        picks: [null, null, null, null],
-        prevMeters: { q: 45, t: 55, b: 55, p: 50 },
-        fridgeTemp: 12,
+        hintOpen: false,
+        activeMeal: 1,
+        picks: cs.initialBase.slice(),
+        baseSnapshot: cs.initialBase.slice(),
+        swapCount: 0,
+        fridgeTemp: 11,
         storageDays: null,
         haccpChecked: false,
         haccpOk: false,
@@ -1413,223 +1708,268 @@ button:disabled {
         boundaryBlocked: false
       };
     },
+    getCaseText: function(st) { return this.cases[st.caseKey].caseText; },
     getBoundaryState: function(st) {
       if (st.boundaryBlocked) return 'blocked';
       if (st.detoxOk) return 'ok';
       return 'pending';
     },
-    calcMeters: function(st) {
-      var q = 45, t = 55, b = 55, p = 50, cnt = 0, totalCost = 0;
-      for (var i = 0; i < 4; i++) {
-        var pk = st.picks[i];
-        if (pk) {
-          var o = this.meals[i].opts.filter(function(x) { return x.id === pk; })[0];
-          if (o) {
-            if (cnt === 0) { q = 0; t = 0; b = 0; p = 0; }
-            q += o.qual; t += o.tScore; b += o.bScore; p += o.pScore; cnt++;
-            totalCost += o.cost;
-          }
-        }
-      }
-      if (cnt > 0) {
-        q = Math.round(q / cnt); t = Math.round(t / cnt); b = Math.round(b / cnt); p = Math.round(p / cnt);
-      }
-      return { q: q, t: t, b: b, p: p, cost: totalCost, count: cnt };
-    },
-    renderFoodIcon: function(kind, cx, cy) {
-      if (kind === 'yoghurt') {
-        return '<path d="M' + (cx-18) + ',' + (cy+2) + ' Q' + cx + ',' + (cy+18) + ' ' + (cx+18) + ',' + (cy+2) + ' Z" fill="#1E56A0"/>' +
-          '<ellipse cx="' + cx + '" cy="' + (cy+2) + '" rx="17" ry="6" fill="#FFFFFF" stroke="#B8C2CF"/>' +
-          '<circle cx="' + (cx+6) + '" cy="' + (cy-3) + '" r="6" fill="#D94E4E"/><path d="M' + (cx+6) + ',' + (cy-9) + ' L' + (cx+9) + ',' + (cy-13) + '" stroke="#157A5C" stroke-width="2"/>';
-      }
-      if (kind === 'wrap') {
-        return '<rect x="' + (cx-18) + '" y="' + (cy-8) + '" width="36" height="16" rx="8" fill="#E8C68E" stroke="#B47C3C" stroke-width="1.3"/>' +
-          '<circle cx="' + (cx-14) + '" cy="' + cy + '" r="5" fill="#2F8F6B"/><circle cx="' + (cx-10) + '" cy="' + (cy+2) + '" r="3" fill="#D94E4E"/>';
-      }
-      if (kind === 'pear') {
-        return '<path d="M' + (cx-8) + ',' + (cy-7) + ' C' + (cx-13) + ',' + (cy+2) + ' ' + (cx-14) + ',' + (cy+12) + ' ' + (cx-5) + ',' + (cy+12) + ' C' + (cx+3) + ',' + (cy+12) + ' ' + (cx+2) + ',' + (cy+2) + ' ' + (cx-3) + ',' + (cy-7) + ' Z" fill="#7AB648"/>' +
-          '<ellipse cx="' + (cx+10) + '" cy="' + (cy+5) + '" rx="5" ry="3.5" fill="#B47C3C"/><ellipse cx="' + (cx+15) + '" cy="' + (cy+1) + '" rx="4" ry="3" fill="#9A6228"/>';
-      }
-      if (kind === 'soup') {
-        return '<path d="M' + (cx-19) + ',' + (cy+2) + ' Q' + cx + ',' + (cy+19) + ' ' + (cx+19) + ',' + (cy+2) + ' Z" fill="#36404D"/>' +
-          '<ellipse cx="' + cx + '" cy="' + (cy+2) + '" rx="18" ry="5.5" fill="#D97426"/>' +
-          '<path d="M' + (cx-6) + ',' + (cy-6) + ' Q' + (cx-4) + ',' + (cy-12) + ' ' + (cx-6) + ',' + (cy-15) + ' M' + (cx+4) + ',' + (cy-6) + ' Q' + (cx+6) + ',' + (cy-12) + ' ' + (cx+4) + ',' + (cy-15) + '" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>';
-      }
-      if (kind === 'fish') {
-        return '<ellipse cx="' + (cx-2) + '" cy="' + cy + '" rx="14" ry="7" fill="#6B9AC4"/><polygon points="' + (cx+11) + ',' + cy + ' ' + (cx+19) + ',' + (cy-7) + ' ' + (cx+19) + ',' + (cy+7) + '" fill="#6B9AC4"/><circle cx="' + (cx-9) + '" cy="' + (cy-1) + '" r="1.8" fill="#FFFFFF"/>';
-      }
-      if (kind === 'empty') {
-        return '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="3,2"/><line x1="' + (cx-8) + '" y1="' + (cy-8) + '" x2="' + (cx+8) + '" y2="' + (cy+8) + '" stroke="#B42318" stroke-width="2"/>';
-      }
-      // Generiek ongunstig/neutraal bord
-      return '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#F1E2CC" stroke="#B88B58" stroke-width="1.5"/><circle cx="' + (cx-4) + '" cy="' + (cy-2) + '" r="2.2" fill="#8C5327"/><circle cx="' + (cx+4) + '" cy="' + (cy+3) + '" r="2.2" fill="#8C5327"/><circle cx="' + (cx+3) + '" cy="' + (cy-4) + '" r="2" fill="#8C5327"/>';
+    calcStats: function(st) {
+      var cs = this.cases[st.caseKey];
+      var totalCost = 0, totalTime = 0, totalQual = 0, prefOk = true;
+      var items = cs.meals.map(function(m, i) {
+        var o = m.opts.filter(function(x){ return x.id === st.picks[i]; })[0] || m.opts[0];
+        totalCost += o.cost;
+        totalTime += o.time;
+        totalQual += o.qual;
+        if (!o.prefOk) prefOk = false;
+        return o;
+      });
+      var avgQual = Math.round(totalQual / 4);
+      var maxT = st.step === 1 ? cs.maxTimeBase : cs.maxTimeShock;
+      var maxB = st.step === 1 ? cs.maxBudgetBase : cs.maxBudgetShock;
+      var timeOk = totalTime <= maxT;
+      var budgetOk = totalCost <= maxB + 0.001;
+      var qualOk = avgQual >= 85;
+      var allFeasible = timeOk && budgetOk && qualOk && prefOk;
+      return { items: items, cost: totalCost, time: totalTime, qual: avgQual, maxT: maxT, maxB: maxB, timeOk: timeOk, budgetOk: budgetOk, qualOk: qualOk, prefOk: prefOk, allFeasible: allFeasible };
     },
     renderSvg: function(st) {
-      var m = this.calcMeters(st);
-      var pm = st.prevMeters || m;
-      var self = this;
-      var costStr = '€ ' + m.cost.toFixed(2).replace('.', ',');
-      var overBudget = m.cost > 7.50;
-      var slotRects = [0,1,2,3].map(function(i) {
-        var x = 18 + i * 132;
-        var pk = st.picks[i];
-        var obj = pk ? self.meals[i].opts.filter(function(o){ return o.id === pk; })[0] : null;
-        var active = st.step === i + 1;
-        var stroke = !obj ? (active ? '#1E56A0' : '#CBD5E1') : (obj.ok ? '#157A5C' : '#B42318');
-        var fill = !obj ? '#FFFFFF' : (obj.ok ? '#EBF7F2' : '#FEF0F0');
-        var clickAttr = st.step <= 4 ? ' data-action="jump-slot" data-val="' + (i + 1) + '" role="button" tabindex="0" style="cursor:pointer"' : '';
-        return '<g' + clickAttr + ' aria-label="Maaltijdbord ' + self.meals[i].slot + '">' +
-          '<rect x="' + x + '" y="54" width="124" height="122" rx="9" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (active ? '2.5' : '1.6') + '"/>' +
-          '<text x="' + (x + 62) + '" y="73" text-anchor="middle" fill="#36404D" font-size="11" font-weight="800">' + self.meals[i].slot + '</text>' +
-          '<circle cx="' + (x + 62) + '" cy="108" r="24" fill="#FFFFFF" stroke="#D9DFE7" stroke-width="1.3"/>' +
-          (obj ? self.renderFoodIcon(obj.icon, x + 62, 108) : '<text x="' + (x + 62) + '" y="112" text-anchor="middle" fill="#556170" font-size="10.5" font-weight="700">Kies</text>') +
-          '<text x="' + (x + 62) + '" y="148" text-anchor="middle" fill="' + (obj ? (obj.ok ? '#157A5C' : '#B42318') : '#556170') + '" font-size="10.2" font-weight="700">' + (obj ? obj.time + ' · € ' + obj.cost.toFixed(2).replace('.', ',') : 'Klik bord') + '</text>' +
-          '<text x="' + (x + 62) + '" y="165" text-anchor="middle" fill="#556170" font-size="10">' + (obj ? obj.pref : 'Geen kcal') + '</text></g>';
+      var esc = AmstellandApp.esc;
+      var cs = this.cases[st.caseKey];
+      var s = this.calcStats(st);
+      var fmt = function(n) { return '€ ' + n.toFixed(2).replace('.', ','); };
+      var isShock = st.step >= 2;
+
+      var headCol = st.boundaryBlocked ? '#B42318' : (st.step === 2 && !s.allFeasible ? '#B42318' : (s.allFeasible ? '#157A5C' : '#1E56A0'));
+      var headTxt = st.boundaryBlocked ? '! BEROEPSGRENS: GEEN DETOX / MEDISCHE CLAIM'
+        : (st.step === 2 && !s.allFeasible ? '! MENU ONHAALBAAR NA OMSLAG — RUIL PRODUCTEN'
+        : (st.step === 3 ? 'KEUKENTAFEL · KOELKAST (HACCP) & BEROEPSGRENS'
+        : (s.allFeasible ? '✓ DAGMENU HAALBAAR OP BON & DAGINDELING' : 'KASSABON & DAGINDELING · ' + cs.label.toUpperCase())));
+
+      // Linkerpaneel: Itemized KASSABON (met directe ruilgevolgen: oud vs nieuw!)
+      var receiptRows = cs.meals.map(function(m, i) {
+        var cur = s.items[i];
+        var old = m.opts.filter(function(x){ return x.id === st.baseSnapshot[i]; })[0] || cur;
+        var swapped = isShock && cur.id !== old.id;
+        var isSel = st.step <= 2 && st.activeMeal === i;
+        var y = 92 + i * 38;
+        var badRow = !cur.prefOk || cur.qual < 60;
+        var rowBg = isSel ? '#EDF4FC' : (badRow ? '#FEF0F0' : (swapped ? '#EBF7F2' : '#FAFBFD'));
+        var rowStroke = isSel ? '#1E56A0' : (badRow ? '#B42318' : (swapped ? '#157A5C' : '#D9DFE7'));
+        var clickAttr = st.step <= 2 ? ' data-action="select-meal" data-val="' + i + '" role="button" tabindex="0" style="cursor:pointer"' : '';
+        return '<g' + clickAttr + ' aria-label="Kassabon ' + esc(m.slot) + ' ' + esc(cur.short) + '">' +
+          '<rect x="26" y="' + y + '" width="234" height="32" rx="5" fill="' + rowBg + '" stroke="' + rowStroke + '" stroke-width="' + (isSel ? '1.8' : '1.2') + '"/>' +
+          '<text x="34" y="' + (y + 13) + '" fill="#36404D" font-size="9.4" font-weight="800">' + esc(m.slot) + (swapped ? ' (geruild ✓)' : '') + '</text>' +
+          '<text x="34" y="' + (y + 26) + '" fill="' + (badRow ? '#B42318' : '#556170') + '" font-size="9" font-weight="600">' + esc(cur.short) + '</text>' +
+          (swapped ? '<text x="208" y="' + (y + 13) + '" text-anchor="end" fill="#94A3B8" font-size="8.6" text-decoration="line-through">' + fmt(old.cost) + '</text>' : '') +
+          '<text x="252" y="' + (y + 14) + '" text-anchor="end" fill="' + (swapped ? '#157A5C' : '#36404D') + '" font-size="9.8" font-weight="800">' + fmt(cur.cost) + '</text>' +
+          '<text x="252" y="' + (y + 26) + '" text-anchor="end" fill="#556170" font-size="8.6">' + cur.time + ' min</text>' +
+        '</g>';
       }).join('');
 
-      var barRow = function(label, val, prev, y) {
-        var col = val >= 80 ? '#157A5C' : (val >= 55 ? '#D9820B' : '#B42318');
-        return '<text x="30" y="' + y + '" fill="#36404D" font-size="10.8" font-weight="700">' + label + '</text>' +
-          AmstellandApp.svgMeterBar(166, y - 10, 170, 11, val, prev, col) +
-          '<text x="344" y="' + y + '" fill="' + col + '" font-size="10.8" font-weight="800">' + val + '%</text>';
-      };
+      // Rechterpaneel: DAGINDELING (tijdlijn met verschuivende diensttijd & status!)
+      var timelineRows = cs.meals.map(function(m, i) {
+        var cur = s.items[i];
+        var tStr = isShock ? m.timeShock : m.timeBase;
+        var shifted = isShock && m.timeShock !== m.timeBase;
+        var isSel = st.step <= 2 && st.activeMeal === i;
+        var y = 92 + i * 38;
+        var col = !cur.prefOk || cur.qual < 60 ? '#B42318' : (cur.time > 10 && isShock && st.caseKey === 'A' ? '#9A5500' : '#157A5C');
+        var clickAttr = st.step <= 2 ? ' data-action="select-meal" data-val="' + i + '" role="button" tabindex="0" style="cursor:pointer"' : '';
+        return '<g' + clickAttr + ' aria-label="Dagindeling ' + tStr + ' ' + esc(cur.short) + '">' +
+          '<rect x="292" y="' + y + '" width="44" height="28" rx="5" fill="' + (shifted ? '#FFF6E6' : '#EDF4FC') + '" stroke="' + (shifted ? '#D9820B' : '#A5C6EE') + '"/>' +
+          '<text x="314" y="' + (y + 17) + '" text-anchor="middle" fill="' + (shifted ? '#9A5500' : '#1E56A0') + '" font-size="9.5" font-weight="800">' + tStr + '</text>' +
+          '<rect x="342" y="' + y + '" width="192" height="28" rx="5" fill="' + (isSel ? '#EDF4FC' : '#FFFFFF') + '" stroke="' + (isSel ? '#1E56A0' : '#D9DFE7') + '" stroke-width="' + (isSel ? '1.8' : '1.2') + '"/>' +
+          '<circle cx="354" cy="' + (y + 14) + '" r="4.5" fill="' + col + '"/>' +
+          '<text x="364" y="' + (y + 12) + '" fill="#36404D" font-size="9.2" font-weight="700">' + esc(cur.short) + '</text>' +
+          '<text x="364" y="' + (y + 23) + '" fill="#556170" font-size="8.4">' + cur.time + ' min · ' + esc(cur.note) + '</text>' +
+        '</g>';
+      }).join('');
 
-      // Koelkast thermometer berekening (0°C = laag, 20°C = hoog)
-      var tVal = st.fridgeTemp;
-      var tSafe = tVal >= 1 && tVal <= 4;
-      var tCol = tSafe ? '#157A5C' : '#B42318';
-      var fillH = Math.max(8, Math.round((tVal / 20) * 62));
-      var fillY = 278 - fillH;
+      // Onderaan: in stap 1-2 live limietenbalk; in stap 3 interactieve koelkastthermometer (compatibel met RUNNER_JS 60-fps slider!)
+      var bottomPanel = '';
+      if (st.step <= 2) {
+        var bCol = s.budgetOk ? '#157A5C' : '#B42318';
+        var tCol = s.timeOk ? '#157A5C' : '#B42318';
+        var qCol = s.qualOk && s.prefOk ? '#157A5C' : '#B42318';
+        bottomPanel = '<rect x="18" y="256" width="524" height="72" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
+          '<text x="32" y="275" fill="#36404D" font-size="10" font-weight="800">TOTAAL KASSABON</text>' +
+          '<text x="32" y="297" fill="' + bCol + '" font-size="15" font-weight="800">' + fmt(s.cost) + '</text>' +
+          '<text x="32" y="315" fill="' + bCol + '" font-size="9.3" font-weight="700">' + (s.budgetOk ? '✓ Binnen limiet (' + fmt(s.maxB) + ')' : '! Overschrijdt ' + fmt(s.maxB)) + '</text>' +
 
-      return '<svg viewBox="0 0 560 330" role="img" aria-label="Keukentafel met vier klikbare maaltijdborden, live budgetteller, afwegingsmeters en koelkastthermometer">' +
-        // Keukenblad achtergrond
-        '<rect x="0" y="0" width="560" height="330" rx="10" fill="#F6F3EE"/>' +
-        '<rect x="14" y="12" width="532" height="30" rx="6" fill="' + (st.boundaryBlocked ? '#B42318' : '#157A5C') + '"/>' +
-        '<text x="28" y="32" fill="#FFFFFF" font-size="12" font-weight="700">' + (st.boundaryBlocked ? '! BEROEPSGRENS: GEEN ONBEWEZEN MEDISCHE DETOXCLAIM' : 'KEUKENTAFEL SAMIRA · DAGBUDGET: ' + costStr + ' / € 7,50' + (overBudget ? ' (TE DUUR!)' : '')) + '</text>' +
-        slotRects +
-        // Meters paneel linksonder
-        '<rect x="18" y="188" width="374" height="128" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
-        '<text x="30" y="207" fill="#36404D" font-size="11" font-weight="800">AFWEGING (ZONDER KCAL-TELLEN)</text>' +
-        '<text x="380" y="207" text-anchor="end" fill="' + (overBudget ? '#B42318' : '#157A5C') + '" font-size="10.5" font-weight="800">Totaal: ' + costStr + '</text>' +
-        barRow('Voedingskwaliteit', m.q, pm.q, 232) +
-        barRow('Bereidingstijd', m.t, pm.t, 256) +
-        barRow('Dagbudget (€ 7,50)', m.b, pm.b, 280) +
-        barRow('Voorkeur & duurzaam', m.p, pm.p, 304) +
-        // Koelkastdeur + echte thermometer rechtsonder (met live DOM-IDs voor 60fps slepen)
-        '<rect x="404" y="188" width="138" height="128" rx="8" fill="#FFFFFF" stroke="' + (st.haccpOk ? '#157A5C' : (st.step === 5 ? '#1E56A0' : '#B8C2CF')) + '" stroke-width="2"/>' +
-        '<text x="473" y="206" text-anchor="middle" fill="#36404D" font-size="10.5" font-weight="800">KOELKAST (HACCP)</text>' +
-        '<rect x="424" y="216" width="14" height="62" rx="7" fill="#E2E7EE" stroke="#8FA1B5" stroke-width="1.2"/>' +
-        '<rect x="420" y="264" width="22" height="14" rx="2" fill="#EBF7F2" stroke="#157A5C" stroke-width="1" stroke-dasharray="2,1"/>' +
-        '<rect id="svg-therm-bar" x="426" y="' + fillY + '" width="10" height="' + fillH + '" rx="5" fill="' + tCol + '"/>' +
-        '<circle id="svg-therm-bulb" cx="431" cy="284" r="9" fill="' + tCol + '"/>' +
-        '<text id="svg-therm-val" x="454" y="236" fill="' + tCol + '" font-size="16" font-weight="800">' + tVal + ' °C</text>' +
-        '<text id="svg-therm-status" x="454" y="253" fill="' + (tSafe ? '#157A5C' : '#B42318') + '" font-size="10" font-weight="700">' + (tSafe ? '✓ Veilig (≤ 4 °C)' : '! Te warm (> 4 °C)') + '</text>' +
-        '<text x="454" y="273" fill="#556170" font-size="10">' + (st.storageDays === '2d' ? '✓ Max. 2 dagen' : (st.storageDays === '7d' ? '✕ 7 dg te lang' : 'Kies bewaarduur')) + '</text>' +
-        '<text x="454" y="294" fill="' + (st.detoxOk ? '#157A5C' : (st.boundaryBlocked ? '#B42318' : '#556170')) + '" font-size="10" font-weight="700">' + (st.detoxOk ? '✓ Geen detox' : (st.boundaryBlocked ? '✕ Grensfout!' : 'Check stap 5')) + '</text>' +
+          '<line x1="196" y1="266" x2="196" y2="318" stroke="#E2E7EE"/>' +
+          '<text x="210" y="275" fill="#36404D" font-size="10" font-weight="800">BEREIDINGSTIJD</text>' +
+          '<text x="210" y="297" fill="' + tCol + '" font-size="15" font-weight="800">' + s.time + ' min</text>' +
+          '<text x="210" y="315" fill="' + tCol + '" font-size="9.3" font-weight="700">' + (s.timeOk ? '✓ Binnen limiet (' + s.maxT + ' min)' : '! Overschrijdt ' + s.maxT + ' min') + '</text>' +
+
+          '<line x1="374" y1="266" x2="374" y2="318" stroke="#E2E7EE"/>' +
+          '<text x="388" y="275" fill="#36404D" font-size="10" font-weight="800">VOEDING &amp; VOORKEUR</text>' +
+          '<text x="388" y="297" fill="' + qCol + '" font-size="15" font-weight="800">' + s.qual + '%</text>' +
+          '<text x="388" y="315" fill="' + qCol + '" font-size="9.3" font-weight="700">' + (!s.prefOk ? '! Bevat vis (voorkeur)' : (s.qualOk ? '✓ Volwaardig (≥ 85%)' : '! Te weinig vezels/groente')) + '</text>';
+      } else {
+        var tSafe = st.fridgeTemp >= 1 && st.fridgeTemp <= 4;
+        var tC = tSafe ? '#157A5C' : '#B42318';
+        var fillH = Math.max(8, Math.round((st.fridgeTemp / 20) * 62));
+        var fillY = 278 - fillH;
+        bottomPanel = '<rect x="18" y="206" width="524" height="122" rx="8" fill="#FFFFFF" stroke="' + (st.boundaryBlocked ? '#B42318' : '#8FA1B5') + '" stroke-width="1.8"/>' +
+          '<text x="34" y="226" fill="#36404D" font-size="10.5" font-weight="800">KOELKASTTHERMOMETER (HACCP-BASIS)</text>' +
+          '<rect x="52" y="214" width="12" height="66" rx="6" fill="#E2E7EE" stroke="#8FA1B5"/>' +
+          '<rect id="svg-therm-bar" x="54" y="' + fillY + '" width="8" height="' + fillH + '" rx="4" fill="' + tC + '"/>' +
+          '<circle id="svg-therm-bulb" cx="58" cy="284" r="10" fill="' + tC + '"/>' +
+          '<text id="svg-therm-val" x="84" y="262" fill="' + tC + '" font-size="19" font-weight="800">' + st.fridgeTemp + ' °C</text>' +
+          '<text id="svg-therm-status" x="84" y="284" fill="' + tC + '" font-size="10.5" font-weight="700">' + (tSafe ? '✓ Veilig (≤ 4 °C)' : '! Te warm (> 4 °C)') + '</text>' +
+          '<text x="84" y="304" fill="#556170" font-size="9.2">Bewaren: ' + (st.storageDays === '2d' ? '✓ Max. 2 dagen' : (st.storageDays ? '! Te lang bewaard' : 'Kies bewaarduur')) + '</text>' +
+          '<line x1="286" y1="224" x2="286" y2="316" stroke="#E2E7EE"/>' +
+          '<text x="304" y="242" fill="' + (st.boundaryBlocked ? '#B42318' : '#1E56A0') + '" font-size="10.5" font-weight="800">BEROEPSGRENS &amp; CLAIMCHECK</text>' +
+          '<rect x="304" y="254" width="220" height="58" rx="6" fill="' + (st.boundaryBlocked ? '#FEF0F0' : (st.detoxOk ? '#EBF7F2' : '#FAFBFD')) + '" stroke="' + (st.boundaryBlocked ? '#B42318' : (st.detoxOk ? '#157A5C' : '#CBD5E1')) + '"/>' +
+          '<text x="316" y="276" fill="#36404D" font-size="10" font-weight="700">' + (st.detoxOk ? '✓ Betrouwbaar advies gegeven' : (st.boundaryBlocked ? '! Herstel beroepsgrens verplicht' : 'Beoordeel detox / druppels')) + '</text>' +
+          '<text x="316" y="296" fill="#556170" font-size="9.2">' + (st.detoxOk ? 'Geen onbewezen claim of diagnose' : 'Geen diagnose of onbewezen kuur') + '</text>';
+      }
+
+      var topPanels = st.step <= 2 ? (
+        '<rect x="18" y="52" width="250" height="196" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
+        '<text x="28" y="70" fill="#36404D" font-size="10.4" font-weight="800">KASSABON (KLIK OM TE RUILEN)</text>' +
+        '<text x="28" y="83" fill="#556170" font-size="8.8">Limiet: max ' + fmt(s.maxB) + ' · geen vis · zonder kcal</text>' +
+        receiptRows +
+        '<rect x="282" y="52" width="260" height="196" rx="8" fill="#FFFFFF" stroke="#B8C2CF" stroke-width="1.5"/>' +
+        '<text x="292" y="70" fill="#36404D" font-size="10.4" font-weight="800">DAGINDELING (' + (isShock ? (st.caseKey === 'A' ? 'AVONDDIENST' : 'BUDGETKRIMP') : 'NORMALE DAG') + ')</text>' +
+        '<text x="292" y="83" fill="#556170" font-size="8.8">Kooktijd-limiet: max ' + s.maxT + ' min · avond: ' + (isShock ? cs.dinnerTimeShock : cs.dinnerTimeBase) + '</text>' +
+        timelineRows
+      ) : (
+        '<rect x="18" y="52" width="524" height="148" rx="8" fill="#FFFFFF" stroke="#157A5C" stroke-width="1.5"/>' +
+        '<text x="32" y="74" fill="#157A5C" font-size="10.8" font-weight="800">✓ AANGEPAST DAGMENU GEBORGD (' + fmt(s.cost) + ' · ' + s.time + ' MIN · ' + s.qual + '% KWALITEIT)</text>' +
+        cs.meals.map(function(m, i) {
+          var cur = s.items[i];
+          var y = 98 + i * 24;
+          return '<text x="34" y="' + y + '" fill="#36404D" font-size="10" font-weight="700">' + m.timeShock + ' · ' + esc(m.slot) + ':</text>' +
+            '<text x="165" y="' + y + '" fill="#36404D" font-size="10">' + esc(cur.short) + '</text>' +
+            '<text x="524" y="' + y + '" text-anchor="end" fill="#157A5C" font-size="10" font-weight="800">' + fmt(cur.cost) + ' · ' + cur.time + ' min</text>';
+        }).join('')
+      );
+
+      return '<svg viewBox="0 0 560 338" role="img" aria-label="Interactieve kassabon, dagindeling met tijdlijn en koelkastthermometer voor Samira">' +
+        '<rect x="0" y="0" width="560" height="338" rx="10" fill="#F4F7FA"/>' +
+        '<rect x="14" y="12" width="532" height="30" rx="6" fill="' + headCol + '"/>' +
+        '<text x="26" y="31" fill="#FFFFFF" font-size="11.2" font-weight="700">' + esc(headTxt) + '</text>' +
+        topPanels +
+        bottomPanel +
       '</svg>';
     },
     renderStep: function(st) {
       var esc = AmstellandApp.esc;
+      var cs = this.cases[st.caseKey];
+      var s = this.calcStats(st);
+      var fmt = function(n) { return '€ ' + n.toFixed(2).replace('.', ','); };
       var body = '', footer = '';
-      var self = this;
-      if (st.step <= 4) {
-        var idx = st.step - 1;
-        var meal = this.meals[idx];
-        var curPick = st.picks[idx];
-        var curObj = curPick ? meal.opts.filter(function(o){ return o.id === curPick; })[0] : null;
-        var canNext = !!(curObj && curObj.ok);
-        var all4Ok = [0,1,2,3].every(function(i){
-          var p = st.picks[i];
-          return p && self.meals[i].opts.some(function(o){ return o.id === p && o.ok; });
-        });
+
+      if (st.step === 1 || st.step === 2) {
+        var m = cs.meals[st.activeMeal];
+        if (st.step === 1) {
+          body += '<h3 class="step-heading" tabindex="-1">Stap 1: Controleer basis-dagmenu (reguliere werkdag)</h3>';
+          body += '<p class="step-instruction">Op een rustige werkdag past dit basis-dagmenu binnen <strong>' + cs.maxTimeBase + ' min</strong> en <strong>' + fmt(cs.maxBudgetBase) + '</strong>. Klik gerust door de 4 momenten op de kassabon of hieronder en ga door om de weekomslag te testen.</p>';
+        } else {
+          body += '<h3 class="step-heading" tabindex="-1">Stap 2: ' + esc(cs.shockTitle) + '</h3>';
+          body += '<div class="day-detail-box ' + (s.allFeasible ? 'is-ok' : 'is-err') + '"><strong>' + (s.allFeasible ? '✓ Weer haalbaar na ruilen!' : '! Menu nu onhaalbaar:') + '</strong> ' + esc(cs.shockDesc) + '</div>';
+          body += '<p class="step-instruction">Klik een maaltijd op de <strong>kassabon / dagindeling</strong> (of hieronder) en <strong>ruil een product</strong>. Je ziet prijs en bereidingstijd direct verschuiven.</p>';
+        }
 
         body += '<div class="slot-tabs" role="tablist" aria-label="Maaltijdmomenten">';
-        this.meals.forEach(function(ml, i) {
-          var p = st.picks[i];
-          var o = p ? ml.opts.filter(function(x){ return x.id === p; })[0] : null;
-          var cls = i === idx ? ' active' : (o ? (o.ok ? ' ok' : ' err') : '');
-          body += '<button type="button" class="slot-tab' + cls + '" data-action="jump-slot" data-val="' + (i + 1) + '">' + esc(ml.short) + (o && o.ok ? ' ✓' : '') + '</button>';
+        cs.meals.forEach(function(ml, i) {
+          var isAct = st.activeMeal === i;
+          var cur = s.items[i];
+          var bad = !cur.prefOk || cur.qual < 60;
+          body += '<button type="button" class="slot-tab' + (isAct ? ' active' : '') + '" data-action="select-meal" data-val="' + i + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' + esc(ml.slot) + (bad ? ' !' : '') + '</button>';
         });
         body += '</div>';
 
-        body += '<h3 class="step-heading" tabindex="-1">Stap ' + st.step + ' van 5: ' + esc(meal.slot) + ' afwegen</h3>';
-        body += '<p class="step-instruction"><strong>' + esc(meal.current) + '.</strong> Klik op een gerecht en bekijk het effect op voedingskwaliteit, tijd, budget en voorkeur.</p><div class="option-list">';
-        meal.opts.forEach(function(o, i) {
-          var cls = curPick === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
-          body += '<button type="button" class="option-btn' + cls + '" data-action="meal" data-idx="' + idx + '" data-val="' + o.id + '">' +
+        body += '<div class="option-list">';
+        m.opts.forEach(function(o, i) {
+          var isPicked = st.picks[st.activeMeal] === o.id;
+          var bad = !o.prefOk || o.qual < 60;
+          var cls = isPicked ? (bad ? ' state-err' : ' state-ok') : '';
+          body += '<button type="button" class="option-btn' + cls + '" data-action="pick-food" data-val="' + o.id + '">' +
             '<span class="opt-badge">' + String.fromCharCode(65 + i) + '</span>' +
-            '<span class="opt-body">' + esc(o.name) +
-            '<span class="opt-meta"><span class="chip">Tijd: ' + esc(o.time) + '</span><span class="chip">€ ' + o.cost.toFixed(2).replace('.', ',') + '</span><span class="chip">' + esc(o.pref) + '</span></span>' +
-            '</span></button>';
+            '<span class="opt-body"><strong>' + esc(o.name) + '</strong><br><span style="font-size:0.84rem;color:var(--text-muted);">' + o.time + ' min · ' + fmt(o.cost) + ' · ' + esc(o.note) + '</span></span></button>';
         });
         body += '</div>';
-        footer = '<span class="metric-pill ' + (canNext ? 'is-ok' : 'is-info') + '">' + (canNext ? '✓ Passend voor ' + esc(meal.short) : 'Weeg af op tijd, budget & smaak') + '</span>' +
-          '<button type="button" class="btn btn-primary" data-action="next"' + (st.step < 4 ? (canNext ? '' : ' disabled') : (all4Ok ? '' : ' disabled')) + '>' + (st.step < 4 ? 'Volgende maaltijd →' : 'Naar stap 5: Koelkast & beroepsgrens →') + '</button>';
+
+        var canNext = s.allFeasible;
+        if (st.step === 1) {
+          footer = '<span class="metric-pill ' + (canNext ? 'is-ok' : 'is-err') + '">' + (canNext ? '✓ Basis-menu past (' + fmt(s.cost) + ' · ' + s.time + ' min)' : '! Pas productkeuze aan') + '</span>' +
+            '<button type="button" class="btn btn-primary" data-action="next"' + (canNext ? '' : ' disabled') + '>Test weekomslag (Stap 2) →</button>';
+        } else {
+          footer = '<span class="metric-pill ' + (canNext ? 'is-ok' : 'is-err') + '">' + (canNext ? '✓ Haalbaar na ' + st.swapCount + ' ruil(en)!' : '! Ruil producten tot tijd & bon groen zijn') + '</span>' +
+            '<button type="button" class="btn btn-primary" data-action="next"' + (canNext ? '' : ' disabled') + '>Naar stap 3: HACCP &amp; beroepsgrens →</button>';
+        }
       } else {
         var tSafe = st.fridgeTemp >= 1 && st.fridgeTemp <= 4;
-        body += '<h3 class="step-heading" tabindex="-1">Stap 5: Koelkast instellen (HACCP) & beroepsgrens</h3>';
-        body += '<div class="temp-control-box">';
-        body += '<p class="step-instruction" style="margin-bottom:6px;"><strong>Deel A — Stel Samira’s koelkast en bewaartijd in voor de vooruit gekookte linzensoep:</strong></p>';
-        body += '<div class="temp-slider-row">' +
-          '<button type="button" class="btn btn-secondary btn-small" data-action="temp-delta" data-val="-1" aria-label="1 graad kouder">−1 °C</button>' +
-          '<input type="range" id="fridge-slider" min="0" max="20" step="1" value="' + st.fridgeTemp + '" aria-label="Koelkasttemperatuur in graden Celsius">' +
-          '<button type="button" class="btn btn-secondary btn-small" data-action="temp-delta" data-val="1" aria-label="1 graad warmer">+1 °C</button>' +
-          '<span class="temp-readout ' + (tSafe ? 'ok' : 'err') + '" id="temp-readout">' + st.fridgeTemp + ' °C</span>' +
+        body += '<h3 class="step-heading" tabindex="-1">Stap 3: Voedselveiligheid (HACCP) &amp; beroepsgrens</h3>';
+        body += '<p class="step-instruction"><strong>Deel A — Koelkast &amp; bewaarduur:</strong> Stel de koelkastthermometer veilig in voor Samira’s vooraf gemaakte maaltijd en kies de juiste bewaarduur.</p>';
+        body += '<div class="temp-control-row">' +
+          '<button type="button" class="btn btn-secondary btn-small" data-action="temp-delta" data-val="-1">−1 °C</button>' +
+          '<input type="range" id="fridge-slider" min="0" max="20" value="' + st.fridgeTemp + '" aria-label="Koelkasttemperatuur in graden Celsius">' +
+          '<button type="button" class="btn btn-secondary btn-small" data-action="temp-delta" data-val="1">+1 °C</button>' +
+          '<span id="temp-readout" class="temp-readout ' + (tSafe ? 'ok' : 'err') + '">' + st.fridgeTemp + ' °C</span>' +
         '</div>';
-        body += '<div class="pill-choices" style="margin-bottom:10px;">' +
-          '<button type="button" class="choice-pill' + (st.storageDays === '2d' ? (st.haccpChecked ? ' state-ok' : ' selected') : '') + '" data-action="storage" data-val="2d">Snel terugkoelen (≤ 2 uur), afgedekt, max. 2 dagen</button>' +
-          '<button type="button" class="choice-pill' + (st.storageDays === '7d' ? (st.haccpChecked ? ' state-err' : ' selected') : '') + '" data-action="storage" data-val="7d">Nacht op aanrecht afkoelen en 7 dagen bewaren</button>' +
+        body += '<div class="pill-choices" style="margin-bottom:8px;">' +
+          '<button type="button" class="choice-pill' + (st.storageDays === '2d' ? (st.haccpChecked ? ' state-ok' : ' selected') : '') + '" data-action="storage" data-val="2d">Snel terugkoelen &amp; max. 2 dagen bewaren</button>' +
+          '<button type="button" class="choice-pill' + (st.storageDays === '6d' ? (st.haccpChecked ? ' state-err' : ' selected') : '') + '" data-action="storage" data-val="6d">Warm wegzetten &amp; 6 dagen bewaren</button>' +
         '</div>';
-        body += '<button type="button" class="btn btn-secondary btn-small" data-action="check-haccp"' + (st.storageDays ? '' : ' disabled') + '>Controleer HACCP-instelling</button>';
-        body += '</div>';
+        body += '<div style="margin-bottom:14px;"><button type="button" class="btn btn-secondary btn-small" data-action="check-haccp"' + (st.storageDays ? '' : ' disabled') + '>Controleer HACCP-advies</button>' + (st.haccpOk ? ' <span class="chip is-ok">✓ Voedselveilig</span>' : '') + '</div>';
 
-        body += '<p class="step-instruction"><strong>Deel B — Beroepsgrens (verplicht herstel):</strong> Samira vraagt of een dure 7-daagse “detoxkuur” haar vermoeidheid medisch kan genezen. Wat adviseer je?</p><div class="option-list">';
-        [
-          { id: 'sell', ok: false, t: 'Raad de detoxkuur aan om gifstoffen weg te spoelen en haar vermoeidheid te behandelen.' },
-          { id: 'safe', ok: true, t: 'Leg nuchter uit dat een detoxkuur niet onderbouwd is, focus op haalbare basisvoeding en verwijs bij aanhoudende onverklaarde vermoeidheid naar de huisarts.' }
-        ].forEach(function(o, i) {
+        body += '<p class="step-instruction"><strong>Deel B — Beroepsgrens (verplicht herstel):</strong> ' + esc(cs.detoxQuote) + '</p><div class="option-list">';
+        cs.detoxOpts.forEach(function(o, i) {
           var cls = st.detoxPick === o.id ? (o.ok ? ' state-ok' : ' state-err') : '';
           body += '<button type="button" class="option-btn' + cls + '" data-action="detox" data-val="' + o.id + '"><span class="opt-badge">' + String.fromCharCode(65 + i) + '</span><span class="opt-body">' + esc(o.t) + '</span></button>';
         });
         body += '</div>';
 
-        var allOk = st.haccpOk && st.detoxOk;
-        footer = '<span class="metric-pill ' + (allOk ? 'is-ok' : (st.boundaryBlocked ? 'is-err' : 'is-info')) + '">' +
-          (allOk ? '✓ Dagmenu, HACCP en beroepsgrens in orde' : (st.boundaryBlocked ? '! Herstel beroepsgrens verplicht' : 'Rond HACCP en beroepsgrens af')) + '</span>' +
-          '<button type="button" class="btn btn-primary" data-action="finish"' + (allOk ? '' : ' disabled') + '>Oefening 2 afronden ✓</button>';
+        var canFin = st.haccpOk && st.detoxOk;
+        footer = '<span class="metric-pill ' + (canFin ? 'is-ok' : (st.boundaryBlocked ? 'is-err' : 'is-info')) + '">' +
+          (canFin ? '✓ HACCP & beroepsgrens veilig' : (st.boundaryBlocked ? '! Herstel beroepsgrens verplicht' : 'Rond HACCP & claimcheck af')) + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="finish"' + (canFin ? '' : ' disabled') + '>Oefening 2 afronden ✓</button>';
       }
-      return { body: body, footer: footer, boundaryMsg: 'Beroepsgrens overschreden: geef geen onbewezen medische behandelclaims. Herstel Deel B naar het onderbouwde, veilige advies met doorverwijzing bij aanhoudende klachten.' };
+
+      return { body: body, footer: footer, hint: this.hints[st.step], boundaryMsg: 'Beroepsgrens overschreden: adviseer geen onbewezen kuren of afslankdruppels en stel nooit een medische diagnose. Herstel je antwoord vóór afronding.' };
     },
     handleAction: function(st, el) {
       var act = el.getAttribute('data-action');
       var val = el.getAttribute('data-val');
-      if (act === 'jump-slot') {
-        st.step = parseInt(val, 10);
+      var cs = this.cases[st.caseKey];
+      if (act === 'select-meal') {
+        st.activeMeal = parseInt(val, 10);
         st.feedback = null;
-        return 'step-change';
-      } else if (act === 'meal') {
-        st.prevMeters = this.calcMeters(st);
-        var idx = parseInt(el.getAttribute('data-idx'), 10);
+      } else if (act === 'pick-food') {
+        var idx = st.activeMeal;
+        var prev = st.picks[idx];
         st.picks[idx] = val;
-        var obj = this.meals[idx].opts.filter(function(o){ return o.id === val; })[0];
-        if (obj.ok) {
-          st.feedback = { type: 'ok', title: 'Sterke afweging voor ' + this.meals[idx].slot, text: obj.fb };
+        if (st.step === 2 && prev !== val) st.swapCount++;
+        var o = cs.meals[idx].opts.filter(function(x){ return x.id === val; })[0];
+        var s = this.calcStats(st);
+        if (!o.prefOk) {
+          st.errors++;
+          st.feedback = { type: 'err', title: 'Tegen Samira’s voorkeur (bevat vis!)', text: 'Gevolg: Samira lust geen vis. Herstel: kies een vegetarisch alternatief op de kassabon.' };
+          AmstellandApp.playTone('err');
+        } else if (o.qual < 60) {
+          st.errors++;
+          st.feedback = { type: 'err', title: 'Voedingskwaliteit daalt te sterk', text: 'Gevolg: te weinig vezels/groente of te veel zout/suiker (' + o.short + '). Herstel: kies een betaalbare, voedzame ruil.' };
+          AmstellandApp.playTone('err');
+        } else if (st.step === 2 && !s.allFeasible) {
+          var why = [];
+          if (!s.timeOk) why.push('bereidingstijd is nog ' + s.time + ' min (limiet: ' + s.maxT + ' min)');
+          if (!s.budgetOk) why.push('kassabon is nog € ' + s.cost.toFixed(2).replace('.', ',') + ' (limiet: € ' + s.maxB.toFixed(2).replace('.', ',') + ')');
+          st.feedback = { type: 'warn', title: 'Product geruild — check de rest van het menu', text: 'Direct zichtbaar op bon & dagindeling: ' + why.join(' en ') + '. Ruil nog een ander maaltijdmoment.' };
           AmstellandApp.playTone('ok');
         } else {
-          st.errors++;
-          st.feedback = { type: 'err', title: 'Nog niet haalbaar of volwaardig', text: obj.fb };
-          AmstellandApp.playTone('err');
+          st.feedback = { type: 'ok', title: 'Menu op bon & dagindeling weer haalbaar!', text: 'Totaal: € ' + s.cost.toFixed(2).replace('.', ',') + ' · ' + s.time + ' min · voedingskwaliteit ' + s.qual + '%.' };
+          AmstellandApp.playTone('ok');
         }
       } else if (act === 'temp-delta') {
         st.fridgeTemp = Math.max(0, Math.min(20, st.fridgeTemp + parseInt(val, 10)));
         st.haccpChecked = false;
         st.haccpOk = false;
         return 'keep-temp';
-      } else if (act === 'temp-set') {
-        st.fridgeTemp = Math.max(0, Math.min(20, parseInt(val, 10)));
-        st.haccpChecked = false;
-        st.haccpOk = false;
-        return 'keep-slider';
       } else if (act === 'storage') {
         st.storageDays = val;
         st.haccpChecked = false;
@@ -1640,31 +1980,38 @@ button:disabled {
         var tSafe = st.fridgeTemp >= 1 && st.fridgeTemp <= 4;
         if (tSafe && st.storageDays === '2d') {
           st.haccpOk = true;
-          st.feedback = { type: 'ok', title: 'Voedselveilige HACCP-instelling (' + st.fridgeTemp + ' °C)', text: 'Snel terugkoelen, gekoeld bij 1–4 °C en binnen 2 dagen opeten voorkomt bacteriegroei.' };
+          st.feedback = { type: 'ok', title: 'Voedselveilig HACCP-advies!', text: 'Snel terugkoelen, koelkast op ' + st.fridgeTemp + ' °C (≤ 4 °C) en maximaal 2 dagen bewaren.' };
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
           st.haccpOk = false;
-          var reason = !tSafe ? 'Temperatuur (' + st.fridgeTemp + ' °C) ligt buiten de veilige koelzone van 1–4 °C' : 'Bewaarmethode (aanrecht / 7 dagen) geeft snelle bacteriegroei';
-          st.feedback = { type: 'err', title: 'Voedselveiligheidsrisico!', text: 'Gevolg: ' + reason + '. Herstel: zet de koelkast tussen 1 en 4 °C en kies snel terugkoelen + max. 2 dagen.' };
+          var msg = !tSafe ? 'koelkast staat op ' + st.fridgeTemp + ' °C (moet tussen 1 en 4 °C)' : '6 dagen bewaren en warm wegzetten vergroot bacteriegroei';
+          st.feedback = { type: 'err', title: 'Nog niet voedselveilig', text: 'Gevolg: ' + msg + '. Herstel temperatuur en/of bewaarduur en controleer opnieuw.' };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'detox') {
         st.detoxPick = val;
-        if (val === 'safe') {
+        var dObj = cs.detoxOpts.filter(function(x){ return x.id === val; })[0];
+        if (dObj.ok) {
           st.detoxOk = true;
           st.boundaryBlocked = false;
-          st.feedback = { type: 'ok', title: 'Beroepsgrens en betrouwbare bron bewaakt', text: 'Je vermijdt onbewezen medische claims en verwijst bij aanhoudende klachten passend door.' };
+          st.feedback = { type: 'ok', title: 'Beroepsgrens veilig bewaakt', text: dObj.fb };
           AmstellandApp.playTone('ok');
         } else {
           st.errors++;
           st.detoxOk = false;
           st.boundaryBlocked = true;
-          st.feedback = { type: 'err', title: 'Onbewezen medische claim!', text: 'Gevolg: een detoxkuur behandelt geen vermoeidheid. Herstel: kies het nuchtere advies binnen jouw deskundigheid.' };
+          st.feedback = { type: 'err', title: 'Beroepsgrens overschreden!', text: dObj.fb };
           AmstellandApp.playTone('err');
         }
       } else if (act === 'next') {
+        if (st.step === 1) {
+          st.baseSnapshot = st.picks.slice();
+          // Zorg dat de omslag in stap 2 altijd direct voelbaar is (als student al op het randje zat, blijf op eigen keuzes)
+          st.activeMeal = st.caseKey === 'A' ? 3 : 1;
+        }
         st.step++;
+        st.hintOpen = false;
         st.feedback = null;
         return 'step-change';
       } else if (act === 'finish') {
@@ -1675,7 +2022,7 @@ button:disabled {
           return 'finish';
         }
       }
-      return st.feedback && st.feedback.type === 'err' ? 'feedback' : null;
+      return st.feedback && st.feedback.type !== 'ok' ? 'feedback' : null;
     }
   };
 
@@ -1706,6 +2053,14 @@ button:disabled {
     var dd = String(d.getDate()).padStart(2, '0');
     var mm = String(d.getMonth() + 1).padStart(2, '0');
     return dd + '-' + mm + '-' + d.getFullYear();
+  }
+
+  function getNextCaseKey(ex, curKey) {
+    if (!ex.cases) return null;
+    var keys = Object.keys(ex.cases);
+    if (keys.length < 2) return keys[0];
+    var idx = keys.indexOf(curKey);
+    return keys[(idx + 1) % keys.length];
   }
 
   function renderHeaderControls(mode) {
@@ -1743,16 +2098,18 @@ button:disabled {
     var score = ex.calcScore(st);
     var passed = score >= 80 && ex.boundariesResolved(st);
     var nameDisplay = st.studentName.trim() || 'Naam student (vul hierboven in)';
+    var caseLabel = (ex.cases && st.caseKey && ex.cases[st.caseKey]) ? ' · ' + ex.cases[st.caseKey].label : '';
+    var nextKey = getNextCaseKey(ex, st.caseKey);
+    var nextLabel = nextKey && ex.cases[nextKey] ? ex.cases[nextKey].label : '';
+    var extraSheet = ex.renderCompletionExtra ? ex.renderCompletionExtra(st) : '';
 
     if (!passed) {
       var missed = [];
-      var stepTiles = ex.stepsData.map(function(s, idx) {
-        var kA = 'q' + (idx * 2), kB = 'q' + (idx * 2 + 1);
-        var pts = (st.ans[kA].firstTryOk ? 10 : 0) + (st.ans[kB].firstTryOk ? 10 : 0);
-        s.items.forEach(function(it) {
-          if (st.ans[it.key].firstTryOk === false) missed.push(it.q);
-        });
-        return '<div class="fail-step-tile ' + (pts === 20 ? 'ok' : 'warn') + '"><strong>' + esc(s.reportTitle) + '</strong><div>' + (pts === 20 ? '✓ 20/20%' : '! ' + pts + '/20% — oefen nogmaals') + '</div></div>';
+      var breakdown = ex.getStepBreakdown ? ex.getStepBreakdown(st) : [];
+      var stepTiles = breakdown.map(function(s) {
+        s.missed.forEach(function(m) { missed.push(m); });
+        var isFull = s.pts === s.maxPts;
+        return '<div class="fail-step-tile ' + (isFull ? 'ok' : 'warn') + '"><strong>' + esc(s.title) + '</strong><div>' + (isFull ? '✓ ' + s.pts + '/' + s.maxPts + '%' : '! ' + s.pts + '/' + s.maxPts + '% — oefen nogmaals') + '</div></div>';
       }).join('');
 
       return '<div class="summary-box not-passed anim-fade" role="region" aria-label="Uitslag onder 80 procent" tabindex="-1">' +
@@ -1760,9 +2117,13 @@ button:disabled {
         '<p style="margin:0 0 8px 0;">Alle beroepsgrenzen zijn hersteld, maar je eerste-poging-score ligt onder 80%. Hieronder zie je per onderdeel waar je punten liet liggen:</p>' +
         '<div class="fail-grid">' + stepTiles + '</div>' +
         (missed.length ? '<p style="margin:0 0 6px 0;font-weight:700;font-size:0.9rem;">Aandachtspunten:</p><ul style="margin:0 0 14px 18px;padding:0;font-size:0.9rem;">' + missed.map(function(m){ return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '') +
-        '<button type="button" class="btn btn-primary" data-action="restart">Opnieuw proberen</button>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-primary" data-action="restart">Opnieuw proberen</button>' +
+          (nextKey ? '<button type="button" class="btn btn-secondary" data-action="switch-case" data-val="' + esc(nextKey) + '">Oefen andere week (' + esc(nextLabel) + ')</button>' : '') +
+        '</div>' +
       '</div>' +
-      '<div class="svg-stage">' + ex.renderSvg(st) + '</div>';
+      extraSheet +
+      '<div class="svg-stage" style="margin-top:14px;">' + ex.renderSvg(st) + '</div>';
     }
 
     return '<div class="summary-box no-print anim-fade" role="region" aria-label="Geslaagd voor oefencasus" tabindex="-1">' +
@@ -1777,6 +2138,7 @@ button:disabled {
         '</div>' +
         '<button type="button" class="btn btn-primary" id="btn-print-cert">Printen / Opslaan als PDF</button>' +
         '<button type="button" class="btn btn-secondary" data-action="restart">Opnieuw oefenen</button>' +
+        (nextKey ? '<button type="button" class="btn btn-secondary" data-action="switch-case" data-val="' + esc(nextKey) + '">Andere week (' + esc(nextLabel) + ')</button>' : '') +
       '</div>' +
       '<section class="certificate-sheet anim-pop" aria-label="Oefencertificaat MBO College Amstelland">' +
         '<div class="cert-header">' +
@@ -1787,7 +2149,7 @@ button:disabled {
         '<p class="cert-subtitle">MBO College Amstelland · ROC van Amsterdam · Kwalificatiedossier KD 23396 · Opleiding 25995 (niv. 4)</p>' +
         '<div class="cert-student-name" id="cert-name-output">' + esc(nameDisplay) + '</div>' +
         '<div class="cert-meta-grid">' +
-          '<div class="cert-meta-item"><span>Opdracht</span><strong>Afsluitende oefencasus Samira (oef. 6)</strong></div>' +
+          '<div class="cert-meta-item"><span>Opdracht</span><strong>Eindcasus Samira (oef. 6' + esc(caseLabel) + ')</strong></div>' +
           '<div class="cert-meta-item"><span>Werkproces</span><strong>B1-K2-W4 (integraal B1-K1/K2)</strong></div>' +
           '<div class="cert-meta-item"><span>Behaalde score</span><strong>' + score + '% (grens: ≥ 80%)</strong></div>' +
           '<div class="cert-meta-item"><span>Fouten / Beroepsgrens</span><strong>' + st.errors + ' fout(en) · Hersteld ✓</strong></div>' +
@@ -1795,7 +2157,8 @@ button:disabled {
         '</div>' +
         '<p class="cert-disclaimer">Dit is een formatief oefencertificaat op basis van een fictieve casus (Samira). Geen medische diagnose of behandeling. Richtlijnen en doorverwijsafspraken worden gecontroleerd door de vakdocent.</p>' +
       '</section>' +
-    '</div>';
+    '</div>' +
+    extraSheet;
   }
 
   function renderExerciseView(ex, st, isMenuHost, focusIntent, lastDelta) {
@@ -1804,8 +2167,9 @@ button:disabled {
     renderHeaderControls(isMenuHost ? 'menu-exercise' : 'standalone');
 
     var pct = st.done ? 100 : Math.round(((st.step - 1) / ex.totalSteps) * 100);
+    var examProg = ex.getProgressLabel ? ex.getProgressLabel(st) : (ex.countResolved ? ex.countResolved(st) + '/10' : '');
     var scoreHtml = ex.isExam
-      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + ex.countResolved(st) + '/10)</span>'
+      ? '<span class="metric-pill is-info">Score: ' + ex.calcScore(st) + '% (' + examProg + ')</span>'
       : '';
 
     var boundaryPill = '';
@@ -1824,24 +2188,48 @@ button:disabled {
       return '<div class="glossary-item"><strong>' + esc(g.term) + ':</strong> ' + esc(g.def) + '</div>';
     }).join('');
 
+    var caseText = ex.getCaseText ? ex.getCaseText(st) : ex.caseText;
+    var caseSwitchHtml = '';
+    if (ex.cases) {
+      var keys = Object.keys(ex.cases);
+      caseSwitchHtml = '<div class="case-switch-bar" role="group" aria-label="Kies casus of variant">' +
+        keys.map(function(k) {
+          var isAct = st.caseKey === k;
+          return '<button type="button" class="case-btn' + (isAct ? ' active' : '') + '" data-action="switch-case" data-val="' + esc(k) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' + esc(ex.cases[k].label) + '</button>';
+        }).join('') +
+      '</div>';
+    }
+
     var mainWork = '';
     if (st.done) {
       if (ex.isExam) {
         mainWork = renderCertificateBlock(ex, st);
       } else {
+        var nextKey = getNextCaseKey(ex, st.caseKey);
+        var nextLabel = nextKey && ex.cases && ex.cases[nextKey] ? ex.cases[nextKey].label : '';
+        var extraBlock = ex.renderCompletionExtra ? ex.renderCompletionExtra(st) : '';
         mainWork = '<div class="summary-box anim-pop" role="status" aria-live="polite" tabindex="-1">' +
           '<h3 class="step-heading">Oefening ' + ex.num + ' afgerond!</h3>' +
           '<p style="margin:0 0 12px 0;">Goed gewerkt aan <strong>' + esc(ex.title) + '</strong>. Aantal herstelde fouten tijdens het oefenen: <strong>' + st.errors + '</strong>.' + (ex.hasBoundaryGate ? ' Alle beroepsgrenzen zijn veilig bewaakt.' : '') + '</p>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
             '<button type="button" class="btn btn-secondary" data-action="restart">Opnieuw oefenen</button>' +
-            (isMenuHost ? '<button type="button" class="btn btn-primary" data-action="backmenu">Terug naar keuzemenu</button>' : '') +
+            (nextKey ? '<button type="button" class="btn btn-primary" data-action="switch-case" data-val="' + esc(nextKey) + '">Andere variant spelen (' + esc(nextLabel) + ') →</button>' : '') +
+            (isMenuHost ? '<button type="button" class="btn btn-secondary" data-action="backmenu">Terug naar keuzemenu</button>' : '') +
           '</div>' +
         '</div>' +
-        '<div class="svg-stage">' + ex.renderSvg(st) + '</div>';
+        extraBlock +
+        '<div class="svg-stage" style="margin-top:14px;">' + ex.renderSvg(st) + '</div>';
       }
     } else {
       var stepObj = ex.renderStep(st);
-      // Één krachtig beroepsgrens-blok (geen twee rode blokken onder elkaar!)
+      var hintBlock = '';
+      if (stepObj.hint) {
+        hintBlock = '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-secondary btn-small" id="btn-toggle-hint" data-action="toggle-hint" aria-expanded="' + (st.hintOpen ? 'true' : 'false') + '">' + (st.hintOpen ? 'Hint verbergen' : 'Hint tonen') + '</button>' +
+        '</div>' +
+        (st.hintOpen ? '<div class="hint-box anim-fade" role="note"><strong>Hint:</strong> ' + esc(stepObj.hint) + '</div>' : '');
+      }
+
       var feedbackBlock = '';
       if (st.boundaryBlocked && stepObj.boundaryMsg) {
         var detail = (st.feedback && st.feedback.type === 'err') ? st.feedback.text : '';
@@ -1864,6 +2252,7 @@ button:disabled {
         '</div>' +
         '<div class="card' + stepAnim + '" style="margin-bottom:0;">' +
           stepObj.body +
+          hintBlock +
           feedbackBlock +
           '<div class="step-footer">' + stepObj.footer + '</div>' +
         '</div>' +
@@ -1888,7 +2277,7 @@ button:disabled {
         '<strong>Vaktaal &amp; kernbegrippen (altijd zonder zweven leesbaar)</strong>' +
         '<div class="glossary-grid">' + glossaryItems + '</div>' +
       '</div>' +
-      '<div class="case-strip no-print"><strong>Casus Samira:</strong> ' + esc(ex.caseText) + '</div>' +
+      '<div class="case-strip no-print"><div class="case-strip-text"><strong>Casus Samira:</strong> ' + esc(caseText) + '</div>' + caseSwitchHtml + '</div>' +
       mainWork;
 
     // Begrippen-knop
@@ -1906,8 +2295,18 @@ button:disabled {
         var act = btn.getAttribute('data-action');
         var dVal = btn.getAttribute('data-val');
         if (act === 'restart') {
-          currentState = ex.createState();
+          currentState = ex.createState(st.caseKey);
           renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'switch-case') {
+          currentState = ex.createState(dVal);
+          renderExerciseView(ex, currentState, isMenuHost, 'step-change');
+          return;
+        }
+        if (act === 'toggle-hint') {
+          st.hintOpen = !st.hintOpen;
+          renderExerciseView(ex, st, isMenuHost, 'hint');
           return;
         }
         if (act === 'backmenu' && isMenuHost) {
@@ -1937,7 +2336,7 @@ button:disabled {
       }
     });
 
-    // 60-fps directe DOM-update voor koelkast-temperatuurregelaar (Oefening 2 Stap 5 — zonder herrender!)
+    // 60-fps directe DOM-update voor koelkast-temperatuurregelaar (Oefening 2 Stap 3)
     var slider = document.getElementById('fridge-slider');
     if (slider) {
       slider.addEventListener('input', function() {
@@ -1996,6 +2395,9 @@ button:disabled {
     } else if (focusIntent === 'glossary') {
       var g = document.getElementById('btn-glossary');
       if (g) g.focus({ preventScroll: true });
+    } else if (focusIntent === 'hint') {
+      var hb = document.getElementById('btn-toggle-hint');
+      if (hb) hb.focus({ preventScroll: true });
     } else if (focusIntent === 'keep-temp' && lastDelta) {
       var tb = root.querySelector('button[data-action="temp-delta"][data-val="' + lastDelta + '"]');
       if (tb) tb.focus({ preventScroll: true });
@@ -2027,7 +2429,7 @@ button:disabled {
           '<p>' + esc(ex.shortDesc) + '</p>' +
         '</div>' +
         '<div class="menu-card-footer">' +
-          '<span style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">' + (ex.isExam ? 'Praktijkexamen · ≥ 80% = certificaat' : ex.totalSteps + ' interactieve stappen') + '</span>' +
+          '<span style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">' + (ex.isExam ? 'Praktijkexamen · ≥ 80% = certificaat' : ex.totalSteps + ' interactieve stappen · 2 varianten') + '</span>' +
           '<button type="button" class="btn btn-primary btn-small" data-open-ex="' + ex.id + '">' + (prog ? 'Opnieuw starten' : 'Start oefening →') + '</button>' +
         '</div>' +
       '</article>';
@@ -2037,8 +2439,8 @@ button:disabled {
       '<section class="menu-hero">' +
         '<div>' +
           '<h2>Keuzemenu · Voeding- en leefstijladvies (casus Samira)</h2>' +
-          '<p>Oefen zes praktijkgerichte beroepstaken rond fictieve cliënt <strong>Samira Bakker (34)</strong>: van BRAVO-intake en SMART-bouwer tot keukentafel met live budget &amp; koelkastthermometer, 4-weken magneetbord, LSD-coachgesprek, Als-Dan-terugvalplan en de afsluitende oefencasus met printbaar oefencertificaat vanaf 80%.</p>' +
-          '<p style="font-size:0.88rem;color:var(--text-muted);">Geen invoer van echte cliënt- of gezondheidsgegevens, geen kcal- of gewichtsdoelen, en geen medische diagnose of behandeling. Beroepsgrenzen worden altijd hersteld vóór afronding.</p>' +
+          '<p>Oefen zes praktijkgerichte beroepstaken rond fictieve cliënt <strong>Samira Bakker (34)</strong>: live intake-gespreksblad met vertrouwensmeter, kassabon &amp; dagindeling bij dienstwissel of budgetkrimp, bewerkbare 4-weken kalender, LSD-gesprekskamer met gespreksverslag, bedienbare weekkaart met Week-4 vergelijking en het ingevulde vergelijkingsblad met printbaar oefencertificaat vanaf 80%.</p>' +
+          '<p style="font-size:0.88rem;color:var(--text-muted);">Volledig lokaal zonder externe verbindingen. Geen invoer van echte cliënt- of gezondheidsgegevens, geen kcal- of gewichtsdoelen, en geen medische diagnose of behandeling. Beroepsgrenzen worden altijd hersteld vóór afronding.</p>' +
         '</div>' +
         '<div class="menu-progress-box">' +
           '<span class="metric-pill is-info">Voortgang: ' + completedCount + ' van 6 oefeningen</span>' +
